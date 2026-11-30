@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-27T16:03:24Z",
+  "generated_at": "2026-11-30T18:14:07Z",
   "min_date": "2025-06-16",
-  "max_date": "2026-11-26",
+  "max_date": "2026-11-27",
   "sigs": [
     {
       "slug": "Agent-Management-WG",
@@ -4125,6 +4125,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-11-27",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": false,
+          "trivial": false
+        },
+        {
           "date": "2026-11-13",
           "duration_minutes": 30,
           "has_summary": true,
@@ -4153,7 +4160,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 4
+      "meeting_count": 5
     },
     {
       "slug": "Developer-Experience-SIG-EU",
