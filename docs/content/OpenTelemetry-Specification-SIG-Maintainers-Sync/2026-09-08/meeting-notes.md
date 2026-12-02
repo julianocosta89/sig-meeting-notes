@@ -1,0 +1,72 @@
+## Meeting Notes
+
+### Attendees
+- Robert Pająk (Splunk)
+- [Daniel Dyla](mailto:dyladan@gmail.com)(Dynatrace)
+- Michele Mancioppi (Dash0)
+- Liudmila Molkova (Google)
+- Bob Strecansky (Intuit)
+- Josh Suereth (Google)
+- Puneet Singh
+- David Ashpole (Google)
+- Trent Mick (Elastic)
+- Matt Wear (Dash0)
+- Reiley Yang (Microsoft) - *Need to drop off during the middle of the meeting due to an incident*
+- Jeremy Blythe
+- Bhaskar Banerjee (Capital One)
+- Abiy Asfaw (Capital One)
+- Jason (Splunk)
+- Jack Berg (Grafana Labs)
+- Tigran Najaryan.
+- Armin Ruech (Dynatrace)
+- Diego Hurtado (Dash0)
+- [Igor Peschinskii](mailto:igor.peschinskii@datadoghq.com)(Datadog)
+- Tyler Yahn (Splunk)
+
+### Agenda
+- [pellared, 15 min] Status check of [Span Event API deprecation plan](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/4430-span-event-api-deprecation-plan.md) . What is left and what is the plan?
+  - Current state [https://opentelemetry.io/blog/2026/deprecating-span-events/#what-should-you-do](https://opentelemetry.io/blog/2026/deprecating-span-events/#what-should-you-do)
+  - [Stabilize recording exceptions as logs in HTTP and DB instrumentations #3554](https://github.com/open-telemetry/semantic-conventions/issues/3554)
+  - [Stabilize general event semantic conventions #4092](https://github.com/open-telemetry/semantic-conventions/issues/4092)
+  - Jack:
+    - I tried making progress on this 12/2025, but failed to get any interest / attention:
+    - [https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/15572](https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/15572)
+    - [https://github.com/open-telemetry/opentelemetry-java/pull/7907](https://github.com/open-telemetry/opentelemetry-java/pull/7907)
+  - Logs are hard to see in console and alternative destinations
+    - span events -> Logs creates expectations that logs api is for general use (and behaves as you expected - appears in different places)
+  - Would/should SDK complain when logs pipeline is not configured, but user opted into logs instead of span events
+    - Please open an issue
+  - Logs API unstable?
+- [Puneet | 7 min] Clarify No-op Meter with MeterConfigurator
+  - [https://github.com/open-telemetry/opentelemetry-specification/issues/5301](https://github.com/open-telemetry/opentelemetry-specification/issues/5301)
+  - Dynamic config is underspecified
+  - Maybe we should separate Noop and Disabled and clarify spec language around it
+- [Liudmila, 5 min] Span type [https://github.com/open-telemetry/opentelemetry-specification/pull/5233](https://github.com/open-telemetry/opentelemetry-specification/pull/5233)
+  - call for review
+  - uniqueness guarantees
+- [Trask, 2 min] Request from Security SIG to review these PRs
+  - Zizmor ([https://github.com/open-telemetry/sig-security/issues/293](https://github.com/open-telemetry/sig-security/issues/293))
+    - [OpAMP Go #613](https://github.com/open-telemetry/opamp-go/pull/613)
+    - [OpAMP Specification #392](https://github.com/open-telemetry/opamp-spec/pull/392)
+    - [~~eBPF Instrumentation #3202~~](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/pull/3202)
+    - [Erlang #1028](https://github.com/open-telemetry/opentelemetry-erlang/pull/1028)
+    - [Helm Charts #2356](https://github.com/open-telemetry/opentelemetry-helm-charts/pull/2356)
+    - [Lambda #2559](https://github.com/open-telemetry/opentelemetry-lambda/pull/2559)
+    - [Network #484](https://github.com/open-telemetry/opentelemetry-network/pull/484)
+    - [~~PHP Instrumentation #319~~](https://github.com/open-telemetry/opentelemetry-php-instrumentation/pull/319)
+    - [Ruby Instrumentation #99](https://github.com/open-telemetry/opentelemetry-ruby-instrumentation/pull/99)
+    - [Rust Contrib #735](https://github.com/open-telemetry/opentelemetry-rust-contrib/pull/735)
+    - [~~Swift #1177~~](https://github.com/open-telemetry/opentelemetry-swift/pull/1177)
+    - [Swift Core #104](https://github.com/open-telemetry/opentelemetry-swift-core/pull/104)
+  - Scorecard ([https://github.com/open-telemetry/sig-security/issues/311](https://github.com/open-telemetry/sig-security/issues/311))
+    - [Go Instrumentation #3776](https://github.com/open-telemetry/opentelemetry-go-instrumentation/pull/3776)
+    - [Erlang #1030](https://github.com/open-telemetry/opentelemetry-erlang/pull/1030)
+    - [PHP Distro #148](https://github.com/open-telemetry/opentelemetry-php-distro/pull/148)
+    - [Rust #3631](https://github.com/open-telemetry/opentelemetry-rust/pull/3631)
+    - [PHP Instrumentation #322](https://github.com/open-telemetry/opentelemetry-php-instrumentation/pull/322)
+    - [Network #483](https://github.com/open-telemetry/opentelemetry-network/pull/483)
+    - [PHP #2045](https://github.com/open-telemetry/opentelemetry-php/pull/2045)
+- [carlos] Propagators global is not a hard requirement anymore: [https://github.com/open-telemetry/opentelemetry-specification/pull/5294](https://github.com/open-telemetry/opentelemetry-specification/pull/5294)
+  - post in the spec channel and merge it by the end of the day tomorrow unless there is a pushback
+- we're due for release
+  - Liudmila will make one

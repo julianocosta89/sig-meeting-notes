@@ -1,0 +1,54 @@
+## Meeting Notes
+
+### Attendees
+- Diego Hurtado (Dash0)
+- Reiley Yang (Microsoft)
+- David Ashpole (Google)
+- Carlos Cortez (Dash0)
+- Christophe Kamphaus
+- Tyler Helmuth (Grafana Labs)
+- Jason (Splunk)
+- Matt Wear (Dash0)
+- Israel Blancas (Coralogix)
+- Puneet Singh
+- Alex Boten (Grafana)
+- Armin Ruech (Dynatrace)
+- Michele Mancioppi (Dash0)
+- Aleksandar Hadzibabic
+- Tyler Yahn (Splunk)
+
+### Agenda
+- [Recurring topic until further notice][20m] Stable by default
+- [name | requested timebox mins] Topic
+  - Links
+- [Trask, 5 min] Exponential histograms by default? (e.g. in Java agent 3.0)
+  - I didn’t find any specification language allowing this
+  - Not sure Spec is *clear* on this - do we allow this? Is this a breaking change?
+    - Yes, SDK Spec wise this is a SHOULD, not a MUST.
+  - Not only about semconv but about the SDK itself - global change.
+  - This will result in a MAJOR version bump for ALL SDKs.
+  - Probably exp histogram is expensive, we still have to work on it.
+    - The default buckets for exponential histogram might be too much.
+- [pellared (offline?), 10 min] [Assess availability reports from authenticated clients #351](https://github.com/open-telemetry/sig-security/pull/351)
+  - **Concern:** A generic rule that excludes availability issues involving authenticated clients by default could filter out legitimate security vulnerabilities, including issues similar to [CVE-2024-36129](https://opentelemetry.io/blog/2024/cve-2024-36129/?utm_source=chatgpt.com). Additional hypothetical examples are described [here](https://github.com/open-telemetry/sig-security/pull/351#discussion_r4585127412) and [here](https://github.com/open-telemetry/sig-security/pull/351#discussion_r4585612907).
+  - It may not be feasible to address every reported denial-of-service vulnerability. However, such reports should still be tracked and assessed as potential security issues rather than excluded from consideration by default.
+  - **Discussion goal:** Agree on appropriate criteria for triaging, tracking, and classifying availability reports involving authenticated clients.
+  - Reporting a CVE for every possible *authenticated* attack doesn’t feel like the best use of maintainers time - at the same time, an user may take down a service down even being authenticated (in purpose or not).
+  - We need to keep discussing this, and involve maintainers as they will be impacted.
+- [Christophe, 10m] Span lifecycle events
+  - Draft: [https://github.com/open-telemetry/semantic-conventions/issues/2133#issuecomment-6951032810](https://github.com/open-telemetry/semantic-conventions/issues/2133#issuecomment-6951032810)
+  - If this becomes official, people will become an ecosystem and create a new model. Are we comfortable having two models? [Michele] Nobody wants to have TWO full models to ingest spans.
+  - Important question: are we planning to use this as a complementary or standalone model (for long running spans)? Christophe: it would be configurable.
+  - Would this be used by the instrumentation OR SDK?
+    - [Liudmila] Log technically don’t have parent-child relationship, and Christophe mentioned we can include trace/span ids.
+    - [Carlos] previous prototype used a custom SpanProcessor (SDK).
+    - [Christophe] Manual could be a thing if you know you have a long running span, hence instrumentation.
+    - [Trask] Used by all spans or some spans that you know have the tendency to become long running ones?
+    - [Michele] End users will definitely want to create *actual* spans from these events, and the architecture for their observability pipeline would be very similar to the two-tiered one with load-balancing exporters that is needed for tail sampling and metrics aggregations, and that exacerbates the adoption issues with the latter we already have.
+    - [Reiley] Feels similar to profiling events.
+    - [Jason] In the client side there’s something similar enough, via session events, although there’s no spec around it yet.
+- [Tyler] Helm chart Heartbeat update (5 mins)
+- [Suereth] Entities - Updating Scope - [https://github.com/open-telemetry/opentelemetry-specification/pull/5361](https://github.com/open-telemetry/opentelemetry-specification/pull/5361)
+  - Global id for components that didn’t start with a global id notion.
+- [Michele] Merge [https://github.com/open-telemetry/opentelemetry-specification/pull/5308](https://github.com/open-telemetry/opentelemetry-specification/pull/5308) ?
+  - Merging on Wednesday
