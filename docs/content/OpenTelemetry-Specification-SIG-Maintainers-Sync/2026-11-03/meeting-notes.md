@@ -1,0 +1,53 @@
+## Meeting Notes
+
+### Attendees
+- Robert Pająk (Splunk)
+- Florian Lehner (Datadog)
+- Liudmila Molkova (google)
+- [Daniel Dyla](mailto:dyladan@gmail.com)
+- David Ashpole (Google)
+- Prashant Srivastava (AWS)
+- Jason (Splunk)
+- Josh Suereth (Google)
+- Dmitry Anoshin (Splunk)
+- Armin Ruech (Dynatrace)
+- Matt Wear (Dash0)
+- Christophe Kamphaus
+- Tyler Yahn (Splunk)
+- Alex Boten (Grafana)
+- Ted Young (Grafana Labs)
+- Reiley Yang (Microsoft)
+- Puneet Singh
+
+### Agenda
+- ((( Kubecon graduation party: [https://splunk.swoogo.com/SplunkOTelGraduation](https://splunk.swoogo.com/SplunkOTelGraduation) )))
+- [Trask, 5 min] [Use included/excluded selectors for HTTP header capture](https://github.com/open-telemetry/opentelemetry-configuration/pull/798)
+- [Trask, 5 min] [Align database operation duration histogram buckets](https://github.com/open-telemetry/semantic-conventions/pull/4302)
+  - is adding new boundaries allowed (not breaking)
+    - data model allows it
+    - todo: check if it's explicitly written in the spec ([joshuasuereth@google.com](mailto:joshuasuereth@google.com))
+  - moving to exponential as default
+    - new SIGs can use exponential by default
+    - distros can do with a major version bump
+    - could be updated in non-breaking manner?
+      - accuracy and threshold could change
+      - cost would also change (memory consumption, CPU, storage cost)
+- [Prashant, 10 mins] [OTEP: Span-derived metrics](https://github.com/open-telemetry/opentelemetry-specification/pull/5377)
+  - span metrics can be SDK feature
+  - this would be a reason to have it in the spec, so it does not describe collector-only concept
+  - let's move forward with collector-specific or general semconv
+- [pellared, 1 min] Merging after the call  [Mark environment variable context propagation carriers as Stable #5389](https://github.com/open-telemetry/opentelemetry-specification/pull/5389)
+- [pellared, 2 min] [Add Traces Data Model document #5238](https://github.com/open-telemetry/opentelemetry-specification/pull/5238)
+  - please review, merge in 2 weeks?
+- [pellared, 3 min] [Extend security exception to runtime and dependency requirements #5404](https://github.com/open-telemetry/opentelemetry-specification/pull/5404)
+- [pellared, 3 min] [Distinguish availability vulnerabilities from capacity issues #348](https://github.com/open-telemetry/sig-security/pull/348)
+- [pellared, 2 min] PTAL [OTEP: Add zstd as a specified OTLP compression codec #5321](https://github.com/open-telemetry/opentelemetry-specification/pull/5321)
+- [dashpole, 10 min] [OTEP: Instrumentation Stability API](https://github.com/open-telemetry/opentelemetry-specification/pull/5399)
+  - java instr: most experimental things are attrs, not defined in semconv, off by default, behind feature flag
+  - to follow up: attributes + things in instrumentations, but  not in semconv
+    - tracer.isEnabled(Experimental)
+- [dashpole, 5 min] [OTEP: OTLP Exporter Authentication](https://github.com/open-telemetry/opentelemetry-specification/pull/5395)
+  - not for content signing, but for everything else!
+- [Liudmila, 10 min] [Add span type to Trace API and SDK #5378](https://github.com/open-telemetry/opentelemetry-specification/pull/5378)
+- Cancel next week for KubeCon
+- [Dmitry, 5 min] [Entity ID scope proposal](https://github.com/open-telemetry/opentelemetry-specification/pull/5361)

@@ -1,0 +1,53 @@
+## Meeting Notes
+
+### Attendees
+- Jason (Splunk)
+- Dylan Russell
+- Diego Hurtado (Dash0)
+- Jack Berg (Grafana Labs)
+- Robert Pająk (Splunk)
+- Carlos Cortez (Dash0)
+- Armin Ruech (Dynatrace)
+- David Ashpole (Google)
+- Ted Young (Grafana Labs)
+- [Ivo Anjo](mailto:ivo.anjo@datadoghq.com) (Datadog)
+- Tyler Helmuth (Grafana Labs)
+- Tigran Najaryan (Splunk)
+- Matt Wear (Dash0)
+- Tyler Yahn (Splunk)
+- Pranav Sharma (Google)
+- Reiley Yang (Microsoft)
+- Alex Boten (Grafana Labs)
+
+### Agenda
+- [carlos][0 min] FYI 1.62.0 Release: [https://github.com/open-telemetry/opentelemetry-specification/pull/5371](https://github.com/open-telemetry/opentelemetry-specification/pull/5371)
+- [jack, 10 min] SIG Heartbeat  - Java: SDK + Instrumentation
+  - What are the 3 most important things for your SIG?
+    - [Instrumenter API](https://github.com/open-telemetry/opentelemetry-java-instrumentation/blob/main/docs/contributing/using-instrumenter-api.md), with 170-200+ instrumentations (depending how you count), the instrumenter API is a crucial abstraction that helps maintain consistency, quality, and maintainability
+    - [Upcoming java agent 3.0 release](https://opentelemetry.io/blog/2026/java-agent-3.0-preview/), including stable db, code conventions, and large update to message instrumentation (1.24.0 -> 1.43.0)
+      - We’re selective about major version bumps:
+        - API and SDK are still on 1.x, and want to keep it that way indefinitely
+        - Java agent does and will continue to do major version bumps. No fixed schedule, but 3.x is soon and 2.x was ~20 months ago. Continue to support previous major version with security patches.
+  - What do you need from the community? GC? TC?
+    - More folks interested in pursuing approver and maintainer. Things are not going as well as the team numbers suggest ([*-java](https://github.com/open-telemetry/opentelemetry-java#contributing), [*-java-instrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation#contributing)). Scope is large and many people have significant other responsibilities.
+    - Stable [instrumentation config API](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/configuration/api.md)
+      - Promises to provide language agnostic, highly expressive, instrumentation config. I.e. a single configuration file can configure the behavior of http client instrumentation libraries across your whole environment.
+      - [https://github.com/open-telemetry/opentelemetry-specification/issues/4889](https://github.com/open-telemetry/opentelemetry-specification/issues/4889) Primarily blocked by prototypes in other languages
+      - The otel java ecosystem has leaned heavily into declarative config. so much so that internally, all config is accessed using the declarative config API, and there is a shim that makes data accessible when a user is using env vars.
+  - What’s a thing your SIG does that no other ones do?
+    - Extent of leaning into AI / copilot on the instrumentation side ([https://gist.github.com/trask/5dfce90545f8bee54ff78791dab5ee53](https://gist.github.com/trask/5dfce90545f8bee54ff78791dab5ee53))
+- [pellared, 5 min] [Versioning: Allow security-related behavior and configuration changes #5357](https://github.com/open-telemetry/opentelemetry-specification/pull/5357)
+  - Blog post: [https://github.com/open-telemetry/opentelemetry.io/pull/12106](https://github.com/open-telemetry/opentelemetry.io/pull/12106)
+- [pellared, 5 min] [SDK: allow no timeout for export to synchronous non-network output #5355](https://github.com/open-telemetry/opentelemetry-specification/pull/5355)
+  - [jack] How pedantic we want to be looking for all the corner cases in the Spec? We may end up with a horrible-to-read Specification.
+- [pellared, 3 min] [Clarify that OTLP exporter timeout bounds the entire batch export #5347](https://github.com/open-telemetry/opentelemetry-specification/pull/5347)
+  - Planning to merge today
+  - [carlos] Planning to merge before or after our release?
+    - Before :)
+- [liudmila / david] Config and signal requirement levels
+  - Do we want configuration on the SDK or the instrumentation library?
+  - [David]
+    - Across signals, we should unify how to communicate that we want a set of telemetry data.
+    - API (SDK?) should align with that semconv exposes.
+    - The default semconv values should be expressed via the API (SDK?)
+    - We may be missing small knobs in the API (SDK?)

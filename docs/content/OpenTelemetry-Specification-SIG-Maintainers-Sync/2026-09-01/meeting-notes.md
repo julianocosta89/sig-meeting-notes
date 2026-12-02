@@ -1,0 +1,71 @@
+## Meeting Notes
+
+### Attendees
+- Armin Ruech (Dynatrace)
+- Bob Strecansky (Intuit)
+- Diego Hurtado (Dash0)
+- Robert Pająk (Splunk)
+- Josh Suereth (Google)
+- Jason (Splunk)
+- Tigran Najaryan (Splunk)
+- Reiley Yang (Microsoft)
+- Jeremy Blythe
+- [Daniel Dyla](mailto:dyladan@gmail.com)(Dynatrace)
+- Josh MacDonald (Microsoft)
+- Matt Wear (Dash0)
+- Michał Jarmółkiewicz (SAP)
+- David Ashpole (Google)
+- Tyler Yahn (Splunk)
+
+### Agenda
+- [suereth | 10 min ] Entities Spec PRs Inflight
+  - Clarifying startup - [https://github.com/open-telemetry/opentelemetry-specification/pull/5057](https://github.com/open-telemetry/opentelemetry-specification/pull/5057)
+    - Allows for async resource detection in [node.js](http://node.js)
+    - Formalizing "resource provider" concept for how to create Resource and run detectors vs. implicit.
+  - Expanding named-resource detectors to be entity-aware - [https://github.com/open-telemetry/opentelemetry-specification/pull/5147](https://github.com/open-telemetry/opentelemetry-specification/pull/5147)
+    - Pending - Removing opt-in flags
+- [carlos][5 min] Make global propagators optional: [https://github.com/open-telemetry/opentelemetry-specification/pull/5294](https://github.com/open-telemetry/opentelemetry-specification/pull/5294)
+- [carlos][5 min] No-op being part of the API or not: [https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/library-guidelines.md#api-and-minimal-implementation](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/library-guidelines.md#api-and-minimal-implementation)
+  - No normative language. WDYT?
+    - [pellared] It is language specific. Note e.g. [https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/logs/noop.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/logs/noop.md). For instance, in OTel Go, No-Op is a separate package which is part of API Go module: [https://pkg.go.dev/go.opentelemetry.io/otel/log/noop](https://pkg.go.dev/go.opentelemetry.io/otel/log/noop) . I also see these as “implementation guidelines” and I feel that the current documentation is good. I like that e.g. it says “*SDK implementation is a separate (optional) dependency. When it is plugged in it substitutes the minimal implementation that is included in the API package (exact substitution mechanism is language dependent).*”
+- [trask, 5-10 min] [Clarify database `server.address` for multi-server clients](https://github.com/open-telemetry/semantic-conventions/pull/4058)
+  - E.g. client-side load balancing, seed servers, service discovery
+  - Ran into while updating Java database instrumentations to stable database semconv
+  - Discussed in SemConv SIG last 2 weeks
+  - Similar issue encountered a few months ago in RPC semconv
+  - Bringing here for broader awareness / feedback
+  - This is the key new section: [https://github.com/trask/semantic-conventions/blob/11c6ff98678d840812808f84d973f6606cf6029e/docs/db/database-spans.md#database-server-address](https://github.com/trask/semantic-conventions/blob/11c6ff98678d840812808f84d973f6606cf6029e/docs/db/database-spans.md#database-server-address)
+  - Will apply similar to messaging semconv in the future
+- [suereth, 10min] OpenTelemetry Proto - Triage and next steps / efforts
+  - Triage outlined several major themes on issues - here's progress so far
+    - Build Issues
+      - build-tools is now up-to-date and on renovate
+      - Unclear if OSX docker issues remain.
+    - Doc clarification - almost complete, remaining PRs
+      - [https://github.com/open-telemetry/opentelemetry-proto/pull/855](https://github.com/open-telemetry/opentelemetry-proto/pull/855)
+      - [https://github.com/open-telemetry/opentelemetry-proto/pull/854](https://github.com/open-telemetry/opentelemetry-proto/pull/854)
+    - Profiling - SIG is on it
+    - OTLP Transport Hardening & Error Interoperability - Would like to start next
+      - Clarify HTTP Content-Type matching for protobuf error Status responses (#640).
+      - Amend spec so Retry-After is ignored for non-retryable response codes (#624).
+      - Specify retryable partial success record index payload for logs (#470).
+      - Design graceful receiver shutdown notification mechanism (#762).
+      - Clarify client/server scope for gRPC status codes (#506).
+      - Bugs
+        - [https://github.com/open-telemetry/opentelemetry-proto/issues/762](https://github.com/open-telemetry/opentelemetry-proto/issues/762)
+        - [https://github.com/open-telemetry/opentelemetry-proto/issues/718](https://github.com/open-telemetry/opentelemetry-proto/issues/718)
+        - [https://github.com/open-telemetry/opentelemetry-proto/issues/640](https://github.com/open-telemetry/opentelemetry-proto/issues/640)
+        - [https://github.com/open-telemetry/opentelemetry-proto/issues/624](https://github.com/open-telemetry/opentelemetry-proto/issues/624)
+        - [https://github.com/open-telemetry/opentelemetry-proto/issues/524](https://github.com/open-telemetry/opentelemetry-proto/issues/524)
+        - [https://github.com/open-telemetry/opentelemetry-proto/issues/506](https://github.com/open-telemetry/opentelemetry-proto/issues/506)
+        - [https://github.com/open-telemetry/opentelemetry-proto/issues/470](https://github.com/open-telemetry/opentelemetry-proto/issues/470)
+    - Traces & Metrics Specification Consistency
+      - Need to clarify "is it the span or the span-parent" for a few fields.
+      - e.g. [https://github.com/open-telemetry/opentelemetry-proto/issues/574](https://github.com/open-telemetry/opentelemetry-proto/issues/574)
+- [dashpole, 5min] Stabilizing maxExportBatchSize for metrics
+  - [https://github.com/open-telemetry/opentelemetry-specification/pull/5291](https://github.com/open-telemetry/opentelemetry-specification/pull/5291)
+  - Please raise concerns if you have any.
+- [michal 3min] Optional fallback URL for OTLP exporters
+  - Issue: #4973 – Fallback/failover endpoint support for OTLP exporters
+  - Draft OTEP PR: [https://github.com/open-telemetry/opentelemetry-specification/pull/5293](https://github.com/open-telemetry/opentelemetry-specification/pull/5293)
+  - Feedback: This would be a rather large effort to implement in all SDK language repos (and to get it right each time), it would be much more suitable to solve this once in the Collector which would take care of this in the agent/sidecar mode (or gateway towards a backend).

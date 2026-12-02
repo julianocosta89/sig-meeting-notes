@@ -1,0 +1,55 @@
+## Meeting Notes
+
+### Attendees
+- Carlos Cortez (Dash0)
+- Robert Pająk (Splunk)
+- Tyler Yahn (Splunk)
+- Liudmila Molkova (google)
+- Sridhar Reddy Survi (mastercard)
+- Puneet Singh
+- [Florian Lehner](mailto:florian.lehner@elastic.co) (Elastic)
+- [Ivo Anjo](mailto:ivo.anjo@datadoghq.com) (Datadog)
+- Riccardo Magliocchetti (Elastic)
+- Trent Mick (Elastic)
+- Matt Wear (Dash0)
+- Antoine Toulme (Splunk)
+- Israel Blancas (Coralogix)
+- Armin Ruech (Dynatrace)
+
+### Agenda
+- REMINDER: New Zoom room (access via Linux Foundation platform link), see up-to-date calendar invite
+  - [https://zoom-lfx.platform.linuxfoundation.org/meeting/95245321119?password=c980de03-73f4-4e15-bf70-06a634c794a9](https://zoom-lfx.platform.linuxfoundation.org/meeting/95245321119?password=c980de03-73f4-4e15-bf70-06a634c794a9)
+- Remove attribute ordering from spec compliance matrix
+  - [https://github.com/open-telemetry/opentelemetry-specification/pull/5205](https://github.com/open-telemetry/opentelemetry-specification/pull/5205)
+  - merge by the end of the week
+- [suereth, 2min] Build Tools changes for proto build - [https://github.com/open-telemetry/build-tools/pull/493](https://github.com/open-telemetry/build-tools/pull/493)
+  - ask for spec sponsors to review
+- [suereth, 5 min] bazel support for OpenTelemetry-proto - two main decisions
+  - For automated publish - our project needs to be a bazel module/build
+  - Do we just bundle proto or do we bundle language builds?
+  - [https://github.com/open-telemetry/opentelemetry-proto/pull/827](https://github.com/open-telemetry/opentelemetry-proto/pull/827)
+  - Proposal is to remove bazel from the repo
+    - publishing failed last time - never worked
+    - key question: do we want to maintain bazel build
+    - bazel users would keep otel build in bazel community repo
+    - Create an issue proposing to remove bazel build, if no feedback, just remove
+- [riccardo, 1 min] Any review for trace continuation strategy appreciated  [https://github.com/open-telemetry/opentelemetry-specification/pull/5055](https://github.com/open-telemetry/opentelemetry-specification/pull/5055)
+- [Diego] [https://github.com/open-telemetry/opentelemetry-specification/issues/](https://github.com/open-telemetry/opentelemetry-specification/issues/5207)
+  - alternative discussed on prev call: stale issue closure after X month (12?)
+  - can be both: staleness + proactive (AI or human driven)
+  - [https://github.com/open-telemetry/opentelemetry-specification/pull/5208](https://github.com/open-telemetry/opentelemetry-specification/pull/5208)
+    - if it's personal (a human closes), we need to find authentic words
+  - what is the goal of closing
+    - repos with a lot of open issues can be perceived 'unmaintained'
+  - issues-staling has its own message - we can see and polish it
+    - after it's done, we can do better
+- [Sridhar] Proposal: Fallback/failover endpoint support for OTLP exporters [https://github.com/open-telemetry/opentelemetry-specification/issues/4973](https://github.com/open-telemetry/opentelemetry-specification/issues/4973)
+  - sidecar and collector queues: heavy, impacts application resources
+    - CloudFoundry (PCF)
+      - PCF might add collector as part of the platform
+    - limited set of options to run collector (e.g. no docker)
+    - 20k microservices
+  - if you want a buffer, you probably don't want it to be in your application
+    - PCF would rescale and kill container
+  - custom kafka exporters
+  - Please explore delegating collector in the SDK as suggested in [https://github.com/open-telemetry/opentelemetry-java/pull/8197#issuecomme	nt-4179084645](https://github.com/open-telemetry/opentelemetry-java/pull/8197#issuecomment-4179084645)

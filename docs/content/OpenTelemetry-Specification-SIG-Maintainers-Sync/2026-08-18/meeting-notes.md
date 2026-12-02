@@ -1,0 +1,61 @@
+## Meeting Notes
+
+### Attendees
+- Josh MacDonald (Microsoft)
+- Tristan Sloughter (Serve)
+- Sven Cowart (ElastiFlow)
+- Bob Strecansky (Intuit)
+- [Florian Lehner](mailto:florian.lehner@elastic.co) (Elastic)
+- Alex Boten (Grafana Labs)
+- Jack Berg (Grafana Labs)
+- Jason (Splunk)
+- Diego Hurtado (Dash0)
+- [Ivo Anjo](mailto:ivo.anjo@datadoghq.com)(Datadog)
+- Cijo Thomas (Microsoft)
+- Armin Ruech (Dynatrace)
+- Trask Stalnaker (Microsoft)
+- Tyler Yahn (Splunk)
+- Ted Young (Grafana Labs)
+- Josh Suereth (Google)
+- Reiley Yang (Microsoft)
+- Riccardo Magliocchetti (Elastic)
+- Matt Wear (Dash0)
+- Michele Mancioppi (Dash0)
+
+### Agenda
+- [pellared, 15 min] [Allow concurrent LogRecordExporter.Export calls #5279](https://github.com/open-telemetry/opentelemetry-specification/pull/5279)
+  - Will the same be applied to the traces SDK? (Yes.)
+  - There is a lingering debate about logs SDK concurrency requirements for processors vs exporters. In Java, exporters return a future and processors wait. Is there a way to signal concurrent-availability via promise-like abstraction? Probably this is a language-specific decision.
+  - Is there a max-concurrency setting? (Should the batch span processor or logs processor have this setting?)
+    - No currently. It is allowed to only have 1 concurrent export. This is a separate issue.
+    - OTel Rust’s BatchSpanProcessor has an experimental support for MAX_CONCURRENT_EXPORT. (experimental, as spec didnt allow it)
+  - [jmacd] Will present [opentelemetry-collector/docs/rfcs/batching-migration.md at main · open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector/blob/main/docs/rfcs/batching-migration.md)  in a future SIG
+- [mmanciop, 15m] [Expand role of service resource detector](https://github.com/open-telemetry/opentelemetry-specification/issues/5276)
+  - Give language SDKs more natural defaults for service name to avoid “unknown_service” in more cases.
+  - We are asking users to set difficult configuration just for a reasonably good service name.
+  - Ask for “built-in service detector”
+  - About “MAY” vs “SHOULD” for new detectors
+- [Sven, 10 min] Introduce the [Network SIG](https://github.com/open-telemetry/community/blob/main/projects/network.md)
+  - Focus is on networking observability as understood by network engineers, not application-level engineers.
+  - SNMP, SNMP Trap, and Netflow instrumentation wanted
+  - Level 2 through Level 4 conventions first
+- [Cijo, 5 min] - [https://github.com/open-telemetry/semantic-conventions/issues/3985](https://github.com/open-telemetry/semantic-conventions/issues/3985) Adding Spec-Approvers as approvers for sem-conventions for Sdk-Health
+  - Approve this please.
+- [Trask, 10 min] initial HTTP conformance test PRs are up
+  - [Go](https://github.com/open-telemetry/semantic-conventions-conformance/pull/40)
+  - [Python](https://github.com/open-telemetry/semantic-conventions-conformance/pull/41)
+  - [.Net](https://github.com/open-telemetry/semantic-conventions-conformance/pull/42)
+  - [JavaScript](https://github.com/open-telemetry/semantic-conventions-conformance/pull/43)
+  - [Rust](https://github.com/open-telemetry/semantic-conventions-conformance/pull/62)
+  - [PHP](https://github.com/open-telemetry/semantic-conventions-conformance/pull/65)
+  - Questions:
+    - Will there be a central repository or a runner in every repository? Answer: both, because we want CI test failures to happen in the repos, and because we want central benchmarks reported from the conformance repo. (This is prototyped.)
+      - [https://github.com/open-telemetry/opentelemetry-rust-contrib/blob/main/.github/workflows/weaver-live-check-actix.yml](https://github.com/open-telemetry/opentelemetry-rust-contrib/blob/main/.github/workflows/weaver-live-check-actix.yml)
+      - [https://github.com/open-telemetry/opentelemetry-rust-contrib/blob/main/.github/workflows/weaver-live-check-tower.yml](https://github.com/open-telemetry/opentelemetry-rust-contrib/blob/main/.github/workflows/weaver-live-check-tower.yml) Rust has this in its contrib repo
+    - Where? [open-telemetry/semantic-conventions-conformance](https://github.com/open-telemetry/semantic-conventions-conformance)
+    - Theme: we are both trying to automate semantic conventions behavior as well as performance behavior.
+    - Some existing work in otel-python-contrib
+    - Sharing few areas where similar/same idea was exercised:
+      - [https://github.com/open-telemetry/otel-arrow/blob/main/.github/workflows/df-engine-internal-observability.yml](https://github.com/open-telemetry/otel-arrow/blob/main/.github/workflows/df-engine-internal-observability.yml)
+      - [https://github.com/open-telemetry/opentelemetry-rust/pull/3565](https://github.com/open-telemetry/opentelemetry-rust/pull/3565)
+      - Weaver tooling needs more development.

@@ -1,0 +1,68 @@
+## Meeting Notes
+
+### Attendees
+- Reiley Yang (Microsoft)
+- Florian Lehner
+- Josh Suereth
+- Jack Berg (Grafana Labs)
+- Jason (Splunk, [Android, Kotlin, Java])
+- Robert Pająk (Splunk)
+- Trask Stalnaker (Microsoft)
+- Severin Neumann (Bronto, SIG Comms)
+- Matt Wear (Dash0)
+- Michele Mancioppi (Dash0)
+- Marylia (Grafana Labs)
+- Padmasri
+- Ted Young (Grafana Labs)
+- Jay DeLuca (Grafana Labs)
+- David Ashpole (Google)
+- Armin Ruech (Dynatrace)
+- Tyler Yahn (Splunk)
+- Cijo Thomas (Microsoft)
+- Jeremy Blythe
+- Stephanie (Dell)
+
+### Agenda
+- [pellared, 5 min] PTAL [Stabilize Attribute and Attribute Collection representation for non-OTLP #5149](https://github.com/open-telemetry/opentelemetry-specification/pull/5149)
+  - It does not have a lot of approvals, but I do not see a reason to wait longer. Please review and let's merge it next week :)
+- [pellared, 10 min] Discuss and asking for feedback: [https://github.com/open-telemetry/opentelemetry-specification/issues/4911#issuecomment-5669985533](https://github.com/open-telemetry/opentelemetry-specification/issues/4911#issuecomment-5669985533)
+  - Fields exempt from attribute limits:
+    - Resource attributes
+    - Metric attributes
+    - Scope attributes
+  - Notes from the discussion:
+    - Do we think there should be limits - YES (including resource attributes, metrics attributes, scope attributes, etc. - all of them)
+    - Should there be a limit by default, or this is opt-in?
+    - [jack] Could we treat this similar to complex attributes? That is:
+      - Analyze user impact
+      - And if impact is small, have a policy where we communicate that a change is coming in the default behavior and give considerable lead time (say 6-12 months)
+      - Some users will be impacted by the change in default count limit from none to 128, but if the number of users is small and if there is ample lead time / communication, then perhaps we can justify a fix for the good of the ecosystem
+  - Question: is changing this a breaking change or a bug fix?
+    - The default count limit = 128, default length limit = infinity.
+    - OTLP requests / responses now have a limit, which somewhat relates / fixes this.
+    - Could we add some sort of config option to opt into new limits, such that by default you continue to get unbound resource/metric/scope attributes?
+  - Action items:
+    - [pellared]: Create tracking issues(s)
+    - [pellared]: Plan the coordination/messaging/communication (e.g. blog posts)
+    - [pellared]: I consider creating an OTEP with execution plan
+- [severin, 15min] Ecosystem & Registry freeze for [opentelemetry.io](http://opentelemetry.io)
+  - SIG Comms decided to stop taking in PRs and issues for the registry and ecosystem pages (vendors, adopters, integrations), because we struggle to keep up with them while also keeping up with all the other things happening on the repo. I’d like to chat with maintainers about this
+  - [https://github.com/open-telemetry/opentelemetry.io/issues/11377](https://github.com/open-telemetry/opentelemetry.io/issues/11377)
+  - The usage stats [https://github.com/open-telemetry/opentelemetry.io/issues/11377#issuecomment-5371798004](https://github.com/open-telemetry/opentelemetry.io/issues/11377#issuecomment-5371798004)
+  - [Ted] consider calling for help in a blog (Jay DeLuca is on this)
+- [carlos] Call out for maintainers to pay attention to criteria for auto-instrumentation & SDK injection: [https://github.com/open-telemetry/opentelemetry-specification/pull/5308](https://github.com/open-telemetry/opentelemetry-specification/pull/5308)
+  - Particularly the section pointed out by Jack, regarding fail safe. [https://github.com/open-telemetry/opentelemetry-specification/pull/5308#discussion_r4009993077](https://github.com/open-telemetry/opentelemetry-specification/pull/5308#discussion_r4009993077)
+  - [Trask] consider sending a reminder on the maintainers Slack channel
+  - [Jack] auto-instrumentation SHOULD NOT break applications, needs to codify it.
+  - [Michele] if OpenTelemetry auto-instrumentation breaks/crashes the user application, it is a damage to the OpenTelemetry brand
+  - [Jason] we need to be clear about build-time auto-instrumentation (build time failure is totally okay) and runtime auto-instrumentation
+    - and also clearly differentiate “auto-instrumentation” between “auto-injection”
+- [Stephanie, 10min] Introducing a proposed OCSF extension for classifying OpenTelemetry operational telemetry and event logs; seeking community feedback.
+  - [https://github.com/ocsf/ocsf-schema/issues/1727](https://github.com/ocsf/ocsf-schema/issues/1727)
+  - Suggestion - how is different from semantic conventions - this would help folks who already work on semantic conventions
+  - Suggestion - join the Monday semconvs SIG.
+- [Reiley, 1 min] FYI - we’re seeing hackers making AI prompt injection in issues and PRs, maintainers be aware!
+- [Reiley, 1 min] For maintainers - we’re defining the security expectation levels in this PR, your feedback is needed: [https://github.com/open-telemetry/sig-security/pull/324](https://github.com/open-telemetry/sig-security/pull/324)
+- [suereth, 5min] OTLP protocol negotiation (FYI - longer discussion could occur)  - [https://github.com/open-telemetry/opentelemetry-proto/pull/857](https://github.com/open-telemetry/opentelemetry-proto/pull/857)
+  - Please review the PR, we will discuss more next week
+- [suereth/dyla, 10min] Entity PR - cleaning up merge algorithm description - [https://github.com/open-telemetry/opentelemetry-specification/pull/5057](https://github.com/open-telemetry/opentelemetry-specification/pull/5057)
