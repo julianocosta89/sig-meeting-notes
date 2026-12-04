@@ -235,6 +235,8 @@ class TestGetSigInfo:
         )
 
     def test_slug_with_sig_suffix(self) -> None:
+        # 'go-sig' is aliased to 'golang-sdk', which the fixture lacks, so the
+        # generic prefix match on 'go' is used instead
         with patch("scraper.community.requests.get", return_value=self._mock_resp()):
             url = get_meeting_notes_url("Go-SIG")
         assert url == "https://docs.google.com/document/d/go-doc-id"
@@ -301,3 +303,75 @@ class TestGetSigInfo:
         with patch("scraper.community.requests.get", return_value=self._mock_resp(text)):
             url = get_meeting_notes_url("collector")
         assert url == "https://docs.google.com/document/d/reverse-id"
+
+
+_ALIAS_SIGS = """\
+## Implementation SIGs
+
+### GoLang: SDK
+
+- **Meeting notes:** [Google Doc](https://docs.google.com/document/d/golang-sdk-id)
+- **Repositories:** [open-telemetry/opentelemetry-go](https://github.com/open-telemetry/opentelemetry-go)
+
+### GoLang: Compile-Time Instrumentation
+
+- **Meeting notes:** [Google Doc](https://docs.google.com/document/d/golang-compile-id)
+
+### .NET: Automatic Instrumentation
+
+- **Meeting notes:** [Google Doc](https://docs.google.com/document/d/dotnet-auto-id)
+
+### .NET: SDK
+
+- **Meeting notes:** [Google Doc](https://docs.google.com/document/d/dotnet-sdk-id)
+
+## Localization Teams (part of SIG Communications)
+
+### Spanish (es-ES)
+
+- **Meeting notes:** [Google Doc](https://docs.google.com/document/d/spanish-id)
+"""
+
+
+class TestSlugAliases:
+    def setup_method(self) -> None:
+        community._cache = None
+
+    def _lookup(self, slug: str) -> SigInfo:
+        mock_resp = MagicMock()
+        mock_resp.text = _ALIAS_SIGS
+        mock_resp.raise_for_status = MagicMock()
+        with patch("scraper.community.requests.get", return_value=mock_resp):
+            return get_sig_info(slug)
+
+    def test_exact_alias(self) -> None:
+        assert self._lookup("Go-SIG") == SigInfo(
+            "https://docs.google.com/document/d/golang-sdk-id",
+            "https://github.com/open-telemetry/opentelemetry-go",
+        )
+
+    def test_alias_prefix(self) -> None:
+        info = self._lookup("Go-SIG-APAC")
+        assert info.meeting_notes_url == "https://docs.google.com/document/d/golang-sdk-id"
+
+    def test_longer_alias_wins(self) -> None:
+        info = self._lookup("Go-Compile-Time-Instrumentation-SIG")
+        assert info.meeting_notes_url == "https://docs.google.com/document/d/golang-compile-id"
+
+    def test_alias_beats_generic_match(self) -> None:
+        # Without the alias, 'net-sig' would prefix-match the first '.NET: …' SIG
+        info = self._lookup("NET-SIG")
+        assert info.meeting_notes_url == "https://docs.google.com/document/d/dotnet-sdk-id"
+
+    def test_localization_alias(self) -> None:
+        info = self._lookup("es-ES-Localization-SIG-Communications")
+        assert info.meeting_notes_url == "https://docs.google.com/document/d/spanish-id"
+
+    def test_alias_with_missing_target_falls_back_to_empty(self) -> None:
+        # 'sampling-sig' → 'specification-sampling', absent from the fixture
+        assert self._lookup("Sampling-SIG") == SigInfo()
+
+    def test_aliases_are_lowercase_slugs(self) -> None:
+        for alias, key in community.SLUG_ALIASES.items():
+            assert alias == alias.lower() and " " not in alias
+            assert key == key.lower() and " " not in key

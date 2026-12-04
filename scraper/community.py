@@ -57,6 +57,66 @@ _NONWORD_RE = re.compile(r"[^\w\s-]")
 _SPACE_RE = re.compile(r"\s+")
 
 
+# Meeting slugs whose names don't line up with the sigs.md headings.
+# Key: slug key (lower-case), matched exactly or as a prefix followed by "-".
+# Value: full-name key of the sigs.md section (see _name_to_full_key).
+# Checked before the generic matching in get_sig_info(); longest alias first.
+SLUG_ALIASES: dict[str, str] = {
+    "agent-management-wg": "opamp",
+    "cc-sig": "c-sdk",
+    "cicd-semconv": "semantic-conventions-cicd",
+    "client-sig": "client-instrumentation",
+    "community-demo-app": "community-demo-application",
+    "dart-flutter": "dart-and-flutter-sdk",
+    "entities-sig": "specification-entities",
+    "erlang": "erlangelixir-sdk",
+    "event-wg": "specification-logs",
+    "faas": "functions-as-a-service",
+    "genai": "semantic-conventions-and-instrumentation-genai",
+    "go-compile-time-instrumentation": "golang-compile-time-instrumentation",
+    "go-sig": "golang-sdk",
+    "k8s-semantic-convention": "semantic-conventions-k8s",
+    "llm-semantic-convention": "semantic-conventions-and-instrumentation-genai",
+    "log-sig": "specification-logs",
+    "net-sig": "net-sdk",
+    "networking": "network",
+    "opentelemetry-net-auto-instrumentation": "net-automatic-instrumentation",
+    "opentelemetry-php": "php-sdk",
+    "opentelemetry-profiling": "profiling",
+    "opentelemetry-specification-sig-maintainers-sync": (
+        "specification-general-otel-maintainers-sync"
+    ),
+    "prometheus": "prometheus-interoperability",
+    "resources-and-entities": "specification-entities",
+    "sampling-sig": "specification-sampling",
+    "semantic-convention-sig": "semantic-conventions-general",
+    "semantic-convention-tooling": "semantic-conventions-tooling",
+    "service-and-deployment-semconv": "semantic-conventions-service-and-deployment",
+    "sig-injector": "injector",
+    "sig-security": "security",
+    "system-sem-conv-stability": "semantic-conventions-system-metrics",
+    # Localization teams: "<lang>-Localization-SIG-Communications"
+    "bn-localization": "bengali",
+    "zh-cn-localization": "chinese",
+    "fr-fr-localization": "french",
+    "ja-ja-localization": "japanese",
+    "pl-pl-localization": "polish",
+    "pt-br-localization": "portuguese",
+    "ro-ro-localization": "romanian",
+    "es-es-localization": "spanish",
+    "es-localization": "spanish",
+    "uk-ua-localization": "ukrainian",
+}
+
+
+def _alias_target(target: str) -> str:
+    """Return the sigs.md key aliased by the slug key ``target``, or ""."""
+    for alias in sorted(SLUG_ALIASES, key=len, reverse=True):
+        if target == alias or target.startswith(alias + "-"):
+            return SLUG_ALIASES[alias]
+    return ""
+
+
 class SigInfo(NamedTuple):
     """Links for one SIG; either field is "" when sigs.md has none."""
 
@@ -168,8 +228,10 @@ def get_sig_info(slug: str, sigs_url: str = SIGS_URL) -> SigInfo:
     Fetches and caches sigs.md on the first call. Returns an empty SigInfo
     if no match is found or if sigs.md cannot be fetched.
 
-    Keys are tried longest first, so the most specific SIG wins (e.g.
-    'net-sdk-sig' → 'net-sdk' before 'net'). A key matches when:
+    A slug listed in SLUG_ALIASES resolves to its aliased sigs.md section
+    when that section is present. Otherwise keys are tried longest first, so
+    the most specific SIG wins (e.g. 'net-sdk-sig' → 'net-sdk' before 'net').
+    A key matches when:
     1. Exact match: slug key == name key (e.g. 'go' == 'go')
     2. Prefix match: slug starts with name key + '-' (e.g. 'go-sig' → 'go')
     3. Reverse prefix: name key starts with slug + '-' (e.g. 'collector' in 'collector-sig')
@@ -179,6 +241,10 @@ def get_sig_info(slug: str, sigs_url: str = SIGS_URL) -> SigInfo:
         _cache = _load(sigs_url)
 
     target = slug.lower()
+    aliased = _cache.get(_alias_target(target))
+    if aliased:
+        return aliased
+
     for key, info in sorted(_cache.items(), key=lambda item: -len(item[0])):
         if target == key:
             return info
