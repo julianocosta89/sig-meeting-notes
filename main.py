@@ -130,9 +130,10 @@ def _format_body_line(line: str) -> str:
 def _ensure_metadata(meeting: Meeting, transcript_path: Path) -> str:
     """Return the meeting-notes URL for the SIG; bootstrap metadata.md if absent.
 
-    If metadata.md doesn't exist in the SIG directory, fetches the URL from
-    the community README once and writes the file. Returns "" if the URL
-    cannot be determined (user can fill it in manually).
+    If metadata.md doesn't exist in the SIG directory, looks the SIG up in the
+    community sigs.md (fetched once per session) and writes the file with its
+    meeting-notes and repository URLs. Returns "" if the notes URL cannot be
+    determined (user can fill it in manually).
     """
     sig_dir = transcript_path.parent.parent
     metadata_path = sig_dir / "metadata.md"
@@ -141,10 +142,11 @@ def _ensure_metadata(meeting: Meeting, transcript_path: Path) -> str:
         ref = parse_reference(metadata_path)
         return ref["meeting_notes_url"] if ref else ""
 
-    notes_url = community.get_meeting_notes_url(meeting.sig_slug)
+    info = community.get_sig_info(meeting.sig_slug)
+    notes_url = info.meeting_notes_url
     sig_dir.mkdir(parents=True, exist_ok=True)
     metadata_path.write_text(
-        f"SIG: {meeting.sig_name}\nMeeting Notes: {notes_url}\nRepository: \n",
+        f"SIG: {meeting.sig_name}\nMeeting Notes: {notes_url}\nRepository: {info.repository_url}\n",
         encoding="utf-8",
     )
     if notes_url:

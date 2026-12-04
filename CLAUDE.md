@@ -47,7 +47,7 @@ The pipeline has three stages:
 Supporting modules:
 
 - **`scraper/gdoc.py`** — Fetches the Markdown export of a Google Doc and extracts attendees and agenda for a given meeting date. Called during transcript processing when a `metadata.md` meeting-notes URL is present.
-- **`scraper/community.py`** — Fetches the OTel community README once per session to bootstrap `metadata.md` files by mapping SIG slugs to their Google Doc meeting-notes URLs.
+- **`scraper/community.py`** — Fetches the OTel community `sigs.md` once per session to bootstrap `metadata.md` files by mapping SIG slugs to their Google Doc meeting-notes URL and first repository URL.
 - **`scraper/transcript_io.py`** — Shared I/O helpers: `parse_header()`, `parse_reference()`, and the `SEPARATOR` constant. Used by `build_site.py` and `generate_summaries.py`.
 
 **`main.py`** orchestrates the pipeline: fetches all date-range meetings, then runs `_resolve_sig()` when `--sig` is given. Before matching, the filter is looked up in `_SIG_ALIASES` (e.g. `gc` → searches for `"gc"` in the slug, `semconv` → `semantic-convention`/`semconv`/`sem-conv`); unrecognised values are used as-is. If the (expanded) terms match multiple SIG slugs it prints a numbered list and prompts the user to pick one interactively. After disambiguation it filters to the chosen slug, then processes recordings with one fresh Playwright browser context per recording (to avoid session state leakage), skipping already-downloaded transcripts, and writing output to `docs/content/{sig-slug}/YYYY-MM-DD/transcript.md`. Meeting notes are fetched from Google Docs and written to `meeting-notes.md` alongside the transcript.
