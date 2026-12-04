@@ -1,0 +1,52 @@
+## Meeting Notes
+
+### Attendees
+- Liudmila
+- Reiley
+- Tigran
+- Bogdan
+- Armin
+- Josh M.
+- Carlos
+- David
+- Jack
+
+### Agenda
+- Triage
+  - [TC spec Inbox](https://github.com/open-telemetry/opentelemetry-specification/issues?q=is%3Aopen+is%3Aissue+label%3Atriage%3Adeciding%3Atc-inbox) (issues which the GC has requested our attention on) - empty
+  - [TC community inbox](https://github.com/open-telemetry/community/issues?q=sort%3Aupdated-desc+is%3Aopen+label%3Atriage%3Atc-inbox)
+    - [https://github.com/open-telemetry/community/pull/3435](https://github.com/open-telemetry/community/pull/3435) - remove the tc-inbox label, Reiley to notify the GC/TC channel on Slack.
+    - [https://github.com/open-telemetry/community/pull/3452](https://github.com/open-telemetry/community/pull/3452)
+      - [Bogdan] if we define the roadmap, we need a way to make sure the execution
+      - [Reiley] If we publish the roadmap then there are new project proposals that we want to accept, do we update the roadmap?
+        - [Tigran] yes, we should
+  - [Unassigned open spec PRs](https://github.com/open-telemetry/opentelemetry-specification/pulls?q=is%3Apr+is%3Aopen+no%3Aassignee+) Assign TC members to open spec PRs - empty
+- [jack] Should we create dedicated spec maintainers group decoupled from TC?
+  - Follow the lead of dedicated proto maintainers
+  - Part of TC charter: [https://github.com/open-telemetry/community/blame/main/tech-committee-charter.md#L41](https://github.com/open-telemetry/community/blame/main/tech-committee-charter.md#L41)
+  - Would need to rethink spec sponsor
+  - Options:
+    - Existing TC members will become spec maintainers by default, however, TC members can opt-out and become approvers.
+      - [Reiley] +1, I think being a maintainer of one critical cross-language effort is expected, but it doesn’t have to be the spec repo (for example, semantic convention, proto, etc.)
+      - If we need to take this path, we need to update the TC responsibilities description in the community repo.
+    - Existing TC members must continue to serve as spec maintainers.
+      - [Tigran] +1
+    - [Reiley] Let’s do this?
+      - Introduce spec maintainers/approvers right now, add all TC members as maintainers.
+      - Identify potential maintainers outside TC and make them maintainers.
+      - If any TC member wants to step down from spec-maintainer, we’ll discuss if being a spec maintainer is a TC obligation, otherwise we’ll be lazy and not worry about it.
+  - [Bogdan] we should make sure the maintainers have visibility to all the work TC has been doing for the spec repo (e.g. triage).
+  - [Jack] the spec/maintainer meeting is already crowded - how about we invite spec maintainers to the first 15 minutes of the TC meeting?
+  - [Reiley] +1
+  - [Liudmila] +1
+- [Liudmila] [OpenInference donation](https://github.com/open-telemetry/community/issues/3467)
+  - GC are going to approving (or has approved already)
+  - I'll write due diligence
+  - This is a donation of code without manpower to maintain
+  - GenAI SIG is going to take the code, refactor it to otel and maintain
+  - This helps us reduce fragmentation in GenAI instrumentation world
+  - [Carlos] what does “donation of code without manpower to maintain” mean, a fork?
+    - [Liudmila] currently it will be a fork, and the OpenInference group will continue to maintain their current version.
+    - [Tigran] donation normally means they will transfer the IP/ownership/copyright to CNCF/OpenTelemetry. If OpenInference doesn’t “donate”, we can always fork if this is open-source (with proper license).
+    - [Liudmila] this will be a one-time fork, there won’t be continuous “sync from upstream”.
+    - [Reiley] my understanding is that “donation” and “fork” are mutually exclusive.

@@ -1,0 +1,56 @@
+## Meeting Notes
+
+### Attendees
+- Jack
+- Reiley
+- JoshS
+- David
+- Carlos
+- Armin
+- Josh M
+
+### Agenda
+- [carlos][20 min] Kotlin MP donation update: [https://docs.google.com/document/d/1FjtYLbYi7iSEYxfe9-S3m6HEsQYJwRQJjYBA3cLTfnk/edit?tab=t.0](https://docs.google.com/document/d/1FjtYLbYi7iSEYxfe9-S3m6HEsQYJwRQJjYBA3cLTfnk/edit?tab=t.0)
+  - Android SIG confirmed this is something that they would appreciate, as it would reduce what the Java SDK needs to do to support Android, as it’s getting more complex.
+  - Existing instrumentation and components will be as reused as possible (e.g. do not rewrite Okhttp instrumentation for Android, import it instead, unless you have an actual need to rewrite it).
+  - Initial things to do (can be done after accepting the donation or as requirements):
+    - Validate and stabilize the API and interop layer against the Java SDK
+    - Validate that the Kotlin SDK can smoothly run under Android AND save the Java SDK from Android required changes.
+  - Discussions
+    - Does it make sense to use Java instrumentation in KMP?
+      - Don't I need everything in KMP to cross compile?
+      - Today w/ Android Java - Java SDK has a ton of "if android, do X" for missing JDK features.
+    - What's the timeline for when KMP could be a full replacement for KMP?
+    - Are there enough folks from core OTEL to help with backwards compatibility concerns?
+    - We think this needs a stronger sponsorship level - Guiding at least.  If Carlos is around he can be this person.
+    - Let Carlos know if we need anything prior to donation.
+- [carlos] CICD SIG
+  - Everytime they add something - they want to see it implemented in other SIGs.  How can we help them?  Usually use the matrix.
+- [josh] Stabilization Efforts
+  - How active can/should we be in discussions?
+  - Specification stabilizations - e.g. the spec on stability - [https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/telemetry-stability.md](https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/telemetry-stability.md)
+  - Two things:
+    - Process
+      - Tigran's tracking bugs on every SIG
+      - Compliance Matrix
+    - Prioritization
+      - How do we finish things that are de-facto stable but may be "incomplete"
+  - [jmacd] Feel like rotating maintainers through SIGs will help
+    - We should encourage people to "use otel", i.e. view it as a user.
+    - Focus on "is it good" over "does it match specification"
+  - [reyang] Do we know what stabilization means?  What does it mean?
+    - If no one asks for a feature on the compliance matrix and they don't implement it, does that matter?
+    - Backwards compatibility breakages DO matter
+    - [jack] not all components are equal
+      - APIs - need to be very careful and 1.0 everywhere
+      - SDKs - less so
+      - Agents - even less so.
+  - [dashpole] Not as concerned about how often we release, but how often we support them.
+  - [jack] Could introduce an OTEP for a language agnostic “default_instrumentation_stability_threshold” OR “default_instrumentation_semconv_version_threshold”
+  - [dashpole] Practical ways to help
+    - Go - SIG - Set delivery goals
+    - What are the important parts of spec not implemented?
+      - [jack] Long overdue for automation around this. I.e. automatically open issues in SDK repos for spec features.+1
+  - [reiley] Do we want layers in the spec? (layer 1, layer 2, layer 3 e.g.)?
+    - We could require layer 1 but not layer 2 for SIGs, e.g.
+- [jack] Inform: the config SIG has a goal to stabilize declarative config (spec + opentelemetry-configuration schema) end of 2025 / early 2026.

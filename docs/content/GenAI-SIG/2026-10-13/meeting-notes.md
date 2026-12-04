@@ -1,0 +1,52 @@
+## Meeting Notes
+
+### Attendees
+- Pam Dixon
+- Trask
+- Omer
+- Nir
+- Ziming Liu(Alibaba)
+- Huxing Zhang(Alibaba)
+- Nida
+- Emil
+- Dylan russell (google)
+- Steve Rao(Alibaba)
+- Iwa
+- Josh Winerman (Cisco/Splunk)
+- Chris Larsen (Netflix)
+- Daniel Rolles (BearingNode)
+- Christopher Cordi
+- Pranav Sharma (Google)
+- Aaron Abbott (Google)
+- Shuwen Pan (Cisco)
+- Haotian Hu (AWS CloudWatch)
+- Sergey Sergeev (Cisco)
+- Josh Bonczkowski (New Relic)
+- Nikhil (Microsoft)
+- Liudmila
+
+### Agenda
+- (Nir and Omer) New Kubernetes project - [https://github.com/kubernetes-sigs/model-serving-signals](https://github.com/kubernetes-sigs/model-serving-signals)
+- ----
+- [Ankit, not able to attend call today. Please review this PR, would like to move forward on it.] [Realtime voice model Inference by singankit · Pull Request #394 · open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai/pull/394)
+  - Research on Google Gemini Live vs OpenAI Realtime [Designing Voice Agents in OpenTelemetry](https://docs.google.com/document/d/1JNYPFEijPVhZfdBZLHEllpo7iRwr8ImsEYb-gSm5VWA/edit?tab=t.0#heading=h.g586yaqw8riz)
+  - [Open Questions: Voice Agents](https://docs.google.com/document/d/1_Jq4-En18K2fx5QLULkjrx2pugxV9ldZ0laNaH_KVlw/edit?usp=sharing)
+  - Related: [https://github.com/open-telemetry/semantic-conventions/issues/3773](https://github.com/open-telemetry/semantic-conventions/issues/3773)
+- [dylan] [https://github.com/open-telemetry/semantic-conventions-genai/pull/543#discussion_r4260640232](https://github.com/open-telemetry/semantic-conventions-genai/pull/543#discussion_r4260640232) – proposed declarative config schema to opt in / out of attributes.. Event / Span operation enums, and a per-event / per-span attribute enum..
+  - Could make all attributes opt-outtable (probably overkill)
+  - Could make all operations opt-outtable..
+  - Let's split env var from declarative config into two PRs, first is part of stabilization, the latter can't be (config)
+    - Feature gate rather than per-attribute toggles
+    - Content capture seems to be GenAI feature and we already have GenAI instrumentation config section
+- Hanchi Wang from Microsoft: [https://github.com/open-telemetry/semantic-conventions-genai/pull/546](https://github.com/open-telemetry/semantic-conventions-genai/pull/546)
+  - Internal agent that represents server side execution
+  - [liudmila] can use main_agent? [https://github.com/open-telemetry/semantic-conventions-genai/pull/270](https://github.com/open-telemetry/semantic-conventions-genai/pull/270)
+  - Is internal agent fits for 'hosted' / 'managed' agent span definition
+    - If we have different flavor of span
+      - Is it SERVER or INTERNAL, if server then what about HTTP / RPC
+      - The same instrumentation that emits both (?) how would it know
+        - If the same instrumentation, how would it know about `gen_ai.agent.id` ?
+      - Needed for multi-tenancy within the same process
+  - Removed in [https://github.com/open-telemetry/semantic-conventions-genai/pull/242](https://github.com/open-telemetry/semantic-conventions-genai/pull/242) for context
+- Pam Dixon (World Privacy Forum), new to the SIG. Introduction, and a brief question: the invoke_agent span carries gen_ai.agent.id, gen_ai.agent.name and gen_ai.agent.version. It does not appear to carry an attribute for the authority under which the agent acted (who conferred what, on whose behalf). Is this in scope for the agent conventions? If not, where is it best worked? I am working on this issue in an ITU-T focus group from the identity side.
+  - [https://github.com/open-telemetry/semantic-conventions/issues/4022](https://github.com/open-telemetry/semantic-conventions/issues/4022)

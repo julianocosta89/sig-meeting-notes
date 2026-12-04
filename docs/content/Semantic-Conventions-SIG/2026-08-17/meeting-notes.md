@@ -1,0 +1,55 @@
+## Meeting Notes
+
+### Attendees
+- Sven Cowart (ElastiFlow)
+- Trask Stalnaker (Microsoft)
+- Rayhan Hossain (Microsoft)
+- Josh Suereth (Google) [ first 30 min]
+- Riccardo Magliocchetti (Elastic)
+- Martin Kuba (Grafana Labs)
+- Michele Mancioppi (Dash0)
+- Armin Ruech (Dynatrace)
+
+### Agenda
+- [Rayhan] Review issue [[db] Add trace context propagation for MongoDB via the `comment` field · Issue #3926 · open-telemetry/semantic-conventions](https://github.com/open-telemetry/semantic-conventions/issues/3926)
+  - DocumentDB under Linux Foundation
+  - Client side using mongo protocol / mongo driver
+  - How to track e2e traces
+  - There’s nothing currently in mongo protocol for tracecontext
+  - “Comment” field is already in protocol and implemented in all mongo drivers
+  - Leverage this field to propagate trace context
+  - POC landed in DocumentDB
+  - Can we standardize this?
+    - OpenTelemetry mongo driver instrumentations could implement this
+  - Standard pattern to pass debug items via comment
+  - How to interact with existing usages of comment?
+  - Rayhan will submit a design proposal PR and discuss in this SIG
+- [jack] Tighter integration between semconv and declarative config [https://github.com/open-telemetry/semantic-conventions/pull/4008](https://github.com/open-telemetry/semantic-conventions/pull/4008)
+  - Currently informal relationship between semconv and declarative config today
+  - Adhoc prose in semconv attribute briefs
+  - Configuration repo waits for this prose to exist, then defines attributes in the config schema
+  - Mentioned in Semconv 2026 roadmap
+  - Standardize via yaml / weaver in semconv
+  - This PR
+    - Adds metadata to semconv yaml
+    - What properties should be configurable
+    - What defaults should be
+    - Injecting json schema snippets into semconv yaml model
+    - In configuration repo, add semconv as git submodule
+    - Configuration repo walks the semconv yaml and pulls in json schema snippets
+    - New semconv workflow to ensure these snippets don’t break the configuration schema
+  - Ownership?
+    - Who owns what
+    - Configuration depends on semconv (not the other way around)
+    - semconv owns the json snippet
+    - Configuration repo only depends on semconv releases
+    - Semconv could depend on configuration main or configuration releases
+  - Other option
+    - Instead of configuration having pinned version of semconv
+    - Users have a declarative config version and a semconv version
+    - Supports Federated semconv
+- [Riccardo] service.name default implementations vs semconv [https://github.com/open-telemetry/semantic-conventions/issues/4009](https://github.com/open-telemetry/semantic-conventions/issues/4009)
+  - [https://opentelemetry.io/docs/specs/semconv/registry/attributes/service/#service-name](https://opentelemetry.io/docs/specs/semconv/registry/attributes/service/#service-name)
+  - [https://opentelemetry.io/docs/specs/semconv/registry/attributes/process/#process-executable-name](https://opentelemetry.io/docs/specs/semconv/registry/attributes/process/#process-executable-name)
+- [martin] new repo for client-side semantic conventions
+  - [https://github.com/open-telemetry/semantic-conventions/issues/3940](https://github.com/open-telemetry/semantic-conventions/issues/3940)

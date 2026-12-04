@@ -1,0 +1,52 @@
+## Meeting Notes
+
+### Attendees
+- ~~[Alexey Alexandrov](mailto:aalexand@google.com) (Google)~~ Absent (a conflict), I posted updates on my AIs above.
+- Florian Lehner
+- Jonathan Halliday (IBM)
+- Scott Gerring (Datadog)
+- Roger Coll (Elastic)
+- [Nayef Ghattas](mailto:nayef.ghattas@datadoghq.com) (Datadog)
+- [Ivo Anjo](mailto:ivo.anjo@datadoghq.com) (Datadog)
+- CatherineF-dev (Google)
+- cleverchuk(Solarwinds)
+
+### Agenda
+- Review action items:
+  - [Alexey Alexandrov](mailto:aalexand@google.com) - in the orphan checker in profcheck, confirm whether we are handling string references from attributes (and fix if not).
+    - Sent a [fix](https://github.com/open-telemetry/sig-profiling/pull/206), please review.
+    - Update Oct 1: Addressed Florian's comments, need one more approval (preferrably from Florian who is already familiar with the change).
+  - [Alexey Alexandrov](mailto:aalexand@google.com) - write a doc / proposal for the sample type / period semantics. Relevant past discussions: [this](#bookmark=id.7vff2mgiywza), [this](#bookmark=id.v1echn3fh1m), [this](#bookmark=id.lkgkhq38m2ku), [this](#bookmark=id.5llvtpdql3zq).
+    - Wrote a [doc](https://docs.google.com/document/d/1joZH-S1-ncTWtEk6CfaKJwFo8hyZtDGQQseRGeCMVqw/edit?tab=t.0).
+    - Update Oct 1: We can probably mark this action item as done, Felix took the AI below to refine the problem statement into a plan.
+  - [Florian Lehner](mailto:florian.lehner@elastic.co) sig-profiling/profcheck work:
+    - [https://github.com/open-telemetry/sig-profiling/pull/210](https://github.com/open-telemetry/sig-profiling/pull/210)
+  - [Nayef Ghattas](mailto:nayef.ghattas@datadoghq.com) Open PR on including version in profiles payloads.
+    - Document [Versioning OTLP Profiles](https://docs.google.com/document/d/1ZYf5CvxphaAXHzDxnC5PQr7Petn78-EImxjNiagwzF0/edit?tab=t.0) should be moved to profiling-sig repo.
+    - **PR:** [https://github.com/open-telemetry/opentelemetry-proto/pull/857](https://github.com/open-telemetry/opentelemetry-proto/pull/857), would appreciate reviews!
+  - [Tommy Reilly](mailto:gnurizen@gmail.com)Reach out to spec SIG concerning OTEL env variables
+  - [Scott Gerring](mailto:scott@datadoghq.com)sync with [Ivo Anjo](mailto:ivo.anjo@datadoghq.com)and @Jonathan on process context & thread context -1/ how do we want process context auto-config to work , 2/ what should the default set of labels for thread context be when not explicitly configured , and 3/ what do we need to do to shape an API for thread context customisation ( bearing in mind some SDKs - e.g. Java - will not add API surface that is not in the spec)
+    - maybe next step: preparing an API and configuration for Resources to make it available across the ecosystem
+    - Jonathan and Scott will sync via Slack to start with an update of the OTEP
+    - Two points:
+      - We need an environment variable to decide if process context is turned on or off, and decide what the default is. Maybe that should live in the OTEP
+      - We need to align on what the SDKs put inside the resource: is it the default resource for the SDK (if there is such a notion across all SDKs) or a specific signal resource?
+  - Felix:  `time_unix_nano` needs clarification in the proto if this is start or end of collection
+  - Felix: Refine the [problem statement](https://docs.google.com/document/d/1joZH-S1-ncTWtEk6CfaKJwFo8hyZtDGQQseRGeCMVqw/edit?tab=t.0) for period type handling into a proposal and action plan. See details [here](#bookmark=id.8jjiruke6z2u).
+  - [Alexey Alexandrov](mailto:aalexand@google.com) Update KeyValue docs to clarify that "not set" means "the value of 0" for the key_strindex field (see the [discussion](#bookmark=id.wc2xp8dnaddt)).
+    - Update Oct 1: Sent a [PR](https://github.com/open-telemetry/opentelemetry-proto/pull/873).
+- [Roger] Is anyone using the `ebpf-profiler` example binary? Is anyone opposed to supporting only the OTel receiver-based binary [https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1925](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1925)?
+  - Feedback: Maybe shopify relies on it. Ping [Dale H](https://cloud-native.slack.com/team/U09J0F797ST) on Slack
+- [[Ivo Anjo](mailto:ivo.anjo@datadoghq.com)] Call for reviews on [https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1861](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1861)
+- [CatherineF-dev]  frametypes.h doesn't support 3 more FRAME_MARKER
+  - Florian: related [https://github.com/open-telemetry/opentelemetry-ebpf-profiler/issues/1887](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/issues/1887)
+  - Is it extendable?
+  - Is non-sampling based solution on roadmap
+    - Florian: take a look at the Probes API
+  - Stability of the Profiles signal?
+    - Take a look at [https://github.com/open-telemetry/opentelemetry-proto/pull/857](https://github.com/open-telemetry/opentelemetry-proto/pull/857) and follow [https://github.com/open-telemetry/sig-profiling/issues/117](https://github.com/open-telemetry/sig-profiling/issues/117)
+- Might be an opportunity to promote the profiles signal at KubeCon NA?
+  - [https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1294771](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1294771)
+  - [https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1335605](https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/program/schedule/?id=1335605)
+- CFP for Kubecon EU: maybe we can present an update next year
+  - [https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/cfp/](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/cfp/)

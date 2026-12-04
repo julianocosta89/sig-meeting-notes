@@ -1,0 +1,63 @@
+## Meeting Notes
+
+### Attendees
+- Trask
+- Liudmila
+- Huxing
+- Steve
+- Mohnish
+- Haotian
+- Josh Bonczkowski
+- Josh Winerman (Cisco/Splunk)
+- Ankit Singhal (Microsoft)
+- Shuwen Pan (Cisco)
+- Habiba Mohamed (Microsoft)
+
+### Agenda
+- Switch early Tue call in 2 weeks to Mon 5pm PT, 9am CST
+  - [https://www.timeanddate.com/worldclock/converter.html?iso=20261117T010000&p1=234&p2=237](https://www.timeanddate.com/worldclock/converter.html?iso=20261117T010000&p1=234&p2=237)
+- [Huxing]Request to Review Blog post: [https://github.com/open-telemetry/opentelemetry.io/pull/11381](https://github.com/open-telemetry/opentelemetry.io/pull/11381)
+- [Steve] Add user.id to GenAI  SemConv [https://github.com/open-telemetry/semantic-conventions-genai/pull/552](https://github.com/open-telemetry/semantic-conventions-genai/pull/552)
+  - User interacting with a session
+    - Common to have user_id
+    - Langchain: memory id
+    - gen_ai.user.id
+    - gen_ai.conversation.user.id
+  - User id from UX perspective
+  - User identity for auth
+  - Agent identity on behalf of user
+- [Steve] clarify what 'chunk' means in time-to-chunk [https://github.com/open-telemetry/semantic-conventions-genai/issues/306](https://github.com/open-telemetry/semantic-conventions-genai/issues/306)
+- —
+- AI vs GenAI
+  - AGI / ASI / trends change
+- [Mohnish] [https://github.com/open-telemetry/semantic-conventions-genai/pull/359](https://github.com/open-telemetry/semantic-conventions-genai/pull/359)
+- [Haotian Hu, AWS CloudWatch] Seeking feedback on evaluation result consumer requirements: [https://github.com/open-telemetry/semantic-conventions-genai/issues/590](https://github.com/open-telemetry/semantic-conventions-genai/issues/590) (related: #39, #359)
+- [trask] [nikhil] [Unified OpenTelemetry model for tracking agent-to-agent interactions- #447](https://github.com/open-telemetry/semantic-conventions-genai/pull/447)
+- [Ankit]. Please review this PR, would like to move forward on it.] [Realtime voice model Inference by singankit · Pull Request #394 · open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai/pull/394)
+  - Research on Google Gemini Live vs OpenAI Realtime [Designing Voice Agents in OpenTelemetry](https://docs.google.com/document/d/1JNYPFEijPVhZfdBZLHEllpo7iRwr8ImsEYb-gSm5VWA/edit?tab=t.0#heading=h.g586yaqw8riz)
+  - [Open Questions: Voice Agents](https://docs.google.com/document/d/1_Jq4-En18K2fx5QLULkjrx2pugxV9ldZ0laNaH_KVlw/edit?usp=sharing)
+  - Related: [https://github.com/open-telemetry/semantic-conventions/issues/3773](https://github.com/open-telemetry/semantic-conventions/issues/3773)
+- [Neil] 3 Semantic Convention Stability Project Unofficial  “Reference Instantiations” ie how the Conventions behave in the real world:
+  - Reference Instantiation 1 : [ContextCore Summer2026 Benchmark](https://benchmark.contextcore.me/) -
+    - Tested with a probe or test: #527, #519, #59, #141, #488, #512/#481, #475, #76/#374/#487/#502 (token usage), #33/#79/#39 (evaluation), #249, PR #584, py#548 Informs (analysis or a draft): #281/#247 (the two-leg check method); the 10-19 Leg 2
+    - findings (gen_ai.system, provider.name="google"); #334 (its SDK sets gen_ai.agent.id to the agent's name)
+  - ​​Reference Instantiation 2 : [Gemma4DevAgent Kaggle Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent) -
+    - Tested with a probe or test: provider.name, quantization and LoRA gaps (Weaver-flagged); #249 (the inference op name, now resolved)
+    - Informs (analysis or a draft): #503 (cost), model naming, error status, #571, #477   (its scored path does hand off); #164 inter-token latency is planned
+  - Reference Instantiation 3:  Nekobasu Agent to Agent bus (internal use only no link)
+    - Tested with a probe or test: its 10-19 Leg 2 run checked general conformance (no  gen_ai.* violations); nothing yet tests a specific board issue Informs (analysis or a draft): #477 (an async handoff is a linked span, not a child); #334 (per-run instance id); related to #445
+  - Worth a note: NetBSD voice pilot
+    - Tested with a probe or test:
+    - Informs (analysis or a draft): PR #390 (position paper only)
+- [Nikhil] What is the best practices / evidence required to support server span? (e.g invoke agent)
+  - Scenario - Most agents in Microsoft run as custom agent services
+  - How to model hosted agents
+  - Agent entity - useful for attributes
+  - Server span -
+  - gen_ai.main_agent.id
+  - Should protocol span be the server span?
+  - A2A span
+  - Agent platform may not want to expose protocol level details (HTTP/RPC/etc)
+    - Only want to represent “server invoke agent span”
+  - Alternatively, capture protocol span with invoke agent internal
+- [Dylan] [Consider applying upload hook to individual content parts](https://github.com/open-telemetry/semantic-conventions-genai/issues/610)

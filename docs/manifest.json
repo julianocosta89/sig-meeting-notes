@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T08:55:54Z",
+  "generated_at": "2026-12-04T11:58:22Z",
   "min_date": "2025-06-16",
   "max_date": "2026-12-03",
   "sigs": [
@@ -113,7 +113,7 @@
           "date": "2026-12-03",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -1778,7 +1778,7 @@
           "date": "2026-08-24",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -2638,105 +2638,105 @@
     {
       "slug": "Client-SIG",
       "name": "Client SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/16Vsdh-DM72AfMg_FIt9yT9ExEWF4A_vRbQ3jRNBe09w",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-01",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-24",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-17",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-03",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-27",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-20",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-13",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-06",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-29",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-22",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-15",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-01",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-18",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-04",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -3125,28 +3125,28 @@
     {
       "slug": "Collector-SIG-APACPT",
       "name": "Collector SIG (APAC/PT)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1AeWpwxjMPm8jOAZymCB3BrwwmNiJiKOO7dc4EvVq3x0",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -3155,28 +3155,28 @@
     {
       "slug": "Collector-SIG-EUET",
       "name": "Collector SIG (EU/ET)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1AeWpwxjMPm8jOAZymCB3BrwwmNiJiKOO7dc4EvVq3x0",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-25",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-04",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-14",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -3190,21 +3190,21 @@
           "date": "2026-09-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-22",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -3213,49 +3213,49 @@
     {
       "slug": "Collector-SIG-NA",
       "name": "Collector SIG (NA)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1AeWpwxjMPm8jOAZymCB3BrwwmNiJiKOO7dc4EvVq3x0",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-18",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-07",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-05",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -4161,14 +4161,14 @@
     {
       "slug": "Contributor-Experience-SIG-oneoff",
       "name": "Contributor Experience SIG oneoff",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1CTQI0p3QF8JP8reV8z_ggcs8KE5YVPpQGvAQknw4qP0",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-07-27",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -4177,42 +4177,42 @@
     {
       "slug": "Dart-Flutter-SIG",
       "name": "Dart & Flutter SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1sf7QPJ8DccDUyvaFypNec-4qXSG295CNOKlOSgatTlI",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-27",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-13",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-30",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-16",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-02",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -4221,14 +4221,14 @@
     {
       "slug": "Developer-Experience-SIG-EU",
       "name": "Developer Experience SIG (EU)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1QDZYAvGJbqgodJaTxRPmRZh-fEJjb6XstvPUst6h50w",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-25",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -4242,49 +4242,49 @@
           "date": "2026-10-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-09",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -4298,7 +4298,7 @@
           "date": "2026-08-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -4652,21 +4652,21 @@
           "date": "2026-12-03",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-05",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -4899,56 +4899,56 @@
     {
       "slug": "End-User-SIG-APAC",
       "name": "End-User SIG (APAC)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1e-UNZA3Tuno9b53RQbe--whUcO0VIXF3P81oXsrBK6g",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-18",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-09",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-29",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -5409,7 +5409,7 @@
     {
       "slug": "Erlang-SIG",
       "name": "Erlang SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1EbBiRjBc_cBf0T_B5OtNRPhbD4jdBrVYJAy8euCDrUI",
       "repository_url": "",
       "meetings": [
         {
@@ -5425,7 +5425,7 @@
     {
       "slug": "Event-WG",
       "name": "Event WG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1BKjQWP32FXL9g1cGbyj7DMXV1Uq_RL8_78rWaMBhN0A",
       "repository_url": "https://github.com/open-telemetry/opentelemetry-specification",
       "meetings": [
         {
@@ -5446,7 +5446,7 @@
           "date": "2026-06-16",
           "duration_minutes": 11,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -5467,14 +5467,14 @@
           "date": "2026-05-26",
           "duration_minutes": 19,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-19",
           "duration_minutes": 57,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -5495,161 +5495,161 @@
           "date": "2026-04-28",
           "duration_minutes": 26,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-14",
           "duration_minutes": 14,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-07",
           "duration_minutes": 51,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-31",
           "duration_minutes": 46,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-17",
           "duration_minutes": 37,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-10",
           "duration_minutes": 15,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-03",
           "duration_minutes": 56,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-02-24",
           "duration_minutes": 51,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-02-17",
           "duration_minutes": 57,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-02-10",
           "duration_minutes": 57,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-27",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-20",
           "duration_minutes": 28,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-13",
           "duration_minutes": 44,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-07",
           "duration_minutes": 68,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-06",
           "duration_minutes": 61,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-12-09",
           "duration_minutes": 42,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-12-02",
           "duration_minutes": 42,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-11-18",
           "duration_minutes": 59,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-11-04",
           "duration_minutes": 59,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-28",
           "duration_minutes": 8,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-14",
           "duration_minutes": 56,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-09-30",
           "duration_minutes": 49,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-09-23",
           "duration_minutes": 6,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -5663,63 +5663,63 @@
           "date": "2025-09-02",
           "duration_minutes": 59,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-26",
           "duration_minutes": 35,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-12",
           "duration_minutes": 20,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-05",
           "duration_minutes": 28,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-22",
           "duration_minutes": 32,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-15",
           "duration_minutes": 33,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-08",
           "duration_minutes": 59,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-06-24",
           "duration_minutes": 47,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-06-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -5949,126 +5949,126 @@
     {
       "slug": "GenAI-SIG",
       "name": "GenAI SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1EKIeDgBGXQPGehUigIRLwAUpRGa7-1kXB736EaYuJ2M",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-01",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-24",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-03",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-27",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-20",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-13",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-06",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-29",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-22",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-15",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-08",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-01",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-25",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-18",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-11",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-04",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -6077,119 +6077,119 @@
     {
       "slug": "GenAI-SIG-APAC",
       "name": "GenAI SIG (APAC)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1EKIeDgBGXQPGehUigIRLwAUpRGa7-1kXB736EaYuJ2M",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-01",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-24",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-17",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-27",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-20",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-13",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-06",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-29",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-22",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-15",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-08",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-01",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-25",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-18",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-11",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-04",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -6198,77 +6198,77 @@
     {
       "slug": "GenAI-Semantic-Conventions-and-Instrumentation-Stability",
       "name": "GenAI Semantic Conventions and Instrumentation Stability",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1EKIeDgBGXQPGehUigIRLwAUpRGa7-1kXB736EaYuJ2M",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-02",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-30",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-25",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-23",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-20",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-18",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-16",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-06",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-04",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-02",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -6324,112 +6324,112 @@
           "date": "2026-10-14",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-12",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-09",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-07",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-05",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-02",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-30",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-28",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-25",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-23",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-21",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-18",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-16",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-14",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-11",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-09",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -6799,7 +6799,7 @@
           "date": "2026-10-22",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -6813,7 +6813,7 @@
           "date": "2026-10-08",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -6827,7 +6827,7 @@
           "date": "2026-09-24",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -6841,7 +6841,7 @@
           "date": "2026-09-10",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -6855,7 +6855,7 @@
           "date": "2026-08-27",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -6869,7 +6869,7 @@
           "date": "2026-08-13",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7263,7 +7263,7 @@
     {
       "slug": "Governance-Committee",
       "name": "GC Project Management (EU)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1-23Sf7-xZK3OL5Ogv2pK0NP9YotlSa0PKU9bvvtQwp8",
       "repository_url": "https://github.com/open-telemetry/community",
       "meetings": [
         {
@@ -7277,7 +7277,7 @@
           "date": "2026-06-24",
           "duration_minutes": 37,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7291,7 +7291,7 @@
           "date": "2026-06-17",
           "duration_minutes": 25,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7305,21 +7305,21 @@
           "date": "2026-06-03",
           "duration_minutes": 61,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-27",
           "duration_minutes": 31,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-20",
           "duration_minutes": 42,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7333,28 +7333,28 @@
           "date": "2026-05-06",
           "duration_minutes": 45,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-29",
           "duration_minutes": 64,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-22",
           "duration_minutes": 34,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-15",
           "duration_minutes": 51,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7368,14 +7368,14 @@
           "date": "2026-04-01",
           "duration_minutes": 57,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-18",
           "duration_minutes": 58,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7389,7 +7389,7 @@
           "date": "2026-03-04",
           "duration_minutes": 61,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7403,14 +7403,14 @@
           "date": "2026-02-25",
           "duration_minutes": 34,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-02-18",
           "duration_minutes": 63,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7431,14 +7431,14 @@
           "date": "2026-02-04",
           "duration_minutes": 67,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-28",
           "duration_minutes": 69,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7466,21 +7466,21 @@
           "date": "2026-01-07",
           "duration_minutes": 63,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-12-17",
           "duration_minutes": 93,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-12-10",
           "duration_minutes": 63,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7501,7 +7501,7 @@
           "date": "2025-11-26",
           "duration_minutes": 62,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7515,21 +7515,21 @@
           "date": "2025-11-19",
           "duration_minutes": 62,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-11-05",
           "duration_minutes": 28,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-29",
           "duration_minutes": 63,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7543,7 +7543,7 @@
           "date": "2025-10-22",
           "duration_minutes": 64,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7564,7 +7564,7 @@
           "date": "2025-10-01",
           "duration_minutes": 62,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7578,7 +7578,7 @@
           "date": "2025-09-17",
           "duration_minutes": 46,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7606,7 +7606,7 @@
           "date": "2025-09-03",
           "duration_minutes": 24,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7620,14 +7620,14 @@
           "date": "2025-08-27",
           "duration_minutes": 14,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-20",
           "duration_minutes": 29,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7648,7 +7648,7 @@
           "date": "2025-08-06",
           "duration_minutes": 8,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7662,7 +7662,7 @@
           "date": "2025-07-30",
           "duration_minutes": 10,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7683,7 +7683,7 @@
           "date": "2025-07-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7704,7 +7704,7 @@
           "date": "2025-07-02",
           "duration_minutes": 61,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7725,7 +7725,7 @@
           "date": "2025-06-18",
           "duration_minutes": 63,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -7741,119 +7741,119 @@
     {
       "slug": "Injector-SIG",
       "name": "Injector SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/10bZsPhjbJHt-vamRg5kqHQf4ZANUiLOJxP9HYCONe94",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-03",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-19",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-05",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-29",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-22",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-15",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-08",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-01",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-24",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-17",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-10",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-27",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-20",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-13",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-06",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-30",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -9256,273 +9256,273 @@
     {
       "slug": "Kotlin-SIG",
       "name": "Kotlin SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1dzYPuJTV5usXHKAFL596SRwSlATEj_Z37GPODB73Oms",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-05",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-14",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-07",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-31",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-24",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-10",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-03",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-27",
           "duration_minutes": 49,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-20",
           "duration_minutes": 45,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-13",
           "duration_minutes": 44,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-06",
           "duration_minutes": 20,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-29",
           "duration_minutes": 25,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-22",
           "duration_minutes": 24,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-15",
           "duration_minutes": 49,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-08",
           "duration_minutes": 37,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-01",
           "duration_minutes": 48,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-18",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-11",
           "duration_minutes": 31,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-04",
           "duration_minutes": 21,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-27",
           "duration_minutes": 48,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-20",
           "duration_minutes": 37,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-13",
           "duration_minutes": 36,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-06",
           "duration_minutes": 46,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-30",
           "duration_minutes": 18,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-16",
           "duration_minutes": 43,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-09",
           "duration_minutes": 26,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-02",
           "duration_minutes": 37,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-02-23",
           "duration_minutes": 41,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -10685,14 +10685,14 @@
     {
       "slug": "NET-SDK-SIG",
       "name": ".NET SDK SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1yjjD6aBcLxlRazYrawukDgrhZMObwHARJbB9glWdHj8",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-01",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -10706,112 +10706,112 @@
           "date": "2026-11-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-10",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-27",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-20",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-13",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-06",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-29",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-22",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-15",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-08",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-25",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-18",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-11",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-04",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -11237,119 +11237,119 @@
     {
       "slug": "Networking-SIG",
       "name": "Networking SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/13GK915hdDQ9sUYzUIWi4pOfJK68EE935ugutUgL3yOw",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-05",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-14",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-07",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-31",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-24",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-10",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -11358,63 +11358,63 @@
     {
       "slug": "OpAMP",
       "name": "OpAMP",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/19WA5-ex8rNFIBIyVb5VqMXfWNmUQwppGhN8zBeNG0f4",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-24",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-27",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-13",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-29",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-15",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-01",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-18",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-04",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -11509,14 +11509,14 @@
     {
       "slug": "OpenTelemetry-Net-Auto-Instrumentation-SIG",
       "name": "OpenTelemetry .Net Auto Instrumentation SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1dYdwRQVE3zu0vlp_lqGctNm0dCQUkDo2LfScUJzpuT8",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -11530,35 +11530,35 @@
           "date": "2026-11-18",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-11",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-04",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -11579,35 +11579,35 @@
           "date": "2026-09-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-09",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -11621,14 +11621,14 @@
           "date": "2026-08-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -11637,14 +11637,14 @@
     {
       "slug": "OpenTelemetry-PHP-SIG",
       "name": "OpenTelemetry PHP SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1WLDZGLY24rk5fRudjdQAcx_u81ZQWCF3zxiNT-sz7DI",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -11658,21 +11658,21 @@
           "date": "2026-11-18",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-14",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-07",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -11686,56 +11686,56 @@
           "date": "2026-09-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-09",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-05",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-29",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -11744,63 +11744,63 @@
     {
       "slug": "OpenTelemetry-Profiling",
       "name": "OpenTelemetry Profiling",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/19UqPPPlGE83N37MhS93uRlxsP1_wGxQ33Qv6CDHaEp0",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-29",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-15",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-01",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-03",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-20",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-06",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -12261,35 +12261,35 @@
     {
       "slug": "OpenTelemetry-on-Mainframes-Weekly-Sync",
       "name": "OpenTelemetry on Mainframes Weekly Sync",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/14p-bpofozTL4n3jy6HZH_TKjoOXvog18G1HBRqq6liE",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-12-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-18",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-11",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-04",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -12303,42 +12303,42 @@
           "date": "2026-10-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-07",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-09",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -12494,7 +12494,7 @@
           "date": "2026-03-11",
           "duration_minutes": 34,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -12953,42 +12953,42 @@
     {
       "slug": "Policies-SIG",
       "name": "Policies SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1BezpR0k1Cs6e_HhTAGlVcgN1JvjbCojAsagLXQhgGnI",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-23",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-09",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-26",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-12",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-28",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -13202,28 +13202,28 @@
     {
       "slug": "Project-Tooling-SIG",
       "name": "Project Tooling SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1_dTP2XIaZoFjNiipkeMaGJN10NrhS20FiBTTJoQJeVM",
       "repository_url": "",
       "meetings": [
         {
           "date": "2025-11-06",
           "duration_minutes": 17,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-23",
           "duration_minutes": 31,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-09",
           "duration_minutes": 24,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -13251,14 +13251,14 @@
           "date": "2025-08-14",
           "duration_minutes": 38,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-31",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -14311,7 +14311,7 @@
     {
       "slug": "RPC-SemConv-Stability-SIG",
       "name": "RPC SemConv Stability SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/11AtPWuaNGl2MfhRwgWqNbnjAPtK06jMKWh5-_YbWuHE",
       "repository_url": "",
       "meetings": [
         {
@@ -14325,21 +14325,21 @@
           "date": "2026-10-15",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-01",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-17",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -14353,7 +14353,7 @@
           "date": "2026-08-20",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -14369,42 +14369,42 @@
     {
       "slug": "Resources-and-Entities-SIG",
       "name": "Resources and Entities SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/15Yt9ss2_EhuFPqItPbk4vjfpeRDAQ5WCUVuY_kCeOAo",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -14418,70 +14418,70 @@
           "date": "2026-10-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-05",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-14",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-31",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-24",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-10",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-03",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-27",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -15427,56 +15427,56 @@
     {
       "slug": "SIG-Security",
       "name": "SIG Security",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1P2xejC7lEkOV_Z-8E0oZPXLK5HOnUPNuRqKP0ZQ5fpg",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-14",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-31",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -16697,126 +16697,126 @@
     {
       "slug": "Semantic-Conventions-SIG",
       "name": "Semantic Conventions SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/10xG7DNKWRhxNmFGt3yYd3980a9uwS8lMl2LvQL3VNK8",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-05",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-14",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-07",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-31",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-24",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-17",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-10",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-03",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -17009,21 +17009,21 @@
     {
       "slug": "Service-and-Deployment-SemConv-SIG",
       "name": "Service and Deployment SemConv SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1Fy6yXfZqrwN_oHw95Bdfg_0hzUgzlk3VO5wA1invgkI",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-10-15",
           "duration_minutes": 45,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-20",
           "duration_minutes": 45,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -17911,63 +17911,63 @@
     {
       "slug": "System-Sem-Conv-Stability-SIG",
       "name": "System Sem Conv Stability SIG",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1p5TH57t43XpxA48onLzX4PIr3g6ydYKCtR_AUlsCnQk",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-19",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-05",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-29",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-22",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-15",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-08",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-01",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-24",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -17981,49 +17981,49 @@
           "date": "2026-09-10",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-03",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-20",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-13",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-06",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-30",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-23",
           "duration_minutes": 30,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -18363,287 +18363,287 @@
     {
       "slug": "Technical-Committee",
       "name": "Technical Committee",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1hOHPCu5TGenqTeWPB9qQB_qd33uITZBcvK1FnWxYJAw",
       "repository_url": "https://github.com/open-telemetry/community",
       "meetings": [
         {
           "date": "2026-07-01",
           "duration_minutes": 41,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-24",
           "duration_minutes": 63,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-17",
           "duration_minutes": 19,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-03",
           "duration_minutes": 53,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-27",
           "duration_minutes": 22,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-20",
           "duration_minutes": 39,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-05-06",
           "duration_minutes": 62,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-29",
           "duration_minutes": 61,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-22",
           "duration_minutes": 20,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-15",
           "duration_minutes": 65,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-01",
           "duration_minutes": 65,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-25",
           "duration_minutes": 13,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-18",
           "duration_minutes": 37,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-04",
           "duration_minutes": 62,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-02-25",
           "duration_minutes": 35,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-02-18",
           "duration_minutes": 29,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-02-04",
           "duration_minutes": 62,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-28",
           "duration_minutes": 46,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-21",
           "duration_minutes": 11,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-07",
           "duration_minutes": 48,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-12-17",
           "duration_minutes": 14,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-12-03",
           "duration_minutes": 63,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-11-26",
           "duration_minutes": 29,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-11-19",
           "duration_minutes": 67,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-11-05",
           "duration_minutes": 12,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-29",
           "duration_minutes": 27,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-22",
           "duration_minutes": 42,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-15",
           "duration_minutes": 25,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-01",
           "duration_minutes": 34,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-09-24",
           "duration_minutes": 11,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-09-17",
           "duration_minutes": 17,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-09-03",
           "duration_minutes": 9,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-27",
           "duration_minutes": 69,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-20",
           "duration_minutes": 34,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-06",
           "duration_minutes": 32,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-30",
           "duration_minutes": 35,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-23",
           "duration_minutes": 34,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-16",
           "duration_minutes": 43,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-02",
           "duration_minutes": 9,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-06-18",
           "duration_minutes": 41,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -18850,91 +18850,91 @@
           "date": "2026-10-28",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-21",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-14",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-10-07",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-30",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-23",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-16",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-09",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-02",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-19",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-12",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-05",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -19335,28 +19335,28 @@
     {
       "slug": "es-ES-Localization-SIG-Communications",
       "name": "es-ES Localization (SIG Communications)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1LAhaPQfZ9IBjXZ1Y3misVV0Gp8Y8CVvoOVChV89Q0s0",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-10-09",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-09-25",
           "duration_minutes": 60,
           "has_summary": false,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": true
         },
         {
           "date": "2026-09-11",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -19365,21 +19365,21 @@
     {
       "slug": "es-Localization-SIG-Communications",
       "name": "es Localization (SIG Communications)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1LAhaPQfZ9IBjXZ1Y3misVV0Gp8Y8CVvoOVChV89Q0s0",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-07-17",
           "duration_minutes": 26,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-03",
           "duration_minutes": 13,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -19407,63 +19407,63 @@
           "date": "2026-01-13",
           "duration_minutes": 19,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-12-02",
           "duration_minutes": 19,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-10-07",
           "duration_minutes": 20,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-09-23",
           "duration_minutes": 34,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-26",
           "duration_minutes": 52,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-08-12",
           "duration_minutes": 64,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-15",
           "duration_minutes": 33,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-07-01",
           "duration_minutes": 58,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-06-17",
           "duration_minutes": 24,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],
@@ -19507,7 +19507,7 @@
           "date": "2026-07-15",
           "duration_minutes": 22,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
@@ -19607,70 +19607,70 @@
     {
       "slug": "ro-RO-Localization-SIG-Communications",
       "name": "ro-RO Localization (SIG Communications)",
-      "meeting_notes_url": "",
+      "meeting_notes_url": "https://docs.google.com/document/d/1bvLFPDKMs2fw7750dKLvgL3BWRy5jLWJrivApOThDVg",
       "repository_url": "",
       "meetings": [
         {
           "date": "2026-11-25",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-11-04",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-08-26",
           "duration_minutes": 60,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-07-29",
           "duration_minutes": 63,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-06-24",
           "duration_minutes": 29,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-04-29",
           "duration_minutes": 28,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-03-11",
           "duration_minutes": 11,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2026-01-21",
           "duration_minutes": 35,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         },
         {
           "date": "2025-12-03",
           "duration_minutes": 33,
           "has_summary": true,
-          "has_meeting_notes": false,
+          "has_meeting_notes": true,
           "trivial": false
         }
       ],

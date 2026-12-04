@@ -1,0 +1,90 @@
+## Meeting Notes
+
+### Attendees
+- Florian Lehner
+- Scott Gerring (Datadog)
+- Tommy Reilly (Dash0)
+- Roger Coll (Elastic)
+- Jonathan Halliday (IBM)
+- Felix Geisendörfer
+- Cleverchuk (Solarwinds)
+- Alexey Alexandrov (Google)
+- Matt Tichenor (AWS)
+- Daniel Pazos (AWS)
+
+### Agenda
+- Review action items:
+  - [Florian Lehner](mailto:florian.lehner@elastic.co) sig-profiling/profcheck work:
+    - [https://github.com/open-telemetry/sig-profiling/pull/191](https://github.com/open-telemetry/sig-profiling/pull/191) duplicate check for functions, lines, locations and links
+    - TODO: add duplicate check for attributes. Blocked by [https://github.com/open-telemetry/sig-profiling/pull/191](https://github.com/open-telemetry/sig-profiling/pull/191)
+    - 🚨 NEEDS REVIEW
+  - [Nayef Ghattas](mailto:nayef.ghattas@datadoghq.com) Open PR on including version in profiles payloads.
+    - Document [Versioning OTLP Profiles](https://docs.google.com/document/d/1ZYf5CvxphaAXHzDxnC5PQr7Petn78-EImxjNiagwzF0/edit?tab=t.0)
+    - **PR:** [https://github.com/open-telemetry/opentelemetry-proto/pull/857](https://github.com/open-telemetry/opentelemetry-proto/pull/857), would appreciate reviews!
+    - Florian: Do we have a collector PR already?
+    - Felix: Not yet, but will be done as a follow-up.
+    - 🚨 NEEDS CONVERSATIONS RESOLVED
+  - [Christos Kalkanis](mailto:christos.kalkanis@elastic.co) Update old OTEP to link to our current [documentation](https://opentelemetry.io/docs/specs/otel/profiles/data-format/) (opened [PR](https://github.com/open-telemetry/opentelemetry-specification/pull/5297), please review)
+    - 🚨 NEEDS REVIEW
+  - [Alexey Alexandrov](mailto:aalexand@google.com) - in the orphan checker in profcheck, confirm whether we are handling string references from attributes (and fix if not).
+    - Alexey: Not done yet, will do.
+  - [Alexey Alexandrov](mailto:aalexand@google.com) - write a doc / proposal for the sample type / period semantics. Relevant past discussions: [this](#bookmark=id.7vff2mgiywza), [this](#bookmark=id.v1echn3fh1m), [this](#bookmark=id.lkgkhq38m2ku), [this](#bookmark=id.5llvtpdql3zq).
+    - 🚨Florian: I remember a PR from Frederic that I commented on, but still awaiting reply from Frederic.
+    - [https://github.com/open-telemetry/opentelemetry-proto/pull/848](https://github.com/open-telemetry/opentelemetry-proto/pull/848)
+    - Alexey: Wrote a [doc](https://docs.google.com/document/d/1joZH-S1-ncTWtEk6CfaKJwFo8hyZtDGQQseRGeCMVqw/edit?tab=t.0), 🚨 NEEDS REVIEW.
+    - Felix: We’ll review and then discuss next time when people digested it.
+- [Tommy] Should we support picking up OTEL_SERVICE_NAME (and other OTEL env vars, so users don’t have to manually specify)? Especially since process context is still going to take a while.
+  - Scott: Will take a while before the process context is in the SDKs.
+  - Felix: Would code config or configuration files take precedence over the env vars?
+  - Scott: That’s how it works in Rust.
+  - Felix: I think we should look for process context first, and if not, fall back to the env vars. There should be an opt-out for the env vars (in case they are wrong - overwritten by config files or code).
+  - Florian: In the OTel SDKs, service name is just a resource attribute. I’m not sure if we should try too many things from the env.
+  - Felix: I think we need to decide if we want the eBPF profiler to just collect CPU samples, or to provide a more complete user experience out of the box when possible.
+  - Florian: Nayef’s [Metadata Enrichment in the OpenTelemetry eBPF Profiler](https://docs.google.com/document/d/17tP_xNjsEWmDcfSCrMWEzsPQbXTpW-iuyIlGo6CVC9g/edit) touches on this.
+  - Roger Coll: Might be a question for the spec SIG (they define the env vars, and the SDKs are supposed to read them). Other components don’t extract these environment variables yet (e.g. the hostmetrics receiver when it produces PID-level metrics).
+  - Felix: I think we should petition the spec to say that process context should be read and used for pid-level resource attributes added by outside observers (e.g. ebpf profiler, hostmetrics receiver). When not available, fallback to env vars is okay, BUT there should be another attribute indicating the source of the resource attributes (e.g. process context or environment). Only one data source should be used for determining all resource attributes (no mix of process context and environment).
+  - Tommy: I’ll take this to the spec SIG.
+- [Tommy] Looking for guidance on our CUDA GPU profiling sample_types and frame types, should we be trying to get into sem conv?
+  - Felix: I’m in favor of this, especially if the code will land in the upstream profiler.
+  - Tommy: Yes, we’re working on reimplementing things on top of the new probes.
+  - Florian: Did you see the issue about GPU profiling that was created a few days ago? [https://github.com/open-telemetry/opentelemetry-ebpf-profiler/issues/1813](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/issues/1813)
+  - Florian: We already have luajit in semconv, and no implementation yet, so it’s fine to add a CUDA frame type. We need to think about other GPUs/TPUs as well.
+  - Alexey: Was there a previous discussion / links to an issue?
+  - Tommy: We have two types of samples: Kernel timings (how long kernels tools), and richer PC sampling data from CUPTI.
+  - Tommy: For PC we drive time from the sample count and GPU Frequency. For kernel it’s GPU wall clock time.
+  - Florian: Do you follow semconv for GPU attributes? [https://opentelemetry.io/docs/specs/semconv/hardware/gpu/](https://opentelemetry.io/docs/specs/semconv/hardware/gpu/)
+  - Tommy: No, I’ll check it out.
+  - Felix: To summarize: Everybody is in favor of adding sem conv for GPU frame types and sample types, details can be hashed out PRs.
+  - Tommy: I’ll take an action item to drive this.
+- [Scott]: Memory profiling: mimalloc sync, extra trace fields.
+  - Scott: Frederic managed to setup a meeting with mimalloc folks at Microsoft tomorrow 🎉
+  - Scott: My PR adds new field to the trace that are memory-profiling specific, but this might not be appealing long term. Maybe we could have a generic ValueExtra field or something similar.
+  - Roger: SGTM. We can focus on landing the feature now and do refactorings later.
+- [Jonathan / Scott]: Default attributes for thread context sharing in SDK
+  - Jonathan: We should have some guidelines in the spec to have a default set of attributes that SDKs should include. One extreme would be to copy all attributes from the context object.
+  - Scott: Spec says it should be < 640 bytes, so can’t be everything.
+  - Jonathan: No strong opinion from me.
+  - Florian: Container id and service name are essential.
+  - Jonathan: Those are process context.
+  - Jonathan: The Java SDK doesn’t allow me to an API unless there is a spec for it.
+  - Scott: Should work in other SDKs as well.
+  - Scott: I’ll start a thread with Ivo. Florian: Did you get further with this for Golang?
+  - Florian: No, put on hold right now (PTO).
+  - Felix: I think we’ll need to define an API spec for this eventually.
+  - Scott: I’ll start a thread and push this forward. Multiple apps within one Java container is tricky.
+  - Felix: .NET also does multiple services in one process.
+- [Florian] List known values for Profile.sample_type: [https://github.com/open-telemetry/opentelemetry-specification/pull/5296](https://github.com/open-telemetry/opentelemetry-specification/pull/5296)
+  - ^--- please review 🚨
+  - Alexey: Will this be part of semconv?
+  - Florian: We can’t specify something for pprof. So we shouldn’t enforce the known profile types.
+  - Alexey: Should we document which ones are cumulative vs instant?
+  - Felix: There are also delta durations.
+  - Alexey: Should perhaps be the profile duration that clarifies that.
+  - Felix: `time_unix_nano` needs clarification if this is start or end of collection. I’ll take an action item on this.
+  - Alexey: +1 to do this in general.
+- [Matt] FYI - java asynch-profiler update [https://github.com/async-profiler/async-profiler/pull/1791](https://github.com/async-profiler/async-profiler/pull/1791)
+  - Matt: async-profiler now supports OTLP export out of the box.
+  - Matt: Any guidance on how to stay in sync?
+    - [https://github.com/open-telemetry/opentelemetry-proto/pull/857](https://github.com/open-telemetry/opentelemetry-proto/pull/857)
+  - Felix: The PR from Nayef above suggest a new development version HTTP Header/gRPC meta data thing you should add.
+  - Alexey: OTel tries to stay vendor neutral. But maybe this can be an OTel blog.

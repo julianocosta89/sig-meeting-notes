@@ -1,0 +1,69 @@
+## Meeting Notes
+
+### Attendees
+- Jonathan Halliday (IBM)
+- [Felix Geisendörfer](mailto:felix.geisendorfer@datadoghq.com) (Datadog)
+- [Tommy Reilly](mailto:tommy.reilly@dash0.com)(dash0)
+- [Christos Kalkanis](mailto:christos.kalkanis@elastic.co) (Elastic)
+- [Frederic Branczyk](mailto:fbranczyk@gmail.com) (Dash0)
+
+### Agenda
+- Review action items:
+  - [Alexey Alexandrov](mailto:aalexand@google.com) - in the orphan checker in profcheck, confirm whether we are handling string references from attributes (and fix if not).
+    - Sent a [fix](https://github.com/open-telemetry/sig-profiling/pull/206), please review. 🚨
+  - [Alexey Alexandrov](mailto:aalexand@google.com) - write a doc / proposal for the sample type / period semantics. Relevant past discussions: [this](#bookmark=id.7vff2mgiywza), [this](#bookmark=id.v1echn3fh1m), [this](#bookmark=id.lkgkhq38m2ku), [this](#bookmark=id.5llvtpdql3zq).
+    - Wrote a [doc](https://docs.google.com/document/d/1joZH-S1-ncTWtEk6CfaKJwFo8hyZtDGQQseRGeCMVqw/edit?tab=t.0).
+    - Summary: We expect profilers to always inverse the sample values they collect to the weights they represent. We do not expect the current period fields to be used for inverting from values to weights (or vice versa). We accept that this means we won’t be able to calculate the values for profiles as a result. Next step is figuring out what that means for changing the protocol: remove period? move it to semver? what about the use case of making it a default value for timestamped samples that don’t have values?
+  - [Florian Lehner](mailto:florian.lehner@elastic.co) sig-profiling/profcheck work:
+    - [https://github.com/open-telemetry/sig-profiling/pull/191](https://github.com/open-telemetry/sig-profiling/pull/191) duplicate check for functions, lines, locations and links
+    - TODO: add duplicate check for attributes. Blocked by [https://github.com/open-telemetry/sig-profiling/pull/191](https://github.com/open-telemetry/sig-profiling/pull/191)
+    - Felix: Reviewed. PR got auto-merged. But maybe small follow-up needed. I pinged Florian.
+  - [Nayef Ghattas](mailto:nayef.ghattas@datadoghq.com) Open PR on including version in profiles payloads.
+    - Document [Versioning OTLP Profiles](https://docs.google.com/document/d/1ZYf5CvxphaAXHzDxnC5PQr7Petn78-EImxjNiagwzF0/edit?tab=t.0)
+    - **PR:** [https://github.com/open-telemetry/opentelemetry-proto/pull/857](https://github.com/open-telemetry/opentelemetry-proto/pull/857), would appreciate reviews!
+    - Nayef: PR got enough reviews from the SIG now. I’ll address the feedback. Then join spec SIG to discuss next week.
+  - [Christos Kalkanis](mailto:christos.kalkanis@elastic.co) Update old OTEP to link to our current [documentation](https://opentelemetry.io/docs/specs/otel/profiles/data-format/) (opened [PR](https://github.com/open-telemetry/opentelemetry-specification/pull/5297), please review)
+    - The PR was merged.
+  - [Tommy Reilly](mailto:gnurizen@gmail.com) Reach out to spec SIG concerning OTEL env variables
+    - Tommy: I reached out, but haven’t heard back yet.
+    - Nayef: Somebody commented that the profiler already supports environment variables. Right now it prioritizes process context.
+  - [Tommy Reilly](mailto:gnurizen@gmail.com) Create PR for frame_type for GPU and comment on Alexey’s doc on sample_types
+    - [https://github.com/open-telemetry/semantic-conventions/pull/4079](https://github.com/open-telemetry/semantic-conventions/pull/4079)
+    - The PR was merged.
+    - Tommy: Is there a doc about valid/known sample types?
+    - Christos: This will end up in the spec page for profiling or the protobufs.
+    - Alexey: IIRC Florian sent [this PR](https://github.com/open-telemetry/opentelemetry-specification/pull/5296), it's in response to [this existing issue](https://github.com/open-telemetry/opentelemetry-proto/issues/794). Needs more review 🚨
+    - Felix: Here is a list of [pprof-producers](https://profilerpedia.markhansen.co.nz/formats/pprof/#profilers) that we might want to consider.
+    - Alexey: I don’t understand the frame type vs sample type question.
+    - Tommy: We have a dedicated profile, sample type for GPU stuff.
+    - Alexey: To me frame types are used for visualization / filtering. Maybe the info could be used for some symbolication.
+    - Tommy: I’ll add a comment to Florian’s spec PR (see above).
+  - [Scott Gerring](mailto:scott@datadoghq.com)sync with [Ivo Anjo](mailto:ivo.anjo@datadoghq.com)and @Jonathan on process context & thread context -1/ how do we want process context auto-config to work , 2/ what should the default set of labels for thread context be when not explicitly configured , and 3/ what do we need to do to shape an API for thread context customisation ( bearing in mind some SDKs - e.g. Java - will not add API surface that is not in the spec)
+    - Jonathan: Not blocked, needs more work.
+  - Felix:  `Profile.time_unix_nano` needs clarification in the proto if this is start or end of collection
+    - Felix: I’ll send a PR to improve this 🚨.
+- [Nayef] Thread context implementation in the eBPF profiler:
+  - [https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1839](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1839)
+  - [https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1843](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1843)
+  - More reviews appreciates to move forward 🚨
+- [Alexey Alexandrov](mailto:aalexand@google.com) Do we plan to switch from KeyValueAndUnit to KeyValue? Ah, this goes back to the [Replace KeyValueAndUnit with convention](https://docs.google.com/document/d/1ddDC4ZGCRFUionGl8GAX9IywCpGjK1GKezgR9EnsYCY/edit?tab=t.0#heading=h.kzrc9emx1jun) and [Extend KeyValue with Unit information](https://docs.google.com/document/d/17dyg0Wf6N_RVYNSga-jo0TD0WWOD4pR5tu2oHm7ZSn4/edit?tab=t.0) discussions?
+  - Felix: This got resolved, we decided to keep KeyValueAndUnit, see [this comment](https://github.com/open-telemetry/opentelemetry-proto/issues/766#issuecomment-4727504585).
+- [Alexey Alexandrov](mailto:aalexand@google.com) [KeyValue](https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/common/v1/common.proto) - "key_strindex MUST NOT be set if key is used". But key_strindex is int32, so what exactly does "must not be set" mean? Zero?
+  - [JH] zero. This ‘null pointer’ convention is documented in the dictionary [ [https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/profiles/v1development/profiles.proto#L107](https://github.com/open-telemetry/opentelemetry-proto/blob/main/opentelemetry/proto/profiles/v1development/profiles.proto#L107)] , but that doesn’t help much when reading common.proto in isolation from profiles.proto and even less so for strings, where “” is occasionally a valid value. ‘MUST be 0 if key is used’ is perhaps better wording.
+  - Felix: Yeah, needs reworded like JH suggests.
+  - Alexey: I’ll make the change.
+- [Scott will miss the meeting so Nayef can hopefully cover this] - mem prof - #[1746](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1746) + resync #[1857](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1857) - thanks for first round of feedback all, should be good for a second look
+  - Nayef: #[1857](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1857) needs more eyes. We need to detect mmap for processes that haven’t produced a CPU sample yet. Needs architectural feedback. 🚨
+  - Christos: Tricky to prioritize profiling work for me for now, help would be very welcome. I’ll try to help tho.
+  - Christos: The process manager has become pretty complex. Roger as a PR to refactor. Timo (main reviewer) had some feedback. There is some tangling up. Tricky to get me, Florian and Timo all aligned. To make faster progress here, the key reviewers need to be involved. Feel free to pull Timo into reviews directly.
+  - Felix: Maybe PolarSignal/Dash0 could help.
+  - Tommy: We’ll discuss.
+- [Nayef] [Metadata Enrichment in the OpenTelemetry eBPF Profiler](https://docs.google.com/document/d/17tP_xNjsEWmDcfSCrMWEzsPQbXTpW-iuyIlGo6CVC9g/edit?tab=t.0#heading=h.x5jo9jwekk0n)
+  - Nayef: Got feedback from Roger and Florian, but didn’t manage to get Timo’s attention yet. The doc is a problem statement we need to align on before we can make architecture decisions on process manager changes.
+  - Christos: Thanks for all the work and analysis you’ve done in the past few months. Timo is usually best at the implementation stage. For this doc, we can move ahead. He typically does 2 days / week on profiling. Would be great if Felix could look at it.
+  - Felix: I reviewed with Nayef and support the problem statement, but I can leave a comment to make it more clear.
+  - Christos: What’s the next step?
+  - Nayef: Review pending proposals / PRs and weigh their tradeoffs to decide on moving forward on the implementation.
+  - Christos: Florian has a PR, Roger has one.
+  - Nayef: + Nicolas from our side.
+  - Christos: I’ll review the doc and sign off on it. Then we can talk about implementation and get Timo involved.
