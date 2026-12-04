@@ -229,12 +229,13 @@ def get_sig_info(slug: str, sigs_url: str = SIGS_URL) -> SigInfo:
     if no match is found or if sigs.md cannot be fetched.
 
     A slug listed in SLUG_ALIASES resolves to its aliased sigs.md section
-    when that section is present. Otherwise keys are tried longest first, so
-    the most specific SIG wins (e.g. 'net-sdk-sig' → 'net-sdk' before 'net').
-    A key matches when:
+    when that section is present. Otherwise the first rule that matches any
+    key wins:
     1. Exact match: slug key == name key (e.g. 'go' == 'go')
-    2. Prefix match: slug starts with name key + '-' (e.g. 'go-sig' → 'go')
-    3. Reverse prefix: name key starts with slug + '-' (e.g. 'collector' in 'collector-sig')
+    2. Prefix match: slug starts with name key + '-' (e.g. 'go-sig' → 'go');
+       longest key first, so 'net-sdk-sig' → 'net-sdk' before 'net'
+    3. Reverse prefix: name key starts with slug + '-' (e.g. 'collector' in
+       'collector-sig'); shortest key first, so the closest name wins
     """
     global _cache
     if _cache is None:
@@ -245,11 +246,15 @@ def get_sig_info(slug: str, sigs_url: str = SIGS_URL) -> SigInfo:
     if aliased:
         return aliased
 
-    for key, info in sorted(_cache.items(), key=lambda item: -len(item[0])):
-        if target == key:
-            return info
+    exact = _cache.get(target)
+    if exact:
+        return exact
+
+    by_length = sorted(_cache.items(), key=lambda item: len(item[0]))
+    for key, info in reversed(by_length):
         if target.startswith(key + "-"):
             return info
+    for key, info in by_length:
         if key.startswith(target + "-"):
             return info
 

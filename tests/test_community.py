@@ -259,6 +259,24 @@ class TestGetSigInfo:
         assert sdk.meeting_notes_url == "https://docs.google.com/document/d/dotnet-sdk-doc-id"
         assert auto.meeting_notes_url == "https://docs.google.com/document/d/dotnet-auto-doc-id"
 
+    def test_exact_short_key_beats_longer_reverse_prefix(self) -> None:
+        # 'semantic-conventions' is an exact key; the longer
+        # 'semantic-conventions-k8s' must not win through a reverse-prefix match
+        with patch("scraper.community.requests.get", return_value=self._mock_resp()):
+            url = get_meeting_notes_url("Semantic-Conventions")
+        assert url == "https://docs.google.com/document/d/semconv-doc-id"
+
+    def test_reverse_prefix_prefers_shortest_key(self) -> None:
+        text = (
+            "### Semantic Conventions and Instrumentation: GenAI\n\n"
+            "- **Meeting notes:** [Google Doc](https://docs.google.com/document/d/genai-id)\n\n"
+            "### Semantic Conventions: General\n\n"
+            "- **Meeting notes:** [Google Doc](https://docs.google.com/document/d/general-id)\n"
+        )
+        with patch("scraper.community.requests.get", return_value=self._mock_resp(text)):
+            url = get_meeting_notes_url("Semantic")
+        assert url == "https://docs.google.com/document/d/general-id"
+
     def test_specific_semconv_slug(self) -> None:
         with patch("scraper.community.requests.get", return_value=self._mock_resp()):
             url = get_meeting_notes_url("Semantic-Conventions-K8s-SIG")
