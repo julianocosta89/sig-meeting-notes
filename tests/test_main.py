@@ -17,6 +17,7 @@ from main import (
     _write_meeting_notes,
     write_transcript,
 )
+from scraper.community import SigInfo
 
 # ---------------------------------------------------------------------------
 # _write_meeting_notes
@@ -215,12 +216,14 @@ class TestEnsureMetadata:
         meeting.sig_name = "Test SIG"
         meeting.sig_slug = "Test-SIG"
 
-        with patch("scraper.community.get_meeting_notes_url", return_value="https://doc.url"):
+        info = SigInfo("https://doc.url", "https://github.com/open-telemetry/test")
+        with patch("scraper.community.get_sig_info", return_value=info):
             result = _ensure_metadata(meeting, transcript_path)
 
         assert result == "https://doc.url"
         metadata = (sig_dir / "metadata.md").read_text()
         assert "Meeting Notes: https://doc.url" in metadata
+        assert "Repository: https://github.com/open-telemetry/test" in metadata
 
     def test_cold_start_creates_metadata_without_url(self, tmp_path):
         sig_dir = tmp_path / "Test-SIG"
@@ -232,7 +235,7 @@ class TestEnsureMetadata:
         meeting.sig_name = "Test SIG"
         meeting.sig_slug = "Test-SIG"
 
-        with patch("scraper.community.get_meeting_notes_url", return_value=""):
+        with patch("scraper.community.get_sig_info", return_value=SigInfo()):
             result = _ensure_metadata(meeting, transcript_path)
 
         assert result == ""
