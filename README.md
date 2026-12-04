@@ -151,6 +151,9 @@ Features:
 - Full-text search across all transcripts with match counts and keyboard navigation (`Ctrl+G` / `Cmd+G`)
 - URL deep-linking — share a link to a specific SIG, date, and tab:
   `?sig=CC-SIG&date=2026-02-09#transcript`
+- Shareable transcript lines — click a line number (shift-click to select a range) and
+  the URL updates to `#transcript-L5` or `#transcript-L5-L10`; opening that link
+  highlights the lines and scrolls them to the center
 - Duration labels on date buttons
 
 ### Building the manifest

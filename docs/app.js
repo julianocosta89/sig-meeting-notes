@@ -584,6 +584,7 @@ dateList.addEventListener('keydown', function onDateListKeydown(e) {
 
 async function onDateClick(date, options) {
   const replace = options?.replace;
+  if (!replace) pendingLineRange = null;
   currentDate = date;
   updateURL(currentSig, date, replace);
   renderDateList(getSigMeetings(currentSig).filter(m => inRange(m.date)), date);
@@ -835,11 +836,23 @@ function buildTranscriptBody(bodyText, query) {
     }
   }
 
-  // Render transcript lines
+  // Render transcript lines. Each gets a 1-based line number (counting only
+  // non-empty lines) used for shareable #transcript-L5-L10 links. The number
+  // is drawn by CSS from data-line, so it never shows up in search matches or
+  // in copied text.
+  let lineNo = 0;
   for (const line of transcriptText.split('\n')) {
     if (!line.trim()) continue;
+    lineNo++;
     const p = document.createElement('p');
     p.className = 'transcript-line';
+    p.dataset.line = String(lineNo);
+    const anchor = document.createElement('a');
+    anchor.className = 'line-number';
+    anchor.href = location.search + '#' + lineRangeHash({ start: lineNo, end: lineNo });
+    anchor.dataset.line = String(lineNo);
+    anchor.setAttribute('aria-label', 'Link to line ' + lineNo);
+    p.appendChild(anchor);
     const parsed = parseBodyLine(line);
     if (parsed.speaker) {
       const speaker = document.createElement('span');
@@ -852,13 +865,174 @@ function buildTranscriptBody(bodyText, query) {
       p.appendChild(time);
       p.appendChild(document.createTextNode(parsed.utterance));
     } else {
-      p.textContent = line;
+      p.appendChild(document.createTextNode(line));
     }
     bodyEl.appendChild(p);
   }
 
+  bodyEl.addEventListener('click', onTranscriptLineNumberClick);
+
   if (query) highlightMatches(bodyEl, query);
   return bodyEl;
+}
+
+// ── Shareable transcript line links ─────────────────────────
+//
+// URL format: ?sig=X&date=Y#transcript-L5 (one line) or #transcript-L5-L10
+// (a range). Clicking a line number selects it; shift-click extends the
+// selection from the last clicked line. The hash is kept up to date with
+// replaceState, so the address bar is always the shareable link.
+
+let selectedLines = null;     // { start, end } currently highlighted
+let selectionAnchor = null;   // line number of the last plain click
+let pendingLineRange = null;  // range from the URL, applied once the transcript renders
+
+const VALID_VIEWS = new Set(['summary', 'meeting-notes', 'transcript']);
+
+function parseHash(hash) {
+  const raw = (hash || '').replace(/^#/, '');
+  const m = raw.match(/^transcript-L(\d+)(?:-L?(\d+))?$/i);
+  if (m) {
+    let start = parseInt(m[1], 10);
+    let end = m[2] ? parseInt(m[2], 10) : start;
+    if (end < start) [start, end] = [end, start];
+    const lines = start >= 1 ? { start, end } : null;
+    return { view: 'transcript', lines };
+  }
+  return { view: VALID_VIEWS.has(raw) ? raw : null, lines: null };
+}
+
+function lineRangeHash(range) {
+  return range.start === range.end
+    ? 'transcript-L' + range.start
+    : 'transcript-L' + range.start + '-L' + range.end;
+}
+
+function getTranscriptLines() {
+  return transcriptPanel.querySelectorAll('.transcript-body .transcript-line');
+}
+
+function onTranscriptLineNumberClick(e) {
+  const anchor = e.target.closest('.line-number');
+  if (!anchor) return;
+  // Let modified clicks (open in new tab, etc.) behave like a normal link.
+  if (e.metaKey || e.ctrlKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  const line = parseInt(anchor.dataset.line, 10);
+  let range;
+  if (e.shiftKey && selectionAnchor != null) {
+    range = { start: Math.min(selectionAnchor, line), end: Math.max(selectionAnchor, line) };
+  } else {
+    selectionAnchor = line;
+    range = { start: line, end: line };
+  }
+  setLineSelection(range, { scroll: false });
+}
+
+function setLineSelection(range, options) {
+  const lines = getTranscriptLines();
+  for (const el of transcriptPanel.querySelectorAll('.transcript-line.line-selected')) {
+    el.classList.remove('line-selected', 'line-selected-first', 'line-selected-last');
+  }
+  if (!range || lines.length === 0) {
+    selectedLines = null;
+    updateLineSelectionBar();
+    if (location.hash.startsWith('#transcript-L')) {
+      history.replaceState(history.state, '', location.search + '#transcript');
+    }
+    return;
+  }
+  // Clamp to the lines that exist (a link may outlive a re-scraped transcript).
+  const start = Math.min(Math.max(range.start, 1), lines.length);
+  const end = Math.min(Math.max(range.end, start), lines.length);
+  selectedLines = { start, end };
+  if (selectionAnchor == null) selectionAnchor = start;
+  for (let i = start; i <= end; i++) lines[i - 1].classList.add('line-selected');
+  lines[start - 1].classList.add('line-selected-first');
+  lines[end - 1].classList.add('line-selected-last');
+
+  history.replaceState(history.state, '', location.search + '#' + lineRangeHash(selectedLines));
+  updateLineSelectionBar();
+  if (options?.scroll) scrollLinesIntoView(lines[start - 1], lines[end - 1], options.instant);
+}
+
+function clearLineSelection() {
+  selectionAnchor = null;
+  setLineSelection(null);
+}
+
+function scrollLinesIntoView(firstEl, lastEl, instant) {
+  const panelRect = transcriptPanel.getBoundingClientRect();
+  const top = firstEl.getBoundingClientRect().top;
+  const bottom = lastEl.getBoundingClientRect().bottom;
+  const height = bottom - top;
+  const viewport = transcriptPanel.clientHeight;
+  // Center the range; if it is taller than the panel, start it near the top.
+  const offset = height < viewport
+    ? (top - panelRect.top) - (viewport - height) / 2
+    : (top - panelRect.top) - 16;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  transcriptPanel.scrollTo({
+    top: transcriptPanel.scrollTop + offset,
+    behavior: instant || prefersReducedMotion ? 'auto' : 'smooth',
+  });
+}
+
+function updateLineSelectionBar() {
+  let bar = transcriptPanel.querySelector('.line-selection-bar');
+  if (!selectedLines) {
+    if (bar) bar.remove();
+    return;
+  }
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.className = 'line-selection-bar';
+    bar.setAttribute('role', 'toolbar');
+    bar.setAttribute('aria-label', 'Selected transcript lines');
+    const label = document.createElement('span');
+    label.className = 'line-selection-label';
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'line-selection-btn line-selection-copy';
+    copyBtn.textContent = 'Copy link';
+    copyBtn.addEventListener('click', () => copyLineLink(copyBtn));
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'line-selection-btn';
+    clearBtn.textContent = 'Clear';
+    clearBtn.setAttribute('aria-label', 'Clear line selection (Esc)');
+    clearBtn.addEventListener('click', clearLineSelection);
+    bar.append(label, copyBtn, clearBtn);
+    const body = transcriptPanel.querySelector('.transcript-body');
+    if (!body) return;
+    body.appendChild(bar);
+  }
+  const { start, end } = selectedLines;
+  bar.querySelector('.line-selection-label').textContent =
+    start === end ? 'Line ' + start + ' selected' : 'Lines ' + start + '–' + end + ' selected';
+}
+
+async function copyLineLink(btn) {
+  const url = location.href;
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(url);
+    ok = true;
+  } catch {
+    // Clipboard API unavailable (e.g. insecure context) — the URL is still in the address bar.
+  }
+  btn.textContent = ok ? 'Copied!' : 'Copy failed';
+  clearTimeout(btn._resetTimer);
+  btn._resetTimer = setTimeout(() => { btn.textContent = 'Copy link'; }, 1500);
+}
+
+function applyPendingLineRange() {
+  if (!pendingLineRange) return;
+  const range = pendingLineRange;
+  pendingLineRange = null;
+  selectionAnchor = range.start;
+  // Jump straight there on page load rather than animating through the transcript.
+  setLineSelection(range, { scroll: true, instant: true });
 }
 
 function parseBodyLine(line) {
@@ -1045,6 +1219,11 @@ async function switchToView(view) {
   const requestedDate = currentDate;
   currentView = view;
 
+  // Any line selection belongs to the transcript body being replaced.
+  selectedLines = null;
+  selectionAnchor = null;
+  updateLineSelectionBar();
+
   history.replaceState(null, '', location.search + '#' + view);
 
   for (const btn of transcriptPanel.querySelectorAll('.tab-btn')) {
@@ -1124,6 +1303,7 @@ async function switchToView(view) {
       transcriptEl.setAttribute('aria-labelledby', 'tab-' + view);
       transcriptEl.setAttribute('tabindex', '0');
       bodyEl.replaceWith(transcriptEl);
+      applyPendingLineRange();
     } catch (err) {
       if (currentSig !== requestedSig || currentDate !== requestedDate) return;
       showError('Failed to load transcript: ' + err.message, () => {
@@ -1373,8 +1553,8 @@ function restoreFromURL() {
   const date = p.get('date');
   const fromParam = p.get('from');
   const toParam = p.get('to');
-  const validViews = new Set(['summary', 'meeting-notes', 'transcript']);
-  const targetView = validViews.has(location.hash.slice(1)) ? location.hash.slice(1) : null;
+  const { view: targetView, lines: targetLines } = parseHash(location.hash);
+  pendingLineRange = targetLines;
 
   // Restore date range from URL params
   if (fromParam && toParam && isValidDateParam(fromParam) && isValidDateParam(toParam) && fromParam <= toParam) {
@@ -1796,6 +1976,10 @@ document.addEventListener('keydown', function onDocumentKeydown(e) {
       target.blur();
       return;
     }
+    if (selectedLines) {
+      clearLineSelection();
+      return;
+    }
   }
 
   // "/" — focus global search (when not typing in an input)
@@ -1815,8 +1999,8 @@ window.addEventListener('popstate', function onPopState() {
   const date = p.get('date') || '';
   const fromParam = p.get('from');
   const toParam = p.get('to');
-  const validViews = new Set(['summary', 'meeting-notes', 'transcript']);
-  const targetView = validViews.has(location.hash.slice(1)) ? location.hash.slice(1) : null;
+  const { view: targetView, lines: targetLines } = parseHash(location.hash);
+  pendingLineRange = targetLines;
 
   // Restore date range from URL
   if (fromParam && toParam && isValidDateParam(fromParam) && isValidDateParam(toParam) && fromParam <= toParam) {
@@ -1828,6 +2012,8 @@ window.addEventListener('popstate', function onPopState() {
   }
   sigSelect.innerHTML = '<option value="">Choose a SIG...</option>';
   populateSigSelect();
+  // Rebuilding the options resets the selection; keep the SIG that is still shown.
+  sigSelect.value = currentSig || '';
 
   const popSigInRange = sig && manifest.sigs.some(
     s => s.slug === sig && s.meetings.some(m => inRange(m.date))
@@ -1881,11 +2067,20 @@ window.addEventListener('popstate', function onPopState() {
         clearTranscript();
       }
       if (targetView && targetView !== currentView) switchToView(targetView);
+      else if (currentView === 'transcript') applyHashLineRange();
     }
   } else if (targetView && targetView !== currentView) {
     switchToView(targetView);
+  } else if (currentView === 'transcript') {
+    // Same meeting and view — only the #transcript-L… range may have changed.
+    applyHashLineRange();
   }
 });
+
+function applyHashLineRange() {
+  if (pendingLineRange) applyPendingLineRange();
+  else if (selectedLines) clearLineSelection();
+}
 
 // ── Mobile sidebar toggle ────────────────────────────────────
 
