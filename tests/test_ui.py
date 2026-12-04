@@ -977,3 +977,100 @@ def test_search_no_mark_inside_speaker_or_timestamp(browser_ctx):
     for mark in marks:
         assert "damien" in mark.text_content().lower()
     page.close()
+
+
+# ── Shareable transcript line links ─────────────────────────
+
+
+def _panel_center_offset(page, line):
+    """Distance in px between a line's center and the transcript panel's center."""
+    return page.evaluate(
+        """(n) => {
+            const el = document.querySelector(`.transcript-line[data-line="${n}"]`);
+            const p = document.getElementById('transcript-panel').getBoundingClientRect();
+            const r = el.getBoundingClientRect();
+            return Math.abs((r.top + r.bottom) / 2 - (p.top + p.bottom) / 2);
+        }""",
+        line,
+    )
+
+
+def test_line_link_deep_link_highlights_and_centers(browser_ctx):
+    """#transcript-L100-L102 opens the transcript tab with those lines highlighted and centered."""
+    context, url = browser_ctx
+    page = context.new_page()
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto(url + "?from=2026-02-01&to=2026-02-28&sig=Long-SIG&date=2026-02-15#transcript-L100-L102")
+    page.wait_for_selector(".transcript-line.line-selected")
+
+    selected = page.locator(".transcript-line.line-selected")
+    expect(selected).to_have_count(3)
+    assert selected.first.get_attribute("data-line") == "100"
+    assert selected.last.get_attribute("data-line") == "102"
+    expect(page.locator(".tab-btn[aria-selected='true']")).to_have_text("Transcript")
+    expect(page.locator(".line-selection-label")).to_have_text("Lines 100–102 selected")
+    assert page.evaluate("location.hash") == "#transcript-L100-L102"
+    assert _panel_center_offset(page, 101) < 40
+    page.close()
+
+
+def test_line_link_single_line_and_clamping(browser_ctx):
+    """A single-line link works, and a line past the end clamps to the last line."""
+    context, url = browser_ctx
+    page = context.new_page()
+    page.goto(url + "?from=2026-02-01&to=2026-02-28&sig=Go-SIG&date=2026-02-05#transcript-L999")
+    page.wait_for_selector(".transcript-line.line-selected")
+    selected = page.locator(".transcript-line.line-selected")
+    expect(selected).to_have_count(1)
+    assert selected.first.get_attribute("data-line") == "3"
+    assert page.evaluate("location.hash") == "#transcript-L3"
+    page.close()
+
+
+def test_line_number_click_and_shift_click_update_url(browser_ctx):
+    """Clicking a line number selects it; shift-click extends; Escape clears."""
+    context, url = browser_ctx
+    page = context.new_page()
+    page.goto(url + "?from=2026-02-01&to=2026-02-28&sig=Long-SIG&date=2026-02-15#transcript")
+    page.wait_for_selector(".transcript-body .line-number")
+
+    page.locator(".line-number[data-line='5']").click()
+    assert page.evaluate("location.hash") == "#transcript-L5"
+    expect(page.locator(".transcript-line.line-selected")).to_have_count(1)
+
+    page.locator(".line-number[data-line='10']").click(modifiers=["Shift"])
+    assert page.evaluate("location.hash") == "#transcript-L5-L10"
+    expect(page.locator(".transcript-line.line-selected")).to_have_count(6)
+    expect(page.locator(".line-selection-label")).to_have_text("Lines 5–10 selected")
+
+    page.keyboard.press("Escape")
+    expect(page.locator(".transcript-line.line-selected")).to_have_count(0)
+    expect(page.locator(".line-selection-bar")).to_have_count(0)
+    assert page.evaluate("location.hash") == "#transcript"
+    page.close()
+
+
+def test_line_numbers_not_matched_by_search(browser_ctx):
+    """Line numbers are drawn by CSS, so searching digits doesn't highlight them."""
+    context, url = browser_ctx
+    page = context.new_page()
+    page.goto(url + "?from=2026-02-01&to=2026-02-28&sig=Go-SIG&date=2026-02-05#transcript")
+    page.wait_for_selector(".transcript-body .line-number")
+    page.fill("#search-input", "1")
+    page.wait_for_timeout(400)
+    expect(page.locator(".transcript-body .line-number mark")).to_have_count(0)
+    assert page.locator(".transcript-line").first.text_content().startswith("Tyler")
+    page.close()
+
+
+def test_hash_only_navigation_keeps_sig_selected(browser_ctx):
+    """Changing only the hash to a line link keeps the SIG dropdown populated."""
+    context, url = browser_ctx
+    page = context.new_page()
+    page.goto(url + "?from=2026-02-01&to=2026-02-28&sig=Long-SIG&date=2026-02-15#summary")
+    page.wait_for_selector(".tab-bar")
+    page.evaluate("location.hash = '#transcript-L50'")
+    page.wait_for_selector(".transcript-line.line-selected")
+    assert page.locator(".transcript-line.line-selected").get_attribute("data-line") == "50"
+    assert page.locator("#sig-select").input_value() == "Long-SIG"
+    page.close()

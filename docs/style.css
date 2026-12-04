@@ -682,6 +682,112 @@ body {
   border-left-color: var(--border);
 }
 
+/* Line-number gutter: the number comes from data-line so it is never part of
+   the line's text (search highlighting, copy/paste). */
+.transcript-body .transcript-line {
+  /* Hanging indent so wrapped text stays clear of the line-number gutter */
+  padding-left: calc(0.5rem + 4ch + 0.75rem);
+  text-indent: calc(-4ch - 0.75rem);
+}
+
+.line-number {
+  display: inline-block;
+  width: 4ch;
+  margin-right: 0.75rem;
+  text-indent: 0;
+  color: var(--fg-muted);
+  opacity: 0.6;
+  text-align: right;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.line-number::before {
+  content: attr(data-line);
+}
+
+.transcript-line:hover .line-number,
+.line-number:focus-visible {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.line-number:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+.transcript-line.line-selected {
+  background: var(--accent-subtle);
+  border-left-color: var(--accent);
+}
+
+.transcript-line.line-selected .line-number {
+  color: var(--accent);
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* Sticky bar shown while lines are selected */
+.line-selection-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  /* Leave room for the fixed scroll-to-top button in the bottom-right corner */
+  margin-right: calc(44px + 0.5rem);
+  padding: 0.5rem 0.75rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 0.8125rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.line-selection-label {
+  flex: 1;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.line-selection-btn {
+  padding: 0.25rem 0.75rem;
+  min-height: 32px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.line-selection-btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--accent);
+}
+
+.line-selection-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.line-selection-copy {
+  color: var(--accent-fg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.line-selection-copy:hover {
+  background: var(--accent);
+  filter: brightness(1.1);
+}
+
 .speaker-name {
   font-weight: 700;
 }
