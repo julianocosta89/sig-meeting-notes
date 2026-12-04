@@ -104,6 +104,15 @@ def _date_variants(iso_date: str) -> list[str]:
         f"{dt.day} {dt.strftime('%b')} {dt.year}",  # 5 Feb 2026
         f"{dt.day:02d} {dt.strftime('%b')} {dt.year}",  # 05 Feb 2026
     ]
+    # "Sept" is a common four-letter abbreviation that %b ("Sep") doesn't produce.
+    if dt.month == 9:
+        variants.extend(
+            [
+                f"Sept {dt.day}, {dt.year}",  # Sept 11, 2025
+                f"Sept {dt.day:02d}, {dt.year}",  # Sept 05, 2025
+                f"Sept. {dt.day}, {dt.year}",  # Sept. 11, 2025
+            ]
+        )
     # Add localized (non-English) month-name variants, e.g. "18 lut 2026".
     for abbrev in _LOCALIZED_MONTH_ABBREVS.get(dt.month, []):
         variants.append(f"{dt.day} {abbrev} {dt.year}")  # 5 lut 2026
@@ -260,8 +269,10 @@ def _extract_subsection_md(section_text: str, keyword: str) -> list[str]:
 
         # Bullet-label: top-level bullet whose entire text IS the keyword
         # (e.g. "* Attendees" or "* Agenda:" used as bullet-style section headers).
+        # Heading markers are stripped too, for docs that nest a heading inside
+        # the bullet (e.g. "* ### Agenda").
         if is_top_bullet and not in_target:
-            bullet_text = m.group(2).strip("*_ ").rstrip(": ").strip()
+            bullet_text = m.group(2).strip("*_# ").rstrip(": ").strip()
             if re.fullmatch(re.escape(keyword) + r"s?", bullet_text, re.IGNORECASE):
                 in_target = True
                 bullet_label_mode = True

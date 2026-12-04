@@ -370,6 +370,12 @@ class TestDateVariants:
         variants = _date_variants("2026-02-18")
         assert any("Feb." in v for v in variants)
 
+    def test_contains_sept_abbreviation(self) -> None:
+        assert "Sept 11, 2025" in _date_variants("2025-09-11")
+
+    def test_sept_only_for_september(self) -> None:
+        assert not any(v.startswith("Sept") for v in _date_variants("2025-10-11"))
+
     def test_invalid_date_returns_original(self) -> None:
         assert _date_variants("not-a-date") == ["not-a-date"]
 
@@ -744,6 +750,12 @@ class TestExtractSubsectionMd:
         agenda = _extract_subsection_md(section, "agenda")
         assert not any("Alice" in item for item in agenda)
         assert not any("Attendees" in item for item in agenda)
+
+    def test_bullet_label_with_nested_heading(self) -> None:
+        # Sampling SIG style: the Agenda label is a heading inside a bullet.
+        section = "* Attendees  \n  * Alice  \n\n* ### Agenda\n\n  * Item 1\n\n    * Sub-item\n"
+        assert _extract_subsection_md(section, "agenda") == ["- Item 1", "  - Sub-item"]
+        assert _extract_subsection_md(section, "attendee") == ["- Alice"]
 
 
 # ---------------------------------------------------------------------------
