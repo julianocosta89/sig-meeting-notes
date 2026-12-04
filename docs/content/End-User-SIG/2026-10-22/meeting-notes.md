@@ -11,5 +11,52 @@
 
 ### Agenda
 - GC Elections
+  - [opentelemetry.io/blog/2026/gc-candidates](http://opentelemetry.io/blog/2026/gc-candidates)
 - LFX Research
+  - Andrej: I will ask tomorrow and would like to post it ASAP.
+  - Andrej: [https://www.linuxfoundation.org/research/surveys/2026-cloud-native-annual-survey](https://www.linuxfoundation.org/research/surveys/2026-cloud-native-annual-survey)
+    - Dan: Good to reach out to Marylia if they are any concerns.
 - Livestream sessions
+  - [Victoria]: We’ve just concluded Diana’s OTel in Practice session 👏. The next two lined up have been canceled
+    - [Michele Mancioppi](https://github.com/open-telemetry/sig-end-user/issues/389) - already shared topic at What’s New in OTel
+    - [Kavishka Fernando](https://github.com/open-telemetry/sig-end-user/issues/390) - topic has already been discussed in a recent OTel in Practice session by her colleagues from OpenChoreo
+    - Next person up is [Anais Dotis](https://github.com/open-telemetry/sig-end-user/issues/391). I haven’t started the conversation yet. I want to confirm if we have the bandwidth to run this now with Kubecon around the corner and also the pending OTel-nnaire game show plans. Do we complete the game show first (at least the first run) and then continue the livestream sessions from where we stopped?
+    - Dan: Before KubeCon things will be busy. December would be better. We could do holiday theme.
+    - Reese: Week after KubeCon could work.
+  - [Dan] OTel Me - Adobe
+    - [https://github.com/open-telemetry/sig-end-user/issues/417](https://github.com/open-telemetry/sig-end-user/issues/417)
+    - Dan: After a reference implementation is published, we can do OTel Me session with folks to close the loop. I am looking for someone help run this.
+    - Vidhya: I can help.
+    - Dan: You can start with working with Victoria and Sophia who usually run these.
+    - Dan: Reese do you create the graphics?
+    - Reese: I have a Canva template. I can explore importing the design to Google Slides. I can do it, but later I would like people to do it themselves.
+    - Dan: This will happen after KubeCon.
+    - Vidhya: I can do a blog for Adobe.
+    - Dan: I can support but if other folks could jump in and run this, I would prefer that. If nobody has bandwidth, I can do it. It can happen if it happens after Anais Dotis.
+    - Vidhya: Should we wait until Dec?
+    - Dan: We can start a doc from a personal Google account with questions and topics. In #otel-sig-end-user-contributors we can open a thread with Dan Victoria and Sophia and we can plan it there.
+- User Research/KCD Nigeria
+  - [Victoria]: I plan to run a survey on the adoption of OSS monitoring/observability tools in Nigeria. See [research plan](https://docs.google.com/document/d/1PV2mzvLothCdqNjllpEWW8Wo_5tAAgIP3bNJX7wpdZc/edit?usp=sharing) (still a WIP)
+    - KCD Nigeria is happening this Saturday and I’ll be there (repping the OTel community)
+    - Good opportunity to gather responses for the survey and hopefully find potential contributors/livestream guests
+- Humans of OTel Japan
+  - Andrej: Yoshi posted blog post. Sophia volunteered to do the video editing AFAIK. Sophia will you have a chance to do the video editing or shall we open it to the community volunteers?
+  - Andrej: Yoshi will need feedback on videos before recording Humans of OTel from OSS Summit Japan in Dec.
+  - Andrej: I will label the issue as open to new contributors (or whatever alternative we have).
+- OTel Community Awards! Submit nominations (up to 5) through Oct 30!
+  - Reese: Share and feel free to submit: [https://forms.gle/T3MAqZswNV2u9psr5](https://forms.gle/T3MAqZswNV2u9psr5)
+  - Dhruv: Is there a way to know who submitted? We don’t track who submitted who.
+  - Reese: I wouldn’t know if you submitted more than 5 people.
+- Video-transcript script usage and future
+  - Andrej: I opened an issue to make sure someone runs the script again and posts the results to the repo. [https://github.com/open-telemetry/sig-end-user/issues/406](https://github.com/open-telemetry/sig-end-user/issues/406#issuecomment-5811344181) @[subikshajegadish](https://github.com/subikshajegadish) picked it up. 👏[https://github.com/open-telemetry/sig-end-user/pull/407](https://github.com/open-telemetry/sig-end-user/pull/407)
+  - Andrej: Dan mentioned in the issue some ideas how could we run it to make it less manual.
+  - Andrej: Let’s discuss it here.
+  - Dan: My proposal is to keep it, since it is useful but AFAIK we don’t have OpenAI subscription so I think we can rely on Youtube transcript. OpenAI cleans up the script and add summary. If we run it as a GH action on a schedule, that could work automatically. We could use them also for OTel blueprints – we could take quotes from these sessions and use them in blueprints.
+    - Update the script to drop the OpenAI and uses Youtube subscription.
+    - Set it up as a GitHub action.
+    - Later we can improve.
+  - Reese: I like being able to attache direct quotes.
+  - Dan: If there is anything free, it is OK. We could do a local model in GH action, but it might be beefy.
+- Humans of OTel NA
+  - Dan: Any support needed?
+  - Reese: I will talk to Sophia.

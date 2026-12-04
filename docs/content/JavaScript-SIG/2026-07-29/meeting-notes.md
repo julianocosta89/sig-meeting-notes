@@ -8,6 +8,7 @@
 - Matt Wear (Dash0)
 - Jamie Danielson (Honeycomb)
 - Jackson Weber (Microsoft)
+- Raphaël Thériault (SolarWinds)
 
 ### Agenda
 - **Feel free to add your topics below ↙️ 🙂**

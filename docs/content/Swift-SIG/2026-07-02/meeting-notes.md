@@ -3,6 +3,8 @@
 ### Attendees
 - Bryce Buchanan
 - Robert Magnusson (Grafana Labs)
+- Vinod Vydier
+- Nacho Bonafonte
 
 ### Agenda
 - Dart/Flutter for OTel

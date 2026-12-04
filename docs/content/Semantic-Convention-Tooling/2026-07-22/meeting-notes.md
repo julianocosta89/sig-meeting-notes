@@ -3,6 +3,7 @@
 ### Attendees
 - Jeremy
 - Arianna
+- Liudmila
 
 ### Agenda
 - Items for release?

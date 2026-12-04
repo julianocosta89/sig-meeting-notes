@@ -16,7 +16,9 @@
 - [Diego] [https://github.com/open-telemetry/opentelemetry-python/pull/5503](https://github.com/open-telemetry/opentelemetry-python/pull/5503)
   - [aaron]
     - Two main actually use cases to solve
+      - Protobuf dependency is conflicting/heavy
         - Solved with not using official protobuf
+      - Native code requires you to know the ABI ahead of time
         - Solved with using pure python
     - IMO JSON exporter solves both of these problems
 - [Tammy] PTAL instrumentation HTTP semonv opt-in docs update [https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4254](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4254)

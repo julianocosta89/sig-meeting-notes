@@ -3,6 +3,8 @@
 ### Attendees
 - Zach Montoya (Datadog)
 - Alexey Pukhov (Cisco/Splunk/AppD)
+- Chris Ventura (New Relic)
+- Rajkumar Rangaraj (Microsoft)
 
 ### Agenda
 - Check [opened pull requests](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/pulls) ([non-dependabot PRs](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/pulls?q=is%3Apr+is%3Aopen+-author%3Aapp%2Fdependabot))

@@ -20,3 +20,6 @@
 - [Jake] Benchmarks look very different on different machines
   - [Seeing spikes in certain metrics after #2723 · Issue #2744 · open-telemetry/otel-arrow](https://github.com/open-telemetry/otel-arrow/issues/2744)
   - Three mysteries:
+    - Worse performance on server or docker than desktop
+    - OTLP looks worse than OTAP
+    - Smooth loose worse than Open mode load.

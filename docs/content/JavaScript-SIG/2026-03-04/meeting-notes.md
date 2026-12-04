@@ -6,6 +6,7 @@
 - David Luna (Elastic)
 - Marylia Gutierrez (Grafana Labs)
 - Hector Hernandez (Microsoft)
+- Marc Pichler (Dynatrace)
 
 ### Agenda
 - [Marylia] Updates from contributors feedback

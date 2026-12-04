@@ -14,9 +14,9 @@
 - [david] PR CI improvements ready for review
   - [ ] [https://github.com/open-telemetry/opentelemetry-js-contrib/pull/2866](https://github.com/open-telemetry/opentelemetry-js-contrib/pull/2866)
   - [ ] Testing on push
-        - We could use this new workflow to run unit & tav tests on push to main
-        - Upload reports on push?
-        - We could continue to use “test-all-versions” workflow to run manually
+    - We could use this new workflow to run unit & tav tests on push to main
+    - Upload reports on push?
+    - We could continue to use “test-all-versions” workflow to run manually
 - [david] Should we add the incubator folder in workspaces (contrib)?
   - [ ] [https://github.com/open-telemetry/opentelemetry-js-contrib/pull/2866/files#r2298167938](https://github.com/open-telemetry/opentelemetry-js-contrib/pull/2866/files#r2298167938)
 - [marylia] 🥺review please

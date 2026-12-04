@@ -4,6 +4,7 @@
 - Vishwan Aranha
 - Ben Joseph
 - Bryce Buchanan
+- Nacho Bonafonte
 
 ### Agenda
 - Review issues

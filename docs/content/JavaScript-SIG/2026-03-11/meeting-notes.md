@@ -4,6 +4,7 @@
 - Marc Pichler (Dynatrace)
 - Trent Mick (Elastic)
 - Hector Hernandez (Microsoft)
+- David Luna (Elastic)
 
 ### Agenda
 - **Feel free to add your topics below ↙️ 🙂**

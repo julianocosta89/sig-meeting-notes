@@ -22,11 +22,44 @@
 
 ### Agenda
 - Triage
+  - WG Project board: [https://github.com/orgs/open-telemetry/projects/82](https://github.com/orgs/open-telemetry/projects/82)
+  - AI: auto-include PRs
+  - is:pr is:open label:area:gen-ai -is:draft
+  - [everyone, 5 min]  Intro for new members
 - [Jamie (could not join) / Liudmila] [[DRAFT] GenAI SIG Roadmap  ](https://docs.google.com/document/d/1VIuXAViKylPoBJVQRLdKOsUXZ7Rp79fNLX2L9iZY4rU/edit?usp=sharing)
 - [Ridhima]
+  - [https://github.com/open-telemetry/semantic-conventions/issues/3602](https://github.com/open-telemetry/semantic-conventions/issues/3602) - agent name on child spans and metrics
+  - [https://github.com/open-telemetry/semantic-conventions/issues/3603](https://github.com/open-telemetry/semantic-conventions/issues/3603) - workflow name on child spans and metrics
+  - Workflow {workflow.name}
+    - Invoke_agent {agent.name}
+        - Chat
+          - workflow.name
+          - agent.name
+    - Should we do it
+        - Pros: set it on inference metrics
+        - Cons: redundant, hard to join on some backends
+        - Challenges: nesting, multiple sub-agents and recursion
+          - The main agent vs the innermost agent
+    - How:
+        - Context-scoped attributes [https://github.com/open-telemetry/opentelemetry-specification/pull/4931](https://github.com/open-telemetry/opentelemetry-specification/pull/4931)
+          - AI (Liudmila): Let's provide feedback on the otep that we want it in instrumentation libs
+        - Baggage: crossing the boundary
+          - MCP servers need it
+          - Can't really stamp baggage on metrics
+          - Will flow everywhere
+          - Can be next step on context scoped
+        - GenAI instrumentation specific approach
+  - Next steps:
+    - Invest into context-scoped attributes, in-process
 - [trask] [Spans for evaluation results in addition to events · Issue #2626 · open-telemetry/semantic-conventions](https://github.com/open-telemetry/semantic-conventions/issues/2626)
+  - I haven’t found examples of
+  - [https://github.com/trask/genai-otel-conformance/pull/142/changes](https://github.com/trask/genai-otel-conformance/pull/142/changes)
 - Package names
+- **opentelemetry-instrumentation-genai-{foo}**
 - [Surya] semantic convention issue and pr:
 - [Ben] Bloomberg OSS - Have some dedicated time set aside for contributing. If there is anything I can help out with please let me know.
 - PRs in semconv:
+  - [Shuning] PR review for adding stream attributes: [https://github.com/open-telemetry/semantic-conventions/pull/3607](https://github.com/open-telemetry/semantic-conventions/pull/3607)
+  - [Nagkumar] [https://github.com/open-telemetry/semantic-conventions/pull/3250](https://github.com/open-telemetry/semantic-conventions/pull/3250) memory specs
+  - [Ridhima] - workflow duration https://github.com/open-telemetry/semantic-conventions/pull/3565
 - Quick update on OCSF and other security effort

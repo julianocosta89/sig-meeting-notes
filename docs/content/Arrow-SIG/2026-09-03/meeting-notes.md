@@ -13,6 +13,7 @@
 - Niamh Gowran (Microsoft)
 - Lalit Kumar Bhasin (Microsoft)
 - Nikhil Manchanda (Microsoft)
+- Pierre Mariani (contributing privately)
 
 ### Agenda
 - [Triage]

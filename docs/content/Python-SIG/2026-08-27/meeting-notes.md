@@ -8,6 +8,7 @@
 - Riccardo Magliocchetti (Elastic)
 - Lukas Hering (Oracle)
 - Shuwen Pan (Cisco)
+- Pablo Collins (Cisco)
 
 ### Agenda
 - [dylan] Move bedrock instrumentation to genai repo [**https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4999**](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/4999)

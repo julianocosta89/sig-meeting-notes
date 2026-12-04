@@ -37,6 +37,7 @@
       - Let's start here
     - Could it be added incrementally?
       - Probably yes
+  - define agent input and output better:
     - Output may contain output or handoff or output + info on tools called (file search query, citations) - output is a wrong word
     - Agent message history is interleaved
     - One array?

@@ -19,6 +19,7 @@
   - WG Project board: [https://github.com/orgs/open-telemetry/projects/82](https://github.com/orgs/open-telemetry/projects/82)
   - https://github.com/open-telemetry/semantic-conventions/issues/3398
     - Python genai-utils helper
+  - `# do something`
 - Would stamp it on the genAi spans
   - [aaron] Check out [https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4103](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4103)
   - [everyone, 5 min]  Intro for new members

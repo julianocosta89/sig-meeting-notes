@@ -6,6 +6,7 @@
 - Ben (Grafana)
 - João (Datadog)
 - Cesar (Elastic)
+- David
 
 ### Agenda
 - [ben] - Looking for feedback on two PRs

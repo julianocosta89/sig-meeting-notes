@@ -3,6 +3,7 @@
 ### Attendees
 - [Pavol Loffay](mailto:ploffay@redhat.com)(Red Hat)
 - Israel Blancas (Coralogix)
+- Mikołaj Świątek (Elastic)
 
 ### Agenda
 - [Pavol Loffay](mailto:ploffay@redhat.com)[https://github.com/open-telemetry/opentelemetry-operator/issues/5010](https://github.com/open-telemetry/opentelemetry-operator/issues/5010)

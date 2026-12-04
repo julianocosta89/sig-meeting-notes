@@ -23,6 +23,10 @@
 - [Live reconfiguration]
   - [https://github.com/open-telemetry/otel-arrow/pull/2618](https://github.com/open-telemetry/otel-arrow/pull/2618) will review next day or two, hoping to merge <= Friday
   - The two approaches
+    - This raises the requirements for clean shutdown: we can burden ourselves now, but would prefer not to. 2618 proposes to move forward without fixing our clean-shutdown challenges.
+    - We may instead move forward with live reconfiguration, address clean-shutdown challenges as we move forward.
   - Proposal is to move forward with 2618; strengthen tests, especially shutdown under load for all components, to ensure clean shutdown.
   - Today, we have a low-level API for controlling the engine.
+    - Built on that, HTTP endpoints for control
+    - Built on that, a client/server “admin” SDK (protocol agnostic)
       - We could build an HTTP client or OpAmp or CLI with this.

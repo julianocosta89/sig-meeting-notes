@@ -9,6 +9,7 @@
 - Liudmila Molkova (Google)
 - Kathie Huang (Datadog)
 - Daniel Dyla (Dynatrace)
+- Michele Mancioppi (Dash0)
 
 ### Agenda
 - timebox 7 min) Project Status + Triage + Blockers

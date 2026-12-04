@@ -27,6 +27,7 @@
   - Agreed to retire it (frozen already) in favor of reference implementations
   - Plan to reach out to listed companies (via email/GitHub) inviting them to contribute a reference implementation instead.
   - This is follow-on work, not part of Bootstrap.
+  - Tracking issue: [https://github.com/open-telemetry/sig-end-user/issues/410](https://github.com/open-telemetry/sig-end-user/issues/410)
 - Winnie is progressing on her submitted proposal, expects updates this week.
 - Dan demoed the new LFX portal (app.lfx.dev) for accessing meeting recordings.
 - Target to finish Blueprints Bootstrap: finish remaining Bootstrap items this week, then write a wrap-up blog post and move to BAU.

@@ -13,6 +13,8 @@
   - Lineage becomes an index into that dictionary for the SchemaUrl part.
   - For example:
   - v2-resolved-registry.yaml
+      - http://dependency_schema_url/1.2.3
+          - key: foo
   - dependency: 0 # This only exists if the attribute came from a dependency
 - [suereth] Filter playground and future of weaver serve
   - [https://github.com/open-telemetry/weaver/pull/1299](https://github.com/open-telemetry/weaver/pull/1299)

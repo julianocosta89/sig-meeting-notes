@@ -3,6 +3,7 @@
 ### Attendees
 - Adriel Perkins (Grainger)
 - Christophe Kamphaus
+- Alan Clucas (Pipekit)
 
 ### Agenda
 - (timebox 7 min) Project Status + Triage + Blockers

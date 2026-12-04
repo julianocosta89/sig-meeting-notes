@@ -39,8 +39,8 @@
       - “As long as it look like the other similar instrumentation” should be fine
       - Pushback on instrumentations for personal projects
       - Test minimum and latest version, nightly job to check latest version (ai nice to fix issues)
-        - We may test intermediate versions
-        - Tool that checks api shape (muzzle)
+          - We may test intermediate versions
+          - Tool that checks api shape (muzzle)
       - stable Telemetry guarantee, breaking on major only
     - Contrib has component owner model
       - <50 instrumentations

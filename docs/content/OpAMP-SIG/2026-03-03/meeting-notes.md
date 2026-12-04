@@ -30,3 +30,4 @@
 - [Blake] Callout [RFC] Partial Reload Support
   - [https://github.com/open-telemetry/opentelemetry-collector/pull/14640](https://github.com/open-telemetry/opentelemetry-collector/pull/14640)
 - [Aunsh] Remote config support for opamp extension ([reference](https://cloud-native.slack.com/archives/C02J58HR58R/p1765395440077059))
+- [https://github.com/open-telemetry/opamp-spec/issues/303](https://github.com/open-telemetry/opamp-spec/issues/303)

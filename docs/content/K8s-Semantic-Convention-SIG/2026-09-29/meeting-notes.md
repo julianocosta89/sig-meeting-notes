@@ -5,6 +5,9 @@
 - Tyler Helmuth (Grafana Labs)
 - Stephen Lang (Grafana)
 - Serena Kei (Grafana)
+- Abhimanyu Bajaj (Splunk)
+- Dmitrii Anoshin (Splunk)
+- Stuart Buckingham
 
 ### Agenda
 - [Christos] Promote cpu usage metrics to release candidate: [https://github.com/open-telemetry/semantic-conventions/pull/4145](https://github.com/open-telemetry/semantic-conventions/pull/4145)

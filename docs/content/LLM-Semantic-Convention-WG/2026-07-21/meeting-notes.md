@@ -47,3 +47,5 @@
 - [Ridhima]
 - [Liudmila] previous response id [https://github.com/open-telemetry/semantic-conventions-genai/pull/372](https://github.com/open-telemetry/semantic-conventions-genai/pull/372)
 - [Surya]
+- Need help with reviews on adding genai semantic conventions in java instrumentation package PR Link: [https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/19124](https://github.com/open-telemetry/opentelemetry-java-instrumentation/pull/19124)
+- How should we proceed with instrumentation when an opensource framework calls a closed sourced api which emits its own traces and spans.

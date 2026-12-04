@@ -7,3 +7,49 @@
 - Amy
 - Adriana
 - Sophia
+
+### Agenda
+- Contributor Experience SIG stuff
+  - [Amy Super](mailto:amy.super@grafana.com) 👋Amy coming to visit from Contributor Experience SIG. New contributors get overwhelmed by materials. I want to create video content for new contributors. Curious to hear if you have materials/suggestions for video content we may create to help new contributors.
+  - [Adriana] We do not have materials. What format should it be?
+      - [Amy] First one or two could be longer format. Steps to get started. Then ifwe get positive feedback, we can do more short stuff.
+  - [Adriana] Tool wise, we don’t have any professional tools that we can share. Reese was using Canva for intros and outros. That makes videos look more professional. Adobe Premiere Pro is something I use. Previously used Filmora. Camtasia could be another tool. Having a tool that generates subtitles is important.
+  - [Amy] Can I reuse some?
+      - [Adriana] Reach out to Reese. We don’t have one template, but there is some theme.
+  - [Amy] Have you ever embedded anything at the website?
+      - [Adriana] Doable. We did it for humans of OTel.
+      - [Andrej] Lisa’s video [https://opentelemetry.io/docs/what-is-opentelemetry/](https://opentelemetry.io/docs/what-is-opentelemetry/)
+  - [Adriana] Regarding maintainability, you can create a playlist instead
+  - [Andrej] AI?
+      - Claude Workspace - created TikToks to crop videos and add captions
+  - [Andrej] Can we do OTel in Practice with this topic perhaps?
+      - [Adriana] Not OTel in Practice but What’s up OTel.
+      - [Amy] I’d be interested in participating in this. I think the Contributor Experience SIG needs more input from the community
+  - [Ernest] Amy, can I reach out about the research you did.
+      - [Amy] Sure. Either DM or contributor experience SIG.
+- OTel Prometheus survey update
+  - [Andrej] Pilot at KubeCon. We have changes to make. There was another survey running on Prometheus side and it just finished. I will update our survey and publish it next week on both OTel and Prometheus side.
+  - [Adriana] You should have access to Buffer and
+  - [Andrej] Blog post announcement?
+  - [Adriana] I am not against it but comms are limited with what they can review. If we want to do this consistently, we should ask coms first.
+  - [Adriana] Aslo OTel website baner and OTel GitHub baner.
+  - [Adriana] I can link in my talk that I will have in Greece.
+  - [Adriana] Also post a link to a LinkedIn post to sig end user channel.
+  - [Adriana] I can boost it also in CNCF Ambasadors channels as well.
+- Possible OTel in Practice/OTel Me session
+  - [Victoria] In conversation with someone I met at a meetup who uses OTel to see if they have some experience worth sharing. Let’s see how the conversation goes.
+  - [Adriana] I love it. You have to run the session then. :)
+  - [Adriana] I will share an intake form with you.
+- What’s new in OTel
+  - Part of What’s up OTel. Part of Community managers work. We don’t have a repo yet but we have a feedback form.
+- Japanese survey
+    - [Ernest] Japanese survey is ready. You can read current [results here…](https://docs.google.com/document/d/1FJ9FVEoANc2-pTp6sQ_jTXh3L2w6a5K8V8Q-2uxkoFk/edit?tab=t.qe5ap8ckim59#heading=h.2r8po2ccxoyb) Final feedback welcome.
+    - [Andrej] Great job!!!
+    - [Ernest] I was accepted at a PhD program.
+    - [Andrej] Huge congrats. I am super happy the mentorship and OTel contributions helped you land that.
+    - [Adriana] Thanks for continuing to contribute.
+    - [Andrej] We want to publish PR in the SIG channel so people have chance to provide feedback early on.
+    - [Ernest] Analyzing was much easier to analyze this time.
+- Project
+    - [Adriana] To get to you to OTel org, you have to open an issue in community repo. We are happy to sponsor.
+    - [Adriana] Regarding Idle issues, let’s do a review once there are 3 maintainers at call.

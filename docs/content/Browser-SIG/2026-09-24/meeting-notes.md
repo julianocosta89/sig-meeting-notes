@@ -5,6 +5,7 @@
 - Jackson Weber (Microsoft)
 - Martin Kuba (Grafana Labs)
 - Maxime Quentin (Datadog)
+- Jared Freeze (Palo Alto Networks)
 
 ### Agenda
 - [martin] Long Animation Frames instrumentation

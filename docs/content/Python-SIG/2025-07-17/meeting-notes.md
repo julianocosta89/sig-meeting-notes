@@ -21,3 +21,5 @@
 - ridhima - PR - [https://github.com/open-telemetry/opentelemetry-python-contrib/pull/3600](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/3600)
   - [aaron] Any word from Nir on sharing the package names?
   - Some other things needed to make it release independently
+- Tammy: another review please. HTTP metricexporter batching: [https://github.com/open-telemetry/opentelemetry-python/pull/4576](https://github.com/open-telemetry/opentelemetry-python/pull/4576)
+- dylan - questions on PR removing LogData - [https://github.com/open-telemetry/opentelemetry-python/pull/4676](https://github.com/open-telemetry/opentelemetry-python/pull/4676)

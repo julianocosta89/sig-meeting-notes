@@ -25,6 +25,7 @@
     - Split PR into Labeler + 5 instrumentors?
       - Riccardo: Need to take a look
 - [ridhima]
+  - Discuss langchain llm span PR comments - [https://github.com/open-telemetry/opentelemetry-python-contrib/pull/3665](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/3665)
   - Riccardo: had add to conditional for bedrock in botocore
   - Aaron: looks like the abstraction is leaking, does it provide enough value to trace langchain?
   - Ridhima: we can support for multiple providers in a followup?

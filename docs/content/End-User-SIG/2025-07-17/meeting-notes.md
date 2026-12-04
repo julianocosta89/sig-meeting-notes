@@ -10,6 +10,48 @@
 - Victoria
 
 ### Agenda
+- Intros to Sophia
+- LFX Mentorship
+  - Andrej:  Last quarter I participated in LFX Mentorship as a mentor, and since it went great (:wink: Victoria) and my company supports this, I would like to do it again.
+      - Next one in September. Duration: 3 months
+      - Call for topics due in ~2 weeks; previously covered Prometheus x OTel, thinking an OTel-only topic now
+      - Mentee expectations/criteria:
+        - 30-40 hours for mentees to commit
+        - Early stage career/just graduated, or transitioning from other industries/careers
+      - Reese: Are there any guidelines around the topic.
+        - Andrej: I don’t know. Can double check.
+  - Andrej: Do we have any tasks that a mentee without previous OTel knowledge could work on? The mentee is expected to work on the project for 3 months 30-40 hours per week (so a lot of work) and I will be helping them navigate it.
+      - Adriana: Idea: Work around streamlining the surveys – specifically data collection and actioning on the data we collect. Bringing back that feedback to the community. Get a little bit deeper into the actioning what we learned.
+        - Reese: Makes sense.
+      - Andrej: Idea: The mentee could figure out, how might we increase the number of respondents to our surveys (e.g. by reaching new channels, improving our messaging, etc.) and pilot the new approach by running one of the surveys we have in the backlog(e.g. End User SIG support for Go SIG)
+  - Andrej: More info here: [https://mentorship.lfx.linuxfoundation.org/](https://mentorship.lfx.linuxfoundation.org/#projects_all)
+  - Andrej: I will put together a proposal.
+      - Adriana: We will be happy to review.
+- Recap Alibaba’s OTel Me session – [recording link](https://www.youtube.com/live/fgbB0HhVBq8?si=f0YjxACbf9xO3Fe3). Hosted in APAC-friendly timezone.
+  - ![][image7]
+  - Dan reported an increase in our community membership after the session ^^
+  - Adriana: We should target more APAC folks. Folks from EMEA can help facilitate those.
+  - Reese: I know there are a lot of people interested in EMEA and APAC.
+  - Andrej: Alibaba is also a well-known company, and likely people are quite interested in learning more about them (and how they’re using OTel).
+  - Adriana: If anyone knows companies from APAC, recommend them for OTel Me.
+  - Reese: Some SIGs have EMEA friendly time to encourage participation from other timezone (e.g. DevEx and Collector do it). I will ask Dan about this.
+  - Lisa: OTel docs are being translated to Japanese. We can reach out to some of those folks to ask.
+      - Is this the right channel?
+  - Adriana: Any ideas how to keep our SIG on top of mind for people. One idea is to do a panel about how to contribute to different SIGs. This might be easier to coordinate than OTel Me and OTel in practice. We could also have different SIGs every quarter.
+  - Reese: We might collab with ContribEx SIG.
+  - Reese: Having someone from Demo SIG to do a demo might be pretty cool.
+  - Adriana: We can even run these every quarter.
+  - Lutao: This resonates a lot with me. It is hard to find the right SIG to contribute to.
+  - Adriana: We could also do something like ‘What is new with OTel’. E.g. tools in the community that work with OTel (like OTel Bin).
+  - Andrej: Is it for End user or about Communications SIG?
+      - Adriana & Lisa: End user is OK.
+  - Reese: We can write the script/notes beforehand and have everyone review before we go live with it, to ensure it stays within community guidelines (no vendor promotion).
+  - TODOs:
+      - ✅Connect with Dan (our GC liaison) to confirm this is good to go (Adriana posted in our GC channel)
+      - Figure out what content would be appropriate
+      - Put together a preliminary list for the first session
+      - Select a date for the first session
+  - [Lutao] Content wise, what do we want to start with or focus on?
 - *Semantic Conventions*
   - *We had the Semantic Conventions release 1.34.0 , details[link].*
 - *Specification*
@@ -24,3 +66,8 @@
   - *configoptional: Add a new configoptional module to support optional configuration fields (#12981).*
 - *New blogs*
 - *New videos/demos/otel-me series etc.*
+- [Victoria] The [Collector survey](https://docs.google.com/forms/d/1Q8loBYV6Vv3pWVK0HImTNbOQr_i8a1IbaVSP9s1RheY/edit) is ready (AFAIK). Added the docs questions that Tiffany requested. Next step, I think, is to send it over to the Collector folks.
+  - Victoria will post in the Slack channel
+  - [KCD Nigeria](https://community.cncf.io/events/details/cncf-kcd-nigeria-presents-kcd-nigeria-2025/) happening in August. First in-person event. Would be a great opportunity to meet new contributors and past contributors (via Outreachy and LFX mentorships), and just talk about OTel.
+- Contribution opportunities
+  - Adriana: Victoria & Andrej helped co-host OTel Me. You might host your own. There is a chance also to help planning, hosting events…

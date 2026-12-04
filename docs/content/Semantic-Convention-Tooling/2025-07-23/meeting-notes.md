@@ -13,6 +13,7 @@
       - `weaver registry generate –docs_base_url=...`
       - Resulting resolved schema:
         - registry_url: ""
+            - …
     - [laurent] Ask templates to use a parameter for expanding urls.
     - Could do this in weaver registry resolve (--docs_base_url) or something to resolve relative links always
     - Still need a way to import resolved registries going forward
