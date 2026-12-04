@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T08:37:45Z",
+  "generated_at": "2026-12-04T08:39:34Z",
   "min_date": "2025-06-16",
   "max_date": "2026-12-03",
   "sigs": [
@@ -112,7 +112,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": false,
           "trivial": false
         },
@@ -1229,7 +1229,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 30,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -4651,7 +4651,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": false,
           "trivial": false
         },
@@ -5734,7 +5734,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -6763,7 +6763,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -7747,7 +7747,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 30,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": false,
           "trivial": false
         },
@@ -7996,7 +7996,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": false,
           "trivial": false
         },
@@ -9537,7 +9537,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -12761,7 +12761,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 30,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": false,
           "trivial": false
         },
@@ -13578,7 +13578,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -15498,7 +15498,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": false,
           "trivial": false
         },
@@ -17425,7 +17425,7 @@
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
