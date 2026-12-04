@@ -27,6 +27,12 @@
         - "start span operation" <- specification term.
       - Strawman:
         - attribute_groups:
+            - id: http.server.start-span.attributes
+              - ref: …
+            - type: http.server.span
+                - ref_group: http.server.start-span.attributes
+                - ref: …
+              - type: http.server.duration
   - Live-check - level and report
     - [https://github.com/open-telemetry/weaver/pull/923](https://github.com/open-telemetry/weaver/pull/923)
       - sets a minimum level of advise for what the report will include.

@@ -41,3 +41,12 @@
 - [https://github.com/open-telemetry/semantic-conventions-genai/pull/262](https://github.com/open-telemetry/semantic-conventions-genai/pull/262) apply guardrail is now run guardrail
 - Had a convo with google, cisco. need to finalize the discussion around target - flat structure vs nested
 - [Nikhil] Unblock follow-up work for agent finish reason issue #[171](https://github.com/open-telemetry/semantic-conventions-genai/issues/171)
+  - add `time_budget` as a well-known value for `gen_ai.agent.finish_reason`
+  - document it as agent loop termination caused by an implementation-defined wall-clock budget / timeout
+  - add one reference scenario, likely using CrewAI if it remains the cleanest public SDK timeout boundary
+  - regenerate docs, schema snapshot, and reference reports
+  - `tool_failure`
+  - `cancelled`
+  - `error`
+  - possible guardrail detail, such as input vs output guardrail
+  - token/cost budget modeling, if a true loop-level SDK boundary exists

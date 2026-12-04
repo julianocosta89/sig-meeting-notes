@@ -34,11 +34,17 @@
           - Have a `model/component` directory with codeowners for that component.
       - v2 schema
         - groups:
+            - id: …
         - metrics:
+          - name: …
   - [suereth] V2 Resolved Schema
     - Attribute Group questions
       - attribute_group:
+        - id: foo
+          - ref: x.y
       - span:
+        - name: bar
+          - ref: x.z
       - struct FooAttributes {
       - Today - attribute groups are JUST to document "loose" attributes that apply to other signals, e.g. code/thread.
     - Template-Resolved-Schema

@@ -1,5 +1,10 @@
 ## Meeting Notes
 
+### Attendees
+- Cijo Thomas (Microsoft)
+- [Björn Antonsson](mailto:bjorn.antonsson@datadoghq.com) (Datadog)
+- [Paul Le Grand des Cloizeaux](mailto:paul.legranddescloizeaux@datadoghq.com) (Datadog)
+
 ### Agenda
 - [https://github.com/open-telemetry/opentelemetry-rust/pull/3262](https://github.com/open-telemetry/opentelemetry-rust/pull/3262)
 - Reviving this PR [https://github.com/open-telemetry/opentelemetry-rust/pull/2962](https://github.com/open-telemetry/opentelemetry-rust/pull/2962)

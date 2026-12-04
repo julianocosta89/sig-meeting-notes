@@ -12,3 +12,5 @@
 
 ### Agenda
 - [Triage]
+  - Completed review of all new issues through [https://github.com/open-telemetry/otel-arrow/issues/2477](https://github.com/open-telemetry/otel-arrow/issues/2477)
+- Notes were not taken; covered @lquerel’s [https://github.com/open-telemetry/otel-arrow/pull/2466](https://github.com/open-telemetry/otel-arrow/pull/2466))

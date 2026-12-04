@@ -7,3 +7,45 @@
 - Dan
 - Sophia
 - Reese
+
+### Agenda
+- New approver announcements
+  - [Andrej] Sophia and Victoria accepted to become new approvers in our SIG. We super glad about that.
+      - Details: [https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md)
+  - [Andrej] Shoutout to Lisa as well who is contributing consistently for a long time to our SIGs, just as other SIGs. We offered approver role to her as well, but she couldn’t accept.
+  - [Andrej] How do I promote folks? Do I have to create an issue?
+  - [Dan] Not anymore. README and repo should have them mentioned and then you just add them to a GitHub team.
+  - [Andrej] I will do that.
+  - [Dan] Division of labor is something to discuss. We are doing blueprints. There area alternating meetings for this. We will have more approvers specifically for blueprints. We might have a specific GH team for them. We will have two profiles of SIG folks – one is more of a DevRel and the other more of O11y architect.
+- [Publishing survey data without explicit consent](https://github.com/open-telemetry/sig-end-user/pull/273)
+  - [Andrej] In a PR for Japanese survey Yoshi raised an important point – we didn’t mention explicitly that the data will be published publicly in our repo and therefore he thinks it is not OK to publish the data.
+  - [Andrej] We didn’t have such a consent present also in any our past survey AFAIK.
+  - [Andrej] What should we do about it?
+      - Do we have a good reason to push back and publish it anyways? E.g. we can anonymize to the extent that it is impossible to tell who exactly said what?
+      - Or should we rather not publish? What about the other survey data? Should we take it down as well?
+  - [Andrej] I created an [issue](https://github.com/open-telemetry/sig-end-user/issues/274) to update the template to include such a consent.
+  - [Dan] Do we have anything in our guidelines that say to not collect personal data?
+  - [Andrej] Yes, we do.
+  - [Dan] What consent do we need for people to share their data if it’s anonymous?
+  - [Sophia] What specific data were we collecting?
+  - [Andrej] We collected quite detailed stuff around location.
+  - [Ernest] The region related question, attendance, industry,
+  - [Andrej] I will do this.
+- Including vendor employees
+  - Should we add to guidelines to filter out vendor employees.
+  - [Ernest] It might be problematic when vendor employees are a significant portion of survey respondents.
+  - [Dan] Before putting a guideline in, we should first see how are the numbers
+- [Survey: OTel x Prometheus Interoperability '26](https://github.com/open-telemetry/sig-end-user/issues/280)
+  - [Andrej] I talked to Prometheus folks and they would like to re-run the interoperability survey. They want to focus on other things though.
+  - [Andrej] I want to collect responses at KubeCon in person. Ana will help me from Prometheus side.
+  - [Sophia] That’s so smart! I like it Andrej. Asking the prometheus talk folks to add it into their talks is smart, let me know if you need any help reaching out @Andrej
+  - [Reese] You can create a QR code and ask folks to add it to their slides. We can also print QR code at our reserved table.
+  - [Reese] We don’t have observatory this year. We will have one for 1 days (Tuesday).
+- X account
+  - [Ernest] Why OTel doesn’t have Twitter account
+  - [Dan] There was [a decision by GC](https://github.com/open-telemetry/community/issues/2444). You cannot read comments without logging in.
+  - [Reese] We have LinkedIn, Mastodon, Bluesky.
+  - [Dan] I am a moderator of Reddit.
+  - [Ernest] Context: In Japanese survey, we didn’t get many responses from other channels and we got quite a lot from X.
+- Interesting Reddit post with a link to a market research survey: [https://www.reddit.com/r/OpenTelemetry/comments/1rrq8ba/research_study_on_the_adoption_and_usage_of/](https://www.reddit.com/r/OpenTelemetry/comments/1rrq8ba/research_study_on_the_adoption_and_usage_of/). User also posted in end-user Slack: [https://cloud-native.slack.com/archives/C01RT3MSWGZ/p1773332150146699](https://cloud-native.slack.com/archives/C01RT3MSWGZ/p1773332150146699)
+  - [Reese and Dan] Nothing to stop people from doing their own market research, but we draw the line at letting them promote them in our channels.

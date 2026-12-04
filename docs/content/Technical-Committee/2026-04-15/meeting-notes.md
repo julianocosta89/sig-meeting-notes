@@ -1,0 +1,53 @@
+## Meeting Notes
+
+### Attendees
+- Armin
+- Carlos
+- David
+- Liudmila
+- Jack
+- Josh M
+- Josh S
+- Reiley
+- Tigran
+
+### Agenda
+- Triage
+  - Assigned  a few TC to issues, added agenda item for stable-by-default
+- [jack] Continue discussion on uptick in security advisories
+  - [jack] Collector proposal to change security posture to consider certain classes of vulnerabilities bugs. I.e. consider stances from other systems
+    - [pablo] [https://cloud-native.slack.com/archives/C02KF2PPUV9/p1775469599234959](https://cloud-native.slack.com/archives/C02KF2PPUV9/p1775469599234959)
+    - Can we create set of recommended configs, e.g. no full unauthenticated access.
+    - This would change our scoring and vulnerability classification changes.  Vulnerabilities should be done within the bounds of reasonable config.
+    - We should ensure our "default" / initial config is the "safe" / "reasonable" config.
+    - CVSS - unreasonable configurations are those that put the target in vulnerabile state by configuration options or ignoring guidance.
+    - What are the next steps?
+      - We want guidance in the security-sig repo
+      - What is the process? Why are TC first to see vulnerabilities (or don't see responses from maintainers)?
+      - Should we set up on-call process for other SIGs? Yes
+        - Work with GC to ensure vulnerability report handling is requirement for maintainer position
+        - We can recommend on-call rotation and provide tooling, but SIGs can do whatever works for them.
+  - Seeing significant increase in security vulnerabilities.
+  - On call load is increasing for security - what's our plan here?
+  - [jack] Doing pre-emptive scanning.
+  - Source of advisories -
+    - Most of these come from collector / collector-contrib
+    - Huge surface area - actual servers and natural candidates for exploits
+  - Next
+    - Discuss with GC
+    - PR on community repo
+    - Socializing
+      - Spec call topic
+      - File issues against repos
+    - Owner - Reiley
+- [liudmila] SetSpanStatus triage [https://github.com/open-telemetry/opentelemetry-specification/issues/5005](https://github.com/open-telemetry/opentelemetry-specification/issues/5005)
+- [liudmila] System Packaging - sponsorship level, scope
+  - Sponsorship level changes to escalating if we limit scope
+  - Reduced scope
+    - Do not change existing distributions, just take what they release.
+    - Take major versions of these distributions and promise a cadence in releases
+    - Document principles of how distributions work, without changing java agent principles
+    - Can we cut the uber package?
+- ~~Stable by Default - maintainer concerns / confusion - [https://github.com/open-telemetry/opentelemetry-specification/pull/4813](https://github.com/open-telemetry/opentelemetry-specification/pull/4813)~~
+  - ~~We have owner, will discuss in spec call going forward~~
+- [carlos] JS logging API/SDK stabilization review coming up

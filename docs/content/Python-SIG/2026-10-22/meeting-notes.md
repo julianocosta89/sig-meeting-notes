@@ -9,6 +9,7 @@
 - Gaurav Ramnani (InterSystems)
 - Hector Hernandez (Microsoft)
 - Jackson Weber (Microsoft)
+- Pablo Collins (Cisco)
 
 ### Agenda
 - [Riccardo] GC Elections next week [https://opentelemetry.io/blog/2026/gc-candidates/](https://opentelemetry.io/blog/2026/gc-candidates/)

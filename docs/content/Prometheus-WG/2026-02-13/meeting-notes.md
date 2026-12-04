@@ -1,5 +1,13 @@
 ## Meeting Notes
 
+### Attendees
+- [Arve Knudsen](mailto:arve.knudsen@gmail.com)[David Ashpole](mailto:dashpole@google.com)
+- arthur
+- krajo
+- owen
+- gregor
+- kyle
+
 ### Agenda
 - [arthur] Stabilizing Prometheus exporter spec
 - [arthur] Prometheus Receiver stabilization progress review

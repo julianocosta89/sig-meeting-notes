@@ -54,5 +54,13 @@
     - [https://docs.python.org/3/library/warnings.html#warnings.deprecated](https://docs.python.org/3/library/warnings.html#warnings.deprecated) suppression for deprecations
     - Liudmila: we can deprecate at a later stage
 - Liudmila/ GenAI SIG. New pattern for genai packages
+- **opentelemetry-genai-instrumentation-{foo}**
+- opentelemetry-instrumentation-genai-{foo}
+- opentelemetry-gen-ai-instrumentation-{foo}
+- opentelemetry-instrumentation-gen-ai-{foo}
+- opentelemetry-ai-instrumentation-{foo}
+- opentelemetry-instrumentation-ai-{foo}
+- opentelemetry-instrumentation-{foo}-v2
+- AI: put it in chat, decide there
 - Liudmila: OpenAI completion hook  - [https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4315](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/4315)
 - Josh: Additional review for:

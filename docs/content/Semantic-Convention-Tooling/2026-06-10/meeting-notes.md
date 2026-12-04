@@ -28,6 +28,7 @@
         - Should we have a blocking / simple core - and wrap it for live-check?
     - "Template" Schema decisions
       - Tentative: include additional resolved schemas -
+          - <name>:
       - *only* resolved dependencies show up, *one* version per name.
 - [suereth] Using `package` on semantic-conventions?
   - It's missing `manifest.yaml` today.

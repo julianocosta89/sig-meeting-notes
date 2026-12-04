@@ -4,6 +4,7 @@
 - Josh Suereth
 - Dónal O’Sullivan (Elastic)
 - Liudmila Molkova
+- Trask Stalnaker
 
 ### Agenda
 - [rrschulze] [Initial definition of a Transaction Processing System](https://github.com/open-telemetry/semantic-conventions/pull/1898) (TPS) #1898

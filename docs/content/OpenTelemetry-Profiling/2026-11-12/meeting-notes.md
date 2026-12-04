@@ -1,0 +1,58 @@
+## Meeting Notes
+
+### Attendees
+- [Felix Geisendörfer](mailto:felix.geisendoerfer@datadoghq.com) (Datadog)
+- Jonathan Halliday (IBM)
+- [Florian Lehner](mailto:florian.lehner@datadoghq.com)(Datadog)
+- [Christos Kalkanis](mailto:christos.kalkanis@elastic.co) (Elastic)
+- [Ivo Anjo](mailto:ivo.anjo@datadoghq.com)(Datadog)
+- [Nayef Ghattas](mailto:nayef.ghattas@datadoghq.com) (Datadog)
+
+### Agenda
+- Review Action Items
+  - Felix:  `time_unix_nano` needs clarification in the proto if this is start or end of collection → [profiles: clarify that time_unix_nano is the profile start time by felixge · Pull Request #892 · open-telemetry/opentelemetry-proto](https://github.com/open-telemetry/opentelemetry-proto/pull/892)
+    - Felix: Done now.
+  - Felix: Refine the [problem statement](https://docs.google.com/document/d/1joZH-S1-ncTWtEk6CfaKJwFo8hyZtDGQQseRGeCMVqw/edit?tab=t.0) for period type handling into a proposal and action plan. See details [here](#bookmark=id.8jjiruke6z2u).
+    - [[DO NOT MERGE] offcpu, probes: report unsampled off-CPU time and set sampling periods by felixge · Pull Request #2109 · open-telemetry/opentelemetry-ebpf-profiler](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/2109)
+    - Florian: I’m okay with landing the above PR after cleanup.
+    - Felix: Will do.
+    - Felix: Next step is continue looking into period type stuff and come up with a final recommendation on how to change our proto (or not).
+  - Jonathan: [payload change](https://github.com/open-telemetry/opentelemetry-proto/pull/786) (#786) updated - now that we have versioning (#857) the breaking change is ok. Awaiting review. Note we don’t have semconv for original profiling formats, only for frame types. See [issue](https://github.com/open-telemetry/opentelemetry-proto/issues/555). That won’t hold up this change, mostly format is inferred from file name.
+    - 🚨More reviews welcome. DEADLINE: before Monday
+    - Jonathan: I’ll respond to the comments so far. Probably Monday. Only concern is the comments about attributes vs dedicated fields.
+    - Felix: I like attributes, but will try to take another look before Monday.
+    - Florian: If we move to attributes for payload types we need to move docs about payload formats from the spec to semconv. I also like attributes FWIW.
+    - Alexey: Change LGTM, except for data source which contains payload bytes. Is data source an otel concept or profiling specific?
+    - Jonathan: I wanted to move away from file because it may not always be a file. Maybe there is a better pre-existing term in.
+    - Felix: data format?
+    - Nayef: Once we release breaking change in new proto version, we need to update version constant in the otel collector.
+    - Felix: Is this part of the proto release process or before?
+    - Nayef: Part of the proto release when the collector upgrades to the new release.
+    - Felix: Could we have a failing collector test if the proto upgrade is done by somebody that doesn’t follow the process?
+    - Nayef: I can take an action item to take a look.
+    - Jonathan: Can this be done in the proto itself?
+    - Nayef: We looked into it and didn’t find a constant support.
+    - Jonathan: You could have a field or enum as a hacky workaround.
+  - Florian: List well known sample_types: [https://github.com/open-telemetry/opentelemetry-specification/pull/5409](https://github.com/open-telemetry/opentelemetry-specification/pull/5409)
+    - Felix: Semantic equivalence is not achieved by this, but we should clarify what guarantees we can provide based on the PR above.
+    - Alexey: There are architecture specific profile types (e.g. how cache hits/misses work).
+    - Felix: Some profile types we won’t be able to align (e.g. architecture specific stuff). But for other stuff, maybe we can, e.g. CPU Profiles. We could even try to align those with otel metrics for CPU and indicate that they should match up in some cases.
+    - Florian: If the instrumentation scope is filled in correctly, it might help already with clarifying the semantics of the data in some cases.
+    - Felix: Instrumentation scope would definitely help, but not enough for the block/mutex profile.
+    - Christos: We can say that the information is purely advisory, attributes will work. Second level would be to put stuff in the specification that defines algorithms, e.g. implementation details of how a certain profile type should be implemented. Still doesn’t guarantee correlation. But we could get there if the spec would be detailed enough.
+    - Felix: For CPU profiles I think it would be useful to have a clear spec as part of the beta (or later). For other profile types it’s less urgent.
+    - Nayef: I read the instrumentation scope definition in otel: “It’s a logical piece of software with which a packet of information is associated”.
+    - Florian: The eBPF profiler already sets the ebpf profiler version in the instrumentation scope.
+    - Nayef: In this case the profiler is probably not respecting the otel spec. It was probably written with logs/traces in mind (clarifying the origin of a log/trace, rather than the otel SDK library that was used to record things).
+    - Felix: I would prefer to use attributes on the Profile message instead of overloading the concept of instrumentation scope (and pick lengthy debates about it).
+    - Nayef: There is a semconv key telemetry.distro and telemetry.sdk. Used to set name and version. Not sure what level they are being applied on. The Otel SDKs are setting this as a resource attribute.
+    - Florian: I’ll take an action item to investigate this.
+    - Christos: We can look at the async profiler. We can check what it’s using.
+- Beta Blockers
+  - Florian: We don’t have a TC/GC person dedicated to profiling right now who could tell us if there are any special requirements for us to go to beta?
+  - Nayef: Tigran was going to find us somebody before he leaves, but maybe he left already. I’ll ping him again to double check.
+  - Jonathan: Gate release on having the collector upgraded and tested end to end with some backends?
+  - Felix: +1 we should do that. Do one proto release that’s essentially not going to change again unless we find issues.
+  - Decision: Yes, let’s release a version all the way into the collector and test it before we declare it beta (or make another no-change proto release for it, just updating comments.
+- TC/GC Update
+  - Nayef: Tigran reached out to Josh, asked to reach out to Josh. Probably after KubeCon.

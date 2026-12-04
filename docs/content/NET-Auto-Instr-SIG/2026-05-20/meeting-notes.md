@@ -4,6 +4,7 @@
 - Rajkumar Rangaraj (Microsoft)
 - Piotr Kiełkowicz (Splunk)
 - Chris Ventura (New Relic)
+- Zach Montoya (Datadog)
 
 ### Agenda
 - [Placeholder for your topic]

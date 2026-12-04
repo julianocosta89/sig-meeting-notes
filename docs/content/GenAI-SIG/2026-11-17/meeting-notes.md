@@ -1,0 +1,56 @@
+## Meeting Notes
+
+### Attendees
+- Liudmila Molkova (Google)
+- Matt Spiekerman (New Relic)
+- Pam Dixon (WPF)
+- Trask Stalnaker (Microsoft)
+- Josh Bonczkowski (New Relic)
+- Shuwen Pan (Cisco)
+- Aaron Abbott (Google)
+- Jamie Danielson (Honeycomb)
+- Chris Larsen (Netflix)
+- Nida Hasan (Salesforce)
+- Josh Winerman (Cisco/Splunk)
+- Radhika Gupta (Microsoft)
+- Eric Han (AWS)
+
+### Agenda
+- [trask/steve] semantic-conventions-genai release?
+  - We're releasing python and JS libs with newer conventions
+  - Should we do dev release?
+    - Gives us version, schema url
+    - We can figure out otel.io
+    - Bring to stabilization meeting tomorrow:
+      - Trask to prepare what's left
+      - Decide what we want to get in before
+- [Alex Beguel, 5 min] semantic-conventions-genai#516: record token usage on fetch_response spans. Needs approver review. Open point: requirement level recommended vs opt_in. [https://github.com/open-telemetry/semantic-conventions-genai/pull/516](https://github.com/open-telemetry/semantic-conventions-genai/pull/516)
+  - Been holding review back because of [https://github.com/open-telemetry/semantic-conventions-genai/issues/19](https://github.com/open-telemetry/semantic-conventions-genai/issues/19)
+    - People tend to write queries like 'get all spans and then sum up all input tokens', but this is not sustainable - we can't make this query work
+    - Path forward:
+      - Document right way to count tokens (metrics, queries that filter by span type / operation name)
+      - Don't define token usage metrics for now
+  - Agent does
+    - Start inference async
+    - Poll
+    - Poll
+    - Fetch_response
+    - We can say that upper level that makes fetch MAY / SHOULD? Report inference usage metrics for them (and instrument the whole inference operation including span and duration, suppression not even needed
+    - AI: Liudmila - create issue for this - document this for agents / link in inference page
+      - [https://github.com/open-telemetry/semantic-conventions-genai/issues/719](https://github.com/open-telemetry/semantic-conventions-genai/issues/719)
+  - Agent mesh
+    - Agent A -> Agent B
+      - Agent B: async inference with polling
+- [Radhika] Add support for setting the content capture programmatically [Prototype: Add programmatic content capture configuration by rads-1996 · Pull Request #840 · open-telemetry/opentelemetry-python-genai](https://github.com/open-telemetry/opentelemetry-python-genai/pull/840)
+  - Declarative config [https://github.com/open-telemetry/opentelemetry-configuration/pull/764](https://github.com/open-telemetry/opentelemetry-configuration/pull/764)
+  - Java prior are: somewhat consistent between declarative and programmatic / both
+  - Programmatic:
+    - Hook
+    - content_capture_mode = enum
+    - Object for config / or multiple properties - a new programmatic property instead of content_capture
+    - Set precedence: programmatic over env vars
+      - Follow what's common in this language
+        - In python: double-check, but programmatic is the one to win?
+        - In Java: the opposite: env vars win
+        - In .NET some interesting behavior
+- [Agent Identity, Agent Credential, Agent Skill](https://docs.google.com/document/d/1KIPgRd6d8WzqBxfKcLnrLrD3AHZ57uroK54pGqXOyh8/edit?tab=t.0#heading=h.2g0yshsxlqs4)

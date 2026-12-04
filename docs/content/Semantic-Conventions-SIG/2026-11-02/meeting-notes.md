@@ -1,0 +1,45 @@
+## Meeting Notes
+
+### Attendees
+- Trask Stalnaker (Microsoft)
+- Shawn Alpay (Linux Foundation)
+- Armin Ruech (Dynatrace)
+- Lewis (Datadog)
+- Liudmila Molkova (Google)
+- Josh Suereth (Google) [5 min late]
+- Michele Mancioppi (Dash0) [7 min late]
+- Ruediger Schulze (IBM)
+- [Jeff Leva] GenAI security attributes from CoSAI WS2, first of a phased series: gen_ai.trigger.type and gen_ai.trigger.event on invoke_agent / invoke_workflow spans (open-telemetry/semantic-conventions-genai). Source: CoSAI WS2 Telemetry Cross-Mapping Addendum v0.6, D.3 ask otel_trigger; tracking: [https://github.com/cosai-oasis/ws2-defenders/issues/128](https://github.com/cosai-oasis/ws2-defenders/issues/128); PR: [https://github.com/open-telemetry/semantic-conventions-genai/pull/650](https://github.com/open-telemetry/semantic-conventions-genai/pull/650)
+- [Liudmila, 20 min] v2 & entities
+  - [Device](https://github.com/open-telemetry/semantic-conventions/pull/4166) and [browser](https://github.com/open-telemetry/semantic-conventions/pull/4172):
+    - Public attr groups - approved, can merge
+    - Remove completely: client federated conventions will define them, not need even for public group?
+  - Renames [https://github.com/open-telemetry/semantic-conventions/pull/4169](https://github.com/open-telemetry/semantic-conventions/pull/4169):
+    - Cloud -> cloud.resource; mark resource id identifying
+    - Heroku -> heroku.app; app.id identifying
+    - Faas -> faas.instance; instance.id identifying
+      - Contention: [https://github.com/open-telemetry/semantic-conventions/pull/4229](https://github.com/open-telemetry/semantic-conventions/pull/4229)
+  - AWS EKS: [https://github.com/open-telemetry/semantic-conventions/pull/4286](https://github.com/open-telemetry/semantic-conventions/pull/4286) - remove
+    - The only attribute is cluster ARN and should be the same as `cloud.resource_id`
+    - Not populated by anything otel or public
+- [Shawn, 15 min] FOCUS + OTel partnership proposal
+  - Value Attribution Data Architecture
+    - [Slide deck](https://docs.google.com/presentation/d/1TKrGsqitzpQul4gXvd6CaZIWd95jpccQHWRh0o6oufk/edit?slide=id.g329024a96c2_0_72#slide=id.g329024a96c2_0_72) (which I’d like to review in brief with the group)
+      - End of deck starting [here](https://docs.google.com/presentation/d/1TKrGsqitzpQul4gXvd6CaZIWd95jpccQHWRh0o6oufk/edit?slide=id.h36815e7461306ab5_1_7#slide=id.h36815e7461306ab5_1_7) is an explainer of the FOCUS + OTel process
+    - [Whitepaper](https://docs.google.com/document/d/1k4Hj9QE7V3bNgAGipFSRrN-hTqao9bLR7CylZJEXTDM/edit?tab=t.0#heading=h.qbxnsg1cxgl2) (for folks to review at their convenience)
+    - [focus-otel-semconv](https://github.com/FinOps-Open-Cost-and-Usage-Spec/focus-otel-semconv) GitHub repo
+      - [PR #2](https://github.com/FinOps-Open-Cost-and-Usage-Spec/focus-otel-semconv/pull/2) (still under construction; will share progress next week)
+    - Working group charter still in draft by LF Standards team; can hopefully share next week
+- [Liudmila, 3 min] Span type cleanup
+  - Bulk-rename [https://github.com/open-telemetry/semantic-conventions/pull/4289](https://github.com/open-telemetry/semantic-conventions/pull/4289)
+  - Docs: [https://github.com/open-telemetry/semantic-conventions/pull/4290](https://github.com/open-telemetry/semantic-conventions/pull/4290)
+- [Trask, 5 min]
+  - [Instrumentations SHOULD require an explicit configuration of which headers are to be captured. Including all request headers can be a security risk - explicit configuration helps avoid leaking sensitive information.](https://github.com/open-telemetry/semantic-conventions/blob/fb30ca17193b551473b1f43c315482918ab6987c/model/http/registry.yaml#L21-L22)
+  - Does this mean Instrumentation SHOULD NOT support wildcards? Or just that we recommend consumers not to use wildcards?
+  - Reason I’m asking: [https://github.com/open-telemetry/opentelemetry-configuration/pull/798](https://github.com/open-telemetry/opentelemetry-configuration/pull/798)
+- [Trask, 5 min] Bucket boundary evolution?
+  - Can we add additional boundaries, e.g. to database buckets
+    - [ 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1, 5, 10 ]
+    - [ 0.001, **0.0025**, 0.005, 0.01, **0.025**, 0.05, 0.1, **0.25**, 0.5, 1, **2.5**, 5, 10 ]
+- [Lewis] instance.id &  [issue #4159 Azure AAS plan semantics across multiple cloud services](https://github.com/open-telemetry/semantic-conventions/issues/4159)
+- [Ruediger] Federated Virtualization & Mainframe HMC API entities and metrics: [[DO NOT MERGE] [POC] Add IBM Z HMC API entities and metrics](https://github.com/open-telemetry/semantic-conventions-mainframe/pull/20) - will be splitted into smaller PRs

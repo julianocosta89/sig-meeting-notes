@@ -5,6 +5,7 @@
 - Yevhenii Solomchenko (Splunk)
 - Rajkumar Rangaraj (Microsoft)
 - Piotr Kiełkowicz (Splunk)
+- Chris Ventura (New Relic)
 
 ### Agenda
 - Cut of 1.15.0-beta.1 when we can handle [#4958](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/pull/4958)

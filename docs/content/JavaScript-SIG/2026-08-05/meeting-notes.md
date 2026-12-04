@@ -6,6 +6,7 @@
 - Jamie Danielson (Honeycomb)
 - Jackson Weber (Microsoft)
 - Raphaël Thériault (SolarWinds)
+- Abhinav Mathur(Splunk)
 
 ### Agenda
 - **Feel free to add your topics below ↙️ 🙂**

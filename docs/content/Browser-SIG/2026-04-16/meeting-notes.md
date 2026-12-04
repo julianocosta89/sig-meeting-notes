@@ -7,6 +7,7 @@
 - Ted Young (Grafana Labs)
 - Hugo Levy (Datadog)
 - Maxime Quentin (Datadog)
+- David Luna (Elastic)
 
 ### Agenda
 - [martin] Resource timing semantic conventions

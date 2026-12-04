@@ -1,0 +1,55 @@
+## Meeting Notes
+
+### Attendees
+- Armin
+- Carlos
+- David
+- Jack
+- Josh M
+- Reiley
+- Tigran
+- Liudmila
+
+### Agenda
+- Triage:
+  - TC spec inbox - empty
+  - TC community inbox - [https://github.com/open-telemetry/community/pull/3412](https://github.com/open-telemetry/community/pull/3412)
+  - Unassigned open spec PRs - TBD
+  - [jack] Taking a more active stance on closing PRs that don’t follow process. Examples:
+    - [https://github.com/open-telemetry/opentelemetry-specification/pull/4951](https://github.com/open-telemetry/opentelemetry-specification/pull/4951)
+    - [https://github.com/open-telemetry/opentelemetry-specification/issues/5068#issuecomment-4388811878](https://github.com/open-telemetry/opentelemetry-specification/issues/5068#issuecomment-4388811878)
+- [reiley] Follow up on security advisories
+  - Maintainers’ Slack
+    - GC/TC lead by example, this PR got merged [https://github.com/open-telemetry/community/pull/3398](https://github.com/open-telemetry/community/pull/3398)
+    - Next step: Reiley to raise an issue and leverage GC to collect maintainers’ Slack?
+      - agreed
+  - Give maintainers proper access so they can triage and publish security advisories
+    - Admin role
+      - Change branch protection rules
+      - Be even more cautious on who you give maintainer role
+      - It's necessary
+    - Clarified the high-level accountability and responsibility [https://github.com/open-telemetry/community/pull/3406](https://github.com/open-telemetry/community/pull/3406)
+    - Now it is time to make sure folks have the power to do their jobs - currently leaning towards giving maintainers repo owner permission, and encourage (not enforce) rotation. The plan is to update this doc [https://github.com/open-telemetry/community/blob/main/docs/how-to-configure-new-repository.md#permission-changes](https://github.com/open-telemetry/community/blob/main/docs/how-to-configure-new-repository.md#permission-changes)
+      - Can create PR directly and get approval from the second maintainer
+      - No need admins to approve and react
+    - If we have alignment from the TC, Reiley will follow up AND give maintainers heads up next Tue.
+    - Automation?
+      - Create slack thread
+      - Create fork after accepting advisory
+- [reiley] security “best practice” blog post? [https://github.com/open-telemetry/opentelemetry.io/pull/9723](https://github.com/open-telemetry/opentelemetry.io/pull/9723)
+  - I want to avoid using blog post as best practices, instead, blogs can help to raise the awareness and link to the latest doc.
+  - Personal opinions should not come as best practices / official position
+  - Encourage person to work with security sig
+  - Blog post is ok place to share opinions
+- [liudmila] Changing jobs
+- [liudmila] Stability by default
+  - Workstreams 4-6: aspirational, not practical
+    - There are more implementation of existing standards
+    - Not actionable
+  - OTel is a dependency of a lot of things, OTel SLA affects their SLA
+  - OTel scope is much bigger than many other CNCF projects
+  - Should TC enforce technical policies and change maintainer groups
+    - GC takes action on TC recommendation
+    - We can leverage automation to track some of the security best practices
+      - it's already in the dashboard
+  - Bloated scope, too many things for graduation criteria

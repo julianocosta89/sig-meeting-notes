@@ -11,9 +11,15 @@
 - Victoria
 
 ### Agenda
+- [Ernest] OTel Collector survey analysis
+- [Adriana] Humans of OTel for KubeCon NA
   - [Adriana] We need more movement for this. We need to send sign up slots for people we identified. Henryk has some slots available. Reese put together a running list of who are we interviewing. It would be good to create a doc with more details and status. Sophia and Reese will be there.
     - We need someone to reach out to the participants
+      - [Sophia] I can reach out.
     - We also need to get the promos out. Thumbnails for Youtube, and Soc. media. Also the countdown.
+      - [Reese] I will put those together.
+      - [Dan] Once it is ready, let me know and I will put that to socials.
+- [Adriana] Plans for next “What’s New in OTel”
   - When (Nov/Dec)?
     - [Adriana] We can live stream from KubeCon in November.
     - [Daniel] In December, we might do something shorter. Slides optional. New people elected to GC and TC could join.
@@ -24,11 +30,13 @@
     - Up to 40 min.
   - [Adriana] Can someone create an item in GH on the SIG board.
     - [Reese] Will do that.
+- [Adriana] Updates for running streams in APAC region
   - We don’t need to necessarily limit ourselves to folks from Japan. Is there someone in India, China, Australia, NZ, etc. we can leverage?
   - [Adriana] Any of the streams can be run in the APAC region. Lisa mentioned that it is a challenge to find English speakers in Japan.
   - [Lisa] Language should not be the bottle neck. Perhaps we can do it in whatever language speakers are comfortable with and afterwards add subtitles. I will look into AI tools.
   - [Lisa] Finding the speakers is the bottleneck. If you have any suggestions, please let me know. I will work with Yoshi on a post in Japanese. Will create an issue.
   - [Dan] We can also have the sessions in the morning EMEA time so it is more friendly for APAC folks.
+- [Adriana] Leads OTel Me/OTiP
   - Three potential speakers:
     - Max Fröhlich (December - approached us via Slack)
     - Pedro Ivo Raimundo (November - met at KCD Warsaw)
@@ -37,14 +45,17 @@
   - [Dan] I think it would be awesome to have someone from Prom talk.
   - [Adriana] We can make it even more broad and talk about OTel<>Prom interoperability.
   - [Adriana] Try to work with them and discuss potential dates.
+- [Andrej] End-user resources page update – Phase 2
   - A big refresh of the [End-user resources page](https://opentelemetry.io/community/end-user/) on opentelemetry.io got released last week. Check it out and let us know if you have any feedback.
   - There is still a lot of room for improvements there – adding video or link embeds, more fancy UI elements, pictures… Any volunteers to work on it? :) Here is [the issue](https://github.com/open-telemetry/sig-end-user/issues/191).
+- [Andrej] Triage
   - [https://github.com/open-telemetry/sig-end-user/issues/142](https://github.com/open-telemetry/sig-end-user/issues/142)
   - [https://github.com/open-telemetry/sig-end-user/issues/190](https://github.com/open-telemetry/sig-end-user/issues/190)
   - [Dan] Was there idea to write a blog post.
   - [Reese] Yes. We can just reuse the transcript.
   - [Adriana] Transcript + 5 bullet points. Or something newsletter styled.
   - [Dan] TC/GC wanted to do a roadmap type of a blog post.
+- [Dan] Renovate PRs
   - Related to the donated script to download transcripts, but also to GHA
   - Dan has been merging patches, but there are some major versions to upgrade
   - Would be good to add some unit tests to the script so we can upgrade things with a bit more certainty.
@@ -52,6 +63,7 @@
   - [Dan] I can create an issue for this. If someone do it, that would be great. If not I can do it after KubeCon.
   - [Victoria] Would this be a good first issue? We could get contributors that way.
   - [Dan] Yes. I will mark it.
+- [Dan] OTel Blueprints
   - OTel is running for CNCF graduation. We got some feedback. Some about communicating stability, release life cycle, the way how end users install OTel.
   - New project proposal coming soon! Stay tuned on the `community` repo.
   - Blueprint is a way to say – take different envs, different best practices, deployment patterns. On Collector side, there is an effort related.
@@ -64,5 +76,6 @@
   - [https://architecture.cncf.io/](https://architecture.cncf.io/)
     - [https://architecture.cncf.io/architectures/?all=true](https://architecture.cncf.io/architectures/?all=true)
   - [Dan] Alolita mentioned she could tell us how they are doing it.
+- [Dan] OTel Unplugged!
     - Shared with your mates [https://opentelemetry.io/blog/2025/otel-unplugged-fosdem/](https://opentelemetry.io/blog/2025/otel-unplugged-fosdem/)
     - [Lisa] Organizers asked us for help with promoting it. I will create a draft.

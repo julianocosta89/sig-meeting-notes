@@ -26,3 +26,4 @@
       - event_ref.{id}
       - entity_ref.{id}
     - span_ref:
+        - id: {id}

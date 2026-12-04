@@ -1,0 +1,59 @@
+## Meeting Notes
+
+### Attendees
+- Jay DeLuca (Grafana Labs)
+- Christophe Kamphaus
+- Trask Stalnaker (Microsoft)
+- Armin Ruech (Dynatrace)
+- Michele Mancioppi (Dash0)
+- [Daniel Dyla](mailto:dyladan@gmail.com)(Dynatrace)
+- Liudmila Molkova (Google)
+- Lewis (Datadog)
+- Sven Cowart (ElastiFlow)
+- Martin Kuba (Grafana Labs)
+- Iwa Wong
+
+### Agenda
+- Triage
+- Semconv Conformance
+  - [https://github.com/open-telemetry/semantic-conventions-conformance](https://github.com/open-telemetry/semantic-conventions-conformance)
+  - [https://github.com/open-telemetry/community/issues/3605](https://github.com/open-telemetry/community/issues/3605)
+    - HTTP tests
+      - Ask maintainers to review
+      - Merge after ~2 weeks
+    - 3rd party & native
+      - Let's add tests
+      - Ping original authors / create issue
+    - Prototype report: [https://trask.github.io/semantic-conventions-conformance-prototype/](https://trask.github.io/semantic-conventions-conformance-prototype/)
+- [trask] server.address - multiple servers
+  - gRPC - from target string, e.g.
+    - ipv4:198.51.100.123:50051,198.51.100.124:50051
+    - zk://zookeeper:2181/my-server
+  - Database too?
+    - Db-a:5432,db-b:5432
+  - VCS: multiple repos
+    - → create issue
+  - Generalize to all client-side load balancing
+    - Also service discovery endpoints
+  - Alternatives:
+    - leave server.address empty
+    - Complex value that describes connection string(-ish) thing
+      - Array of node addresses
+  - [Sven] This is inline with what I am [proposing](https://github.com/open-telemetry/semantic-conventions/issues/3947#issuecomment-5390628599) in resolving and clarifying various `*.address` — clarify location for general attributes
+- [lewis] Semantic Conventions for [Azure Container Apps](https://github.com/open-telemetry/semantic-conventions/pull/3860) (& App Services)
+  - Trask: let's have a meeting with Kathy and Lewis
+  - [trask] azure.container_app.instance.id vs azure.container_app.replica.name
+  - [kathie] azure.container_app entity
+    - What uniqueness does azure.container_app.name bring?
+    - Overlap with [service.name](http://service.name)?
+  - [trask] What is prior art in collector contrib for detecting service.instance.id?
+    - [https://github.com/open-telemetry/opentelemetry-configuration/blob/7d0c57b544909b1503d3582660f95c50d2d482f0/schema/resource.yaml#L137](https://github.com/open-telemetry/opentelemetry-configuration/blob/7d0c57b544909b1503d3582660f95c50d2d482f0/schema/resource.yaml#L137)
+    - Collectors can set the [service.instance.id](http://service.instance.id) if they can unambiguously determine the service instance for that telemetry
+      - [https://github.com/open-telemetry/opentelemetry-go-contrib/issues/8984](https://github.com/open-telemetry/opentelemetry-go-contrib/issues/8984)
+- [Victor] CoSAI - OCSF proposal
+  - AI OCSF proposal [https://github.com/cosai-oasis/ws2-defenders/issues/6](https://github.com/cosai-oasis/ws2-defenders/issues/6)
+  - Please present at the GenAI community call
+- [Martin] Browser semantic conventions
+  - [https://github.com/open-telemetry/opentelemetry-browser/pull/404](https://github.com/open-telemetry/opentelemetry-browser/pull/404)
+  - [Element timing PR](https://github.com/open-telemetry/semantic-conventions/pull/4011) - belongs here or in the browser repo?
+  - When ambiguous on how to model, bring it here and let's talk through

@@ -9,6 +9,7 @@
 
 ### Agenda
 - [Urjita] Discuss service.owner proposal : [Introduction of Service Owner Attribute in OpenTelemetry](https://docs.google.com/document/d/1aoanapxR6LMDOkLJYoYUgGyv3CIS9Ei9ERzcQYR6BvU/edit?usp=sharing% 9\)
+  - Demo Pending
 - [Ayushi] [Introduce "data" attribute group in OTEL](https://docs.google.com/document/d/13jCkwYxS6pHTFTAPXqMljp2lTkO3FXKzKf34BFB2YEA/edit?usp=sharing) attribute group renaming?
   - data_classification / data.classification
   - service.data.* → Needs more investigation on what user understanding is.

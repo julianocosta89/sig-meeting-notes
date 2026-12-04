@@ -26,8 +26,15 @@
       - Can in the future break down by sub-namespaces
     - How does extends work now?
     - attributes:
+        - key: some.specific_attribute
+        - id: some.shared_group
+          - ref: …
+        - type: my.span
+            - ref: some.specific_attribute
+            - ref_group: some.shared_group
     - How to use for YAML definitions
     - version: "2"
+      - …
   - Evolution
     - weaver … –v2 <- Output is in V2 format, Policies are in V2 format, Templates are V2 format
     - File header - `version: "2" - definition is in V2 format.

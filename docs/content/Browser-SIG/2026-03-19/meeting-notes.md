@@ -19,6 +19,7 @@
 - [david] follow up on moving instrumentations
   - All the browser ones?
   - **Action:** Let’s discuss it in an issue.
+    - [https://github.com/open-telemetry/opentelemetry-browser/issues/209](https://github.com/open-telemetry/opentelemetry-browser/issues/209)
 - [david] patch issue
   - [https://github.com/open-telemetry/opentelemetry-browser/issues/204](https://github.com/open-telemetry/opentelemetry-browser/issues/204)
   - Disabling an instrumentation can break others

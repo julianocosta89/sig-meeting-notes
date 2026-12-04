@@ -34,3 +34,5 @@
   - How will we ensure no data loss in a way consistent with the DFE architecture?
   - Idea about Ack/Nack checkpointing
   - Considering [opentelemetry-collector-contrib/pkg/stanza at main · open-telemetry/opentelemetry-collector-contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/pkg/stanza), a proposal to split the monolithic design found here, ideally to move data processing into processors
+    - Idea to read file data into segments with raw data
+    - Pass raw segment data as OTAP logs, transform into decoded logs in processors

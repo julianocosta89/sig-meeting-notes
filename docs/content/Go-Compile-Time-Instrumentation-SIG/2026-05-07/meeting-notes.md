@@ -18,6 +18,8 @@
 - [Xabier] Review the roadmap: [https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/261](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/261)
   - Biggest blocker: [https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/164](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/164)
   - To discuss in next meeting: [https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/133](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/133)
+  - We should to figure a way to add our instrumentations to OpenTelemetry Registry
+    - [https://opentelemetry.io/ecosystem/registry/](https://opentelemetry.io/ecosystem/registry/)
 - [Kemal] Some administration updates
   - Move maintainers to README [https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/471](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/471)
   - Remove inactive maintainers [https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/449/](https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/449/)

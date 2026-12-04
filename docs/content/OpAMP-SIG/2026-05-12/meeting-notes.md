@@ -9,6 +9,7 @@
 - Stanley Liu (Datadog)
 - Evan Bradley (Dynatrace)
 - Andy Keller (Dynatrace)
+- Douglas Camata (Coralogix)
 
 ### Agenda
 - [Stanley] Message Attestation for OpAMP proof of concept: [https://github.com/open-telemetry/opamp-spec/pull/333](https://github.com/open-telemetry/opamp-spec/pull/333)

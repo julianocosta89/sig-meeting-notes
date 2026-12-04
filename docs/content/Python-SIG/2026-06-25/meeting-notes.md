@@ -14,6 +14,7 @@
 - Gregory Loshkajian (Bloomberg)
 - Carlos Alberto Cortez (Dash0)
 - Hector Hernandez (Microsoft)
+- Emídio (Independent)
 
 ### Agenda
 - [Marcelo] Can I please set 120 line length? [https://github.com/open-telemetry/opentelemetry-python-contrib/issues/3908](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/3908)

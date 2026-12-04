@@ -1172,3 +1172,127 @@ class TestExtractLeadingAttendees:
         section = r"\- Alice" + "\n" + r"\- Bob" + "\nAgenda\n"
         result = _extract_leading_attendees(section)
         assert result == ["- Alice", "- Bob"]
+
+
+# ---------------------------------------------------------------------------
+# Date formats: "25th of November 2026", "March 30 2026", "29 Sept 2026"
+# ---------------------------------------------------------------------------
+
+
+class TestMoreDateFormats:
+    def test_normalize_strips_of_after_ordinal(self) -> None:
+        assert _normalize_date_text("25th of November 2026") == "25 November 2026"
+
+    def test_day_of_month_heading_found(self) -> None:
+        # ro-RO Localization style
+        md = (
+            "## 25th of November 2026\n\nAttendees:\n\n* Diana\n\n"
+            "## 4th of November 2026\n\nAttendees:\n\n* Elif\n"
+        )
+        section = _find_date_section(md, _date_variants("2026-11-04"))
+        assert section is not None
+        assert _extract_subsection_md(section, "attendee") == ["- Elif"]
+
+    def test_day_does_not_match_inside_longer_day(self) -> None:
+        # "5 Nov 2026" must not match the heading "25 Nov 2026".
+        md = "## 25 Nov 2026\n\n* Alice\n\n## 5 Nov 2026\n\n* Bob\n"
+        section = _find_date_section(md, _date_variants("2026-11-05"))
+        assert section is not None
+        assert "Bob" in section
+        assert "Alice" not in section
+
+    def test_month_day_without_comma_heading_found(self) -> None:
+        # Kotlin SIG style
+        md = "# Monday March 30 2026\n\n* Alice\n\n# Monday March 09 2026\n\n* Bob\n"
+        assert "Alice" in (_find_date_section(md, _date_variants("2026-03-30")) or "")
+        assert "Bob" in (_find_date_section(md, _date_variants("2026-03-09")) or "")
+
+    def test_day_first_sept_plain_text_found(self) -> None:
+        # .NET SDK SIG style: plain-text date lines
+        md = (
+            "29 Sept 2026 11:00 GMT-7\n\nAttendees:\n\n* Alice\n\n"
+            "22 Sept 2026 11:00 GMT-7\n\nAttendees:\n\n* Bob\n"
+        )
+        section = _find_date_section(md, _date_variants("2026-09-22"))
+        assert section is not None
+        assert "Bob" in section
+        assert "Alice" not in section
+
+
+# ---------------------------------------------------------------------------
+# .NET Auto-Instrumentation SIG style: "## Attendees:" at the date's level
+# ---------------------------------------------------------------------------
+
+_LABEL_HEADING_MD = """\
+## Dec 2, 2026
+
+## Attendees:
+
+* Miqueas Herrera (AWS)
+* Piotr Kiełkowicz (Splunk)
+
+**Agenda/Notes:**
+
+* Plan for the next release
+
+## Nov 25, 2026
+
+Canceled.
+
+## Nov 18, 2026
+
+## Attendees:
+
+* Zach Montoya (Datadog)
+"""
+
+
+class TestLabelHeadingStyle:
+    def test_label_heading_does_not_end_section(self) -> None:
+        section = _find_date_section(_LABEL_HEADING_MD, _date_variants("2026-12-02"))
+        assert section is not None
+        assert _extract_subsection_md(section, "attendee") == [
+            "- Miqueas Herrera (AWS)",
+            "- Piotr Kiełkowicz (Splunk)",
+        ]
+        assert _extract_subsection_md(section, "agenda") == ["- Plan for the next release"]
+
+    def test_next_date_heading_still_ends_section(self) -> None:
+        section = _find_date_section(_LABEL_HEADING_MD, _date_variants("2026-12-02"))
+        assert section is not None
+        assert "Canceled" not in section
+        assert "Zach" not in section
+
+    def test_non_label_heading_still_ends_section(self) -> None:
+        md = "## Dec 2, 2026\n\n* Alice\n\n## Notes from 2025 and before\n\n* Bob\n"
+        section = _find_date_section(md, _date_variants("2026-12-02"))
+        assert section is not None
+        assert "Bob" not in section
+
+
+# ---------------------------------------------------------------------------
+# End-User SIG (APAC) style: numbered lists
+# ---------------------------------------------------------------------------
+
+
+class TestNumberedListStyle:
+    _SECTION = (
+        "\n### Attendees\n\n33. Yoshi  \n34. Andrej\n\n### Agenda\n\n"
+        "1. Chat  \n2. Contributor  \n   1. Yoshi: not much activity.\n"
+    )
+
+    def test_numbered_attendees_extracted(self) -> None:
+        assert _extract_subsection_md(self._SECTION, "attendee") == ["- Yoshi", "- Andrej"]
+
+    def test_numbered_agenda_keeps_nesting(self) -> None:
+        assert _extract_subsection_md(self._SECTION, "agenda") == [
+            "- Chat",
+            "- Contributor",
+            "  - Yoshi: not much activity.",
+        ]
+
+    def test_numbered_leading_attendees(self) -> None:
+        assert _extract_leading_attendees("1. Alice\n2. Bob\n\nAgenda\n") == ["- Alice", "- Bob"]
+
+    def test_collect_list_item_numbered(self) -> None:
+        assert _collect_list_item("12. Alice") == "- Alice"

@@ -2,6 +2,7 @@
 
 ### Attendees
 - [Bartłomiej Płotka](mailto:bwplotka@gmail.com) (Google)
+- Laurent Querel (F5)
 - Brian Sapozhnikov (Microsoft)
 - Drew Relmas (Microsoft)
 - Albert Lockett (F5)

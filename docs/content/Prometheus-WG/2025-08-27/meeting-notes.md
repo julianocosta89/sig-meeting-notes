@@ -268,20 +268,32 @@
 - Juraj
 - [Owen Williams](mailto:owen.williams@grafana.com)
 - [https://github.com/prometheus/otlptranslator](https://github.com/prometheus/otlptranslator)
+  - cleaning up this new repo first
+  - then point prometheus at it
+  - then point otel at it ← possibly controversial, but we should be able to let otel codeowners also own the new translation code
 - [Owen Williams](mailto:owen.williams@grafana.com) foreseeing the future as:
+  - most people will send native otel to the otel endpoint and that endpoint will either do prom conversion or notranslation
+  - anyone else who wants to do something different or send otel to a system that doesn't support the otel endpoint can use the prom rw2 endpoint which will take whatever they throw at it.
 - metric renaming talk by bartek
+  - what component holds the metric mapping in memory if a multi-process system? Unclear to [Owen Williams](mailto:owen.williams@grafana.com) but it is probably the querier. (in prom, it would just be prom).  Not in the tsdb
 - [Arthur Silva Sens](mailto:arthursens2005@gmail.com)
 - [Owen Williams](mailto:owen.williams@grafana.com)
 - [Arve Knudsen](mailto:arve.knudsen@gmail.com)
 - Juraj
 - [owen] Checking in on OTLP translation modes
+  - new otlptranslator repo created
+  - [https://github.com/prometheus/prometheus/pull/16014#issuecomment-2693772239](https://github.com/prometheus/prometheus/pull/16014#issuecomment-2693772239)
     - issue with migration -- this is not a problem specific to this workflow, this happens whenever someone renames metrics
     - Is the problem with all dashboards in general or pre-built dashboards?
     - It will break all - pre-built and generic dashboards that people might have created.
     - We want to consider the metric name migration case out of scope, but we do have to support these new names in our dashboards and alerts
     - This lack of dashboard support should not block these code changes / creating the feature but could block rollout at grafana
     - We will probably need a design doc to choose between ways of making those dashboards work -- regex, multi query, multi dashboards.  (A variable to choose which set?)
+  - AI: update bryan with this set of agreements
 - [owen] Update on escaping work that is happening on Prometheus.
+  - remotewrite1: always translation with suffixes
+  - remotewrite2: notranslation is available, prom will only check validation, it either works or it gets rejected
+  - prom exporter (scraping):
     - otel collector set to notranslation, prom set to utf8:
       - native otel metrics
     - otel collector set to translation, prom set to utf8:

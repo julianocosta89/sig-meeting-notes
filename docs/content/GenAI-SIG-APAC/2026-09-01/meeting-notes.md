@@ -1,0 +1,72 @@
+## Meeting Notes
+
+### Attendees
+- Trask Stalnaker (Microsoft)
+- Tyler Benson (ServiceNow)
+- Liudmila Molkova (Google)
+- Nida Hasan (Salesforce)
+- Marisa Boston (Reins AI)
+- Siri Varma Vegiraju
+- Ankit Singhal (Microsoft)
+- Chris Cordi
+- Josh Bonczkowski (New Relic)
+- Neil Yashinsky (ContextCore)
+- Zening Chen (Snowflake)
+- Chris Larsen (Netflix)
+- Pranav Sharma (Google)
+- Aaron Abbott (Google)
+- Surya Teja
+- Subham Choudhury (Brio Technologies)
+- Leighton Chen (Microsoft)
+- Shuwen Pan (Cisco)
+
+### Agenda
+- [Victor/Authur] want to discuss [ws2-defenders/telemetry/CoSAI-AI-Telemetry-RFC-0.3.md at main · cosai-oasis/ws2-defenders](https://github.com/cosai-oasis/ws2-defenders/blob/main/telemetry/CoSAI-AI-Telemetry-RFC-0.3.md)
+  - Metrics
+  - OCSF has current comprehensive security solution in place
+  - Proposal is to leverage what’s in place for OCSF and what can be added in OpenTelemetry
+  - Collaboration already happening between OCSF and CosAI
+  - Want OpenTelemetry community to be aware
+  - How to add the metrics to OpenTelemetry
+  - OCSF Networking meeting
+  - CoSAI Telemetry meeting
+- [Liudmila] Are we ready to stabilize subset of conventions
+  - draft project board: [https://github.com/orgs/open-telemetry/projects/204/views/2](https://github.com/orgs/open-telemetry/projects/204/views/2)
+  - Scope proposal:
+    - Inference + agent frameworks (or even just inference!)
+    - Out: harnesses, governance, live / realtime
+  - Big themes:
+    - Finish metric / span type renames (per operation)
+    - Finish token usage metrics
+    - Make instrumentations conformant (and clean up requirement levels and other details)
+- [Liudmila] Claude code supports some of the GenAI semconv: [https://code.claude.com/docs/en/monitoring-usage#span-attributes](https://code.claude.com/docs/en/monitoring-usage#span-attributes)
+- [Marisa] [Evaluator Provenance PR](https://github.com/open-telemetry/semantic-conventions-genai/pull/359) status and next steps
+- [Ankit] [Realtime voice model Inference by singankit · Pull Request #394 · open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai/pull/394)
+  - Research on Google Gemini Live vs OpenAI Realtime [Designing Voice Agents in OpenTelemetry](https://docs.google.com/document/d/1JNYPFEijPVhZfdBZLHEllpo7iRwr8ImsEYb-gSm5VWA/edit?tab=t.0#heading=h.g586yaqw8riz)
+  - [Open Questions: Voice Agents](https://docs.google.com/document/d/1_Jq4-En18K2fx5QLULkjrx2pugxV9ldZ0laNaH_KVlw/edit?usp=sharing)
+- Neil -  [Summer 2026 LLM Benchmark & Tournament](https://benchmark.contextcore.me/)
+  - Answers the questions:
+    - Can LLM generated code run effectively as software?
+    - Is more enrichment better or worse or depends…
+  - Structure:
+    - Round 1: generate code for a service evaluated on its own
+      - Tasks done 5 times and measured across all 5
+    - Round 2: Complex business logic
+      - Tasks done 5 times and measured across all 5
+    - Round 3: generate code for the whole application judged as a whole
+    - Round 4: Stand up that application and run it against user journeys
+  - 3 levels or prompt enrichment
+  - ~ 33 individual models
+  - 8 vendor teams:
+  - 4 rounds of evaluation (tournament style)
+  - Built on OpenTelemetry and GenAI Semantic conventions
+    - Harness leverages OTel for tracking, scoring
+      - Tracks the execution of each model on each benchmark task
+      - Tracks each
+        - Task of the benchmark across the 5 trials of rounds 1 & 2
+        - Round
+        - Model
+        - Commit an agent made in the repo
+        - Project its operating on
+- [Liudmila] token usage - naming update - planning to merge by the end of the week
+  - [https://github.com/open-telemetry/semantic-conventions-genai/pull/374](https://github.com/open-telemetry/semantic-conventions-genai/pull/374)

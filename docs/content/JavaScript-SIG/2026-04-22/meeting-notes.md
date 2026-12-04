@@ -5,6 +5,7 @@
 - Marc Pichler
 - Jan Peer Stöcklmair
 - Marylia Gutierrez
+- …
 
 ### Agenda
 - **Feel free to add your topics below ↙️ 🙂**

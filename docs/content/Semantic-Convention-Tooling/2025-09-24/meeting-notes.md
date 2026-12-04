@@ -13,3 +13,4 @@
   - [Liudmila] Attribute groups [https://github.com/open-telemetry/weaver/issues/933](https://github.com/open-telemetry/weaver/issues/933)
   - [Liudmila] Live-check report [https://github.com/open-telemetry/weaver/pull/943](https://github.com/open-telemetry/weaver/pull/943)
   - [suereth] Refinements
+    - type: db

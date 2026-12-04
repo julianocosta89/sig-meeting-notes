@@ -9,6 +9,7 @@
 - Keith Decker (Cisco/Splunk)
 - Erdenesaikhan Tserendavga (Cisco/Splunk)
 - Sergey Sergeev (Cisco/Splunk)
+- Dat Ngo (Arize)
 
 ### Agenda
 - Triage

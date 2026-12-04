@@ -1,0 +1,62 @@
+## Meeting Notes
+
+### Attendees
+- Habiba Mohamed (Microsoft)
+- Dylan russell (google)
+- Aaron Abbott (Google)
+- Jeremy Eder (Red Hat)
+- Josh Bonczkowski (New Relic)
+- Felix Becker (Anthropic)
+- Nida Hasan (Salesforce)
+- Chris Larsen (Netflix)
+- Wolfgang Therrien ([Honeycomb.io](http://Honeycomb.io))
+- Shuwen Pan (Cisco)
+- Keith Decker (Cisco/Splunk)
+- Dat Ngo (Arize AI)
+- Mohnish (Reins AI)
+- Marisa Boston (Reins AI)
+- Tammy Baylis (SolarWinds)
+- Josh Winerman (Cisco/Splunk)
+- Shubhanshu Surana(Apple)
+- Surya Teja
+- Zening Chen(Snowflake)
+- Endre Sara (Causely)
+- Ridhima Satam (Cisco/Splunk)
+
+### Agenda
+- [Huxing] OpenTelemetry tracing plugin for DeepSeek Harness: [https://github.com/loongsuite/dsh-plugin](https://github.com/loongsuite/dsh-plugin)
+  - AI Trask to raise in general and reply in genai slack
+  - Observability for coding agents
+    - Where to discuss?
+- [Steve] Add Skill SemConv [https://github.com/open-telemetry/semantic-conventions-genai/issues/86](https://github.com/open-telemetry/semantic-conventions-genai/issues/86)
+  - [https://github.com/open-telemetry/semantic-conventions-genai/issues/86#issuecomment-5329621426](https://github.com/open-telemetry/semantic-conventions-genai/issues/86#issuecomment-5329621426)
+  - AI Trask to raise in general and follow-up on issue
+  - What does skill invocation and duration mean?
+    - [Aaron] I wasn’t sure about this, because it seems the skill is usually loaded into context and doesn’t concretely have invocation
+    - [Felix] +1. There is the frontmatter loading, vs loading the rest of the skill, but it gets loaded into context. It’s just instructions
+- [jeremy]
+  - [https://github.com/open-telemetry/semantic-conventions-genai/pull/443](https://github.com/open-telemetry/semantic-conventions-genai/pull/443) and [https://github.com/open-telemetry/semantic-conventions-genai/pull/439](https://github.com/open-telemetry/semantic-conventions-genai/pull/439)
+  - [Felix] should we use int or double instead, e.g. int number of cents
+  - [Wolfgang] we should check OpenCost which does const attribution for infra
+    - [https://github.com/opencost/opencost/blob/develop/docs/inference-cost-tracking.md](https://github.com/opencost/opencost/blob/develop/docs/inference-cost-tracking.md)
+  - [Trask] Can someone open an issue in general semconv for representing currency?
+    - [Wolfgang] I found this issue: [https://github.com/open-telemetry/semantic-conventions/issues/1598](https://github.com/open-telemetry/semantic-conventions/issues/1598) they propose forming a SIG
+  - [Ankit] we would need to localize cost to currency??
+    - The PR captures local currency
+  - [Felix] maybe there should be separate cost vs estimated_cost attributes to make it clear
+    - Providers bill asynchronously
+- [Liudmila (not in call)] Gentle reminder to
+  - Release Python GenAI
+  - Final release for deprecated GenAI libs in contrib
+  - [aaron] will do
+- [Habiba] GenAI security guardrail PR, ready for re-review + a few votes
+  - [https://github.com/open-telemetry/semantic-conventions-genai/pull/427](https://github.com/open-telemetry/semantic-conventions-genai/pull/427)
+  - Restructured per last discussion: generic  gen_ai.guardrail.*  base tier plus a separable  gen_ai.guardrail.security.*  overlay.
+  - Added an auto instrumentation scenario (openai-guardrails) proving the base tier is capturable.
+  - PTAL at the reference scenarios [https://github.com/open-telemetry/semantic-conventions-genai/pull/427/changes#diff-7d0c485302609c9d077f04b02ef0293759dbcf2167a981a62366ebc2e3d44b5b](https://github.com/open-telemetry/semantic-conventions-genai/pull/427/changes#diff-7d0c485302609c9d077f04b02ef0293759dbcf2167a981a62366ebc2e3d44b5b)
+- [Ankit] [Realtime voice model Inference by singankit · Pull Request #394 · open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai/pull/394)
+  - Research on Google Gemini Live vs OpenAI Realtime [Designing Voice Agents in OpenTelemetry](https://docs.google.com/document/d/1JNYPFEijPVhZfdBZLHEllpo7iRwr8ImsEYb-gSm5VWA/edit?tab=t.0#heading=h.g586yaqw8riz)
+  - [Open Questions: Voice Agents](https://docs.google.com/document/d/1_Jq4-En18K2fx5QLULkjrx2pugxV9ldZ0laNaH_KVlw/edit?usp=sharing)
+- [Mohnish/Marisa] questions on auto-instrumentation
+  - (for updated reference instrumentation skill [https://github.com/open-telemetry/semantic-conventions-genai/pull/455](https://github.com/open-telemetry/semantic-conventions-genai/pull/455))
+- [Surya] Need help with understanding behavior of weaver.[https://github.com/open-telemetry/semantic-conventions-genai/pull/195#discussion_r3806128019](https://github.com/open-telemetry/semantic-conventions-genai/pull/195#discussion_r3806128019)

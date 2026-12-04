@@ -4,6 +4,53 @@
 - Surya Teja
 - Steve Rao(Alibaba)
 - Huxing Zhang(Alibaba)
+- Jamie Danielson (Honeycomb)
+- Erdenesaikhan Tserendavga (Cisco/Splunk)
+- Josh Bonczkowski (New Relic)
+- Shuwen Pan (Cisco)
+- Jeff Luo (Google)
+- Keith Decker (Cisco/Splunk)
+- Wolfgang Therrrien (Honeycomb)
+- Aaron Abbott (Google)
+- Dat Ngo (Arize)
+- Josh Winerman (Cisco/Splunk)
+- Ridhima Satam (Cisco/Splunk)
 
 ### Agenda
+- Triage
+  - WG Project board: [https://github.com/orgs/open-telemetry/projects/82](https://github.com/orgs/open-telemetry/projects/82)
+  - AI: auto-include PRs
+  - is:pr is:open label:area:gen-ai -is:draft
+  - [everyone, 5 min]  Intro for new members
 - [Changlong]Duration units when bridging to cloud GenAI providers：[https://github.com/open-telemetrwy/semantic-conventions/issues/3636](https://github.com/open-telemetry/semantic-conventions/issues/3636)
+- [Jamie/Wolfgang] [Roadmap planning](https://docs.google.com/document/d/1VIuXAViKylPoBJVQRLdKOsUXZ7Rp79fNLX2L9iZY4rU/edit?tab=t.0)
+  - Any further comments on P0 (release cadence)? If not, let's document it.
+    - Where do we want to document?
+    - Do we need to create new repo(s)? (python instr and genai semconv?)
+      - Yes for both
+      - Start for genai: [https://github.com/trask/semantic-conventions-genai](https://github.com/trask/semantic-conventions-genai)
+      - Working on python instr repo. Instrumentations will be moved out of python-contrib and into the new repo. When Liudmila is back she’ll focus on python repo
+      - Not other languages yet, maybe one day. Other languages have instrumentations and are doing okay for now. Python has higher urgency. JavaScript auto-instr hook currently needs instrumentations in the same repo (will update one day but lower priority).
+    - We’d like to mark things de facto stable once we have the new genai semconv repo (https://github.com/trask/semantic-conventions-genai)
+    - Going forward want to be more aggressive in marking as stable to avoid breaking
+    - Continue to do minor releases for development attributes
+  - Status of weaver
+    - Working on conformance testing and will integrate with libraries
+    - [https://github.com/trask/semantic-conventions-conformance](https://github.com/trask/semantic-conventions-conformance)
+  - In the new repo we should contribute PR guidelines
+    - Use case, framework prototype / example, prior arts… all useful
+    - Jamie to PR guidance to [https://github.com/trask/semantic-conventions-genai](https://github.com/trask/semantic-conventions-genai)
+  - What's P1? Will come back to this once Liudmila is back.
+- [Aditya]MCP instrumentation
+  - New span type for MCP
+    - execute_tool doesn’t cover resource, prompt and notification operations
+    - additional attributes
+    - [aaron] we have already [https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/](https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/)
+      - Also see [https://github.com/PrefectHQ/fastmcp/issues/3887](https://github.com/PrefectHQ/fastmcp/issues/3887) for FastMCP specifically
+  - Tool call getting double instrumented
+    - First with inference instrumentation, like OpenAI; First as a tool call under chat span and then via mcp instrumentation
+    - Sem conv covers it here [[https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/#tool-call:~:text=spans%2E-,If,execution%20span](https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/#tool-call:~:text=spans%2E-,If,execution%20span)]. Should there be a flag for it? Or how can it be detected.
+  - Spans from Fastmcp native instrumentation not getting attached to the parent span from util-genai
+    - Looks like a start_as_current_span vs start_span in fastmcp and util-genai respectively
+    - [https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/#tool-call](https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/#tool-call)
+    - [https://github.com/PrefectHQ/fastmcp/issues/3993](https://github.com/PrefectHQ/fastmcp/issues/3993)

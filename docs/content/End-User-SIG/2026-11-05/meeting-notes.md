@@ -1,0 +1,51 @@
+## Meeting Notes
+
+### Attendees
+- Reese
+- Adriana
+- Dan
+- Sophia
+- Vidhya
+- Atil
+- Andrej
+- Diana Todea
+- Autumn Capasso
+
+### Agenda
+- Chat
+- Intros
+- Humans of OTel
+  - Dan: Abby Bangser.
+      - Sophia: Contacted! Thank you!
+  - Adriana: It would be a good idea to have a list of people that attended already and who already was a guest on our livestreams.
+  - Adriana: Would be a good thing to get some women for Humans of OTel.
+  - Sophia: A couple people are not attending so thank you for the names.
+  - Reese: Hannah Ramadan (plz correct?)
+      - Sophia: Contacted! Thank you!
+  - Vidhya: When is the KubeCon.
+  - Sophia: In case you know someone who is going to KubeCon NA, let me know.
+  - Adriana: Can be both contributors but also end users are OK.
+  - Sophia: We need 1-2 people for livestream. For Humans of OTel 1 more person.
+- Humans of OTel Japan
+  - Andrej: One thing coming from APAC meeting.
+  - Andrej: Sophia created shorts! (thank you!) We need help uploading the videos to Youtube. Can anyone help with that?
+  - Adriana: I can help with this. Ping me plz.
+      - Sophie: Tagged Adriana in the github issue.
+- OTel Me Adobe Discussion
+  - Vidhya: [Discussion guide](https://github.com/VidhyaDivakar/sig-end-user/blob/add-adobe-discussion-guide/end-user-interviews/otel-me-adobe-discussion-guide.md).Since we plan this for december, when do we have to start the promotion? We don’t have a date yet.
+  - Adriana: 2-3 week before is OK.
+  - Dan: Are there any other sessions planned? I posted a roadmap in OTel channel. Currently it is private because of tech reasons. I will talk to infra sig to solve the technical issues.
+  - Sophia: We will look into it with Victoria, and we will start planning them.
+- Reference implementation
+  - Atil: [https://github.com/open-telemetry/opentelemetry.io/pull/12236](https://github.com/open-telemetry/opentelemetry.io/pull/12236)
+  - Dan: Thanks a lot for contributing it. We will get to it in more detail after KubeCon. Things are pretty busy.
+  - Dan: In case you have any feedback for the contributions process, we would love to hear it.
+  - Dan: We are going through the backlog.
+  - Vidhya: Is there any help needed on blueprints before KubeCon?
+  - Dan: We can do End-user SIG office hours, but that will be on site.
+- Live stream @ KubeCon – Henrik has the media booth from 3:30 pm
+  - [https://scheduler.zoom.us/henrik-rexed/kubeconna26-recording](https://scheduler.zoom.us/henrik-rexed/kubeconna26-recording)
+- OTel unplugged is happening after FOSDEM.
+  - FOSDEM is Jan 30-31 (Sat & Sun)
+  - OU is February 1 (Monday)
+- KubeCon EU –

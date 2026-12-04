@@ -5,6 +5,7 @@
 - Jamie (Embrace)
 - Cesar (Elastic)
 - Ben (Grafana)
+- Vishwan(Grafana)
 
 ### Agenda
 - David - PR bump

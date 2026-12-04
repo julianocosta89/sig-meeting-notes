@@ -17,7 +17,9 @@ import requests
 
 _DOC_ID_RE = re.compile(r"docs\.google\.com/document/d/([^/?#]+)")
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+)")
-_LIST_ITEM_RE = re.compile(r"^( *)\\?[-*]\s+(.+)")
+# Bullet ("*", "-") or numbered ("1.") list item, with optional Google Docs
+# backslash escape before the marker.
+_LIST_ITEM_RE = re.compile(r"^( *)\\?(?:[-*]|\d+\.)\s+(.+)")
 
 # Non-English month abbreviations observed in OTel SIG docs, keyed by month
 # number.  Used by _date_variants() to generate localized heading variants and
@@ -63,6 +65,14 @@ _DATE_SEPARATOR_RE = re.compile(
 # Labels that delimit subsections (attendees, agenda, …)
 _STOP_KEYWORDS = frozenset({"attendee", "agenda", "note", "action", "topic"})
 
+# A heading whose whole text is a subsection label (e.g. "## Attendees:" or
+# "## Agenda/Notes"), as opposed to a new meeting or document section.
+_LABEL_HEADING_RE = re.compile(
+    r"(?:attendees?|agenda|notes?|topics?|action items?)"
+    r"(?:\s*[/&]\s*(?:attendees?|agenda|notes?|topics?|action items?))*",
+    re.IGNORECASE,
+)
+
 # In-process cache: export_url -> document text.  Avoids re-fetching the
 # same Google Doc when processing multiple transcript dates for the same SIG.
 _DOC_CACHE: dict[str, str] = {}
@@ -103,6 +113,10 @@ def _date_variants(iso_date: str) -> list[str]:
         f"{dt.strftime('%b.')} {dt.day}, {dt.year}",  # Feb. 5, 2026
         f"{dt.day} {dt.strftime('%b')} {dt.year}",  # 5 Feb 2026
         f"{dt.day:02d} {dt.strftime('%b')} {dt.year}",  # 05 Feb 2026
+        f"{dt.day} {dt.strftime('%B')} {dt.year}",  # 5 February 2026
+        f"{dt.strftime('%B')} {dt.day} {dt.year}",  # February 5 2026
+        dt.strftime("%B %d %Y"),  # February 05 2026
+        f"{dt.strftime('%b')} {dt.day} {dt.year}",  # Feb 5 2026
     ]
     # "Sept" is a common four-letter abbreviation that %b ("Sep") doesn't produce.
     if dt.month == 9:
@@ -111,6 +125,7 @@ def _date_variants(iso_date: str) -> list[str]:
                 f"Sept {dt.day}, {dt.year}",  # Sept 11, 2025
                 f"Sept {dt.day:02d}, {dt.year}",  # Sept 05, 2025
                 f"Sept. {dt.day}, {dt.year}",  # Sept. 11, 2025
+                f"{dt.day} Sept {dt.year}",  # 11 Sept 2025
             ]
         )
     # Add localized (non-English) month-name variants, e.g. "18 lut 2026".
@@ -130,13 +145,15 @@ def _unescape_md(text: str) -> str:
 
 
 def _normalize_date_text(text: str) -> str:
-    """Strip bold markers and ordinal suffixes to normalise date text.
+    """Strip bold markers, ordinal suffixes and "of" to normalise date text.
 
-    Converts ``**Wed, Feb 19th, 2026**`` → ``Wed, Feb 19, 2026`` so that
-    date variants without ordinals match correctly.
+    Converts ``**Wed, Feb 19th, 2026**`` → ``Wed, Feb 19, 2026`` and
+    ``25th of November 2026`` → ``25 November 2026`` so that date variants
+    without ordinals match correctly.
     """
     result = text.replace("**", "")
-    return re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", result, flags=re.IGNORECASE)
+    result = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", result, flags=re.IGNORECASE)
+    return re.sub(r"(\d)\s+of\s+(?=[A-Za-z])", r"\1 ", result, flags=re.IGNORECASE)
 
 
 def _find_date_section(md_text: str, date_variants: list[str]) -> str | None:
@@ -150,8 +167,15 @@ def _find_date_section(md_text: str, date_variants: list[str]) -> str | None:
       detected when a line matches ``_DATE_SEPARATOR_RE`` and contains a
       date variant (after ordinal/bold normalisation).
 
+    A heading at the date heading's level that is only a subsection label
+    (e.g. ``## Attendees:`` under ``## Dec 2, 2026``) does not end the section.
+
+    Date variants only match when not directly preceded or followed by another
+    digit, so ``5 Nov 2026`` does not match inside ``25 Nov 2026``.
+
     Returns None if no matching date is found.
     """
+    date_re = re.compile(r"(?<!\d)(?:" + "|".join(re.escape(v) for v in date_variants) + r")(?!\d)")
     lines = md_text.split("\n")
     section_start: int | None = None
     section_level: int | None = None
@@ -164,11 +188,17 @@ def _find_date_section(md_text: str, date_variants: list[str]) -> str | None:
             level = len(m.group(1))
             text = _normalize_date_text(m.group(2).strip())
 
-            # End a heading-based section at the next same-or-higher heading
-            if section_start is not None and not is_plain and level <= section_level:
-                return "\n".join(lines[section_start:i])
+            is_target = bool(date_re.search(text))
 
-            if any(v in text for v in date_variants):
+            # End a heading-based section at the next same-or-higher heading,
+            # unless that heading is just a subsection label.
+            if section_start is not None and not is_plain and level <= section_level:
+                label = text.strip("*_: ")
+                if is_target or not _LABEL_HEADING_RE.fullmatch(label):
+                    return "\n".join(lines[section_start:i])
+                continue
+
+            if is_target:
                 section_start = i + 1
                 section_level = level
                 is_plain = False
@@ -179,7 +209,7 @@ def _find_date_section(md_text: str, date_variants: list[str]) -> str | None:
                 continue  # skip empty lines and list items
 
             normalized = _normalize_date_text(stripped)
-            is_target = any(v in normalized for v in date_variants)
+            is_target = bool(date_re.search(normalized))
             is_date_sep = bool(_DATE_SEPARATOR_RE.match(normalized))
 
             if is_target and is_date_sep:
@@ -347,7 +377,7 @@ def _extract_leading_attendees(section_text: str) -> list[str]:
         # Stop at any non-list line — attendees are a contiguous bullet block.
         # Allow an optional leading backslash so that Google Docs' escaped
         # bullet markers (\- item) are recognised instead of stopping early.
-        if not re.match(r"^\\?[-*]", stripped):
+        if not re.match(r"^\\?(?:[-*]|\d+\.\s)", stripped):
             break
         m = _LIST_ITEM_RE.match(line.rstrip())
         if m and not line[:1].isspace():

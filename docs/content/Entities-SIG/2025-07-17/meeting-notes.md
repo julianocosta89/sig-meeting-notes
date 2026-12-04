@@ -46,6 +46,11 @@
       - Can we model this around entity types instead of detectors?
         - e.g.
           - detectors:
+            - host:
+              - gcp
+              - general
+            - service:
+              - general
 - [dmitry]
   - [https://github.com/open-telemetry/opentelemetry-specification/pull/4593](https://github.com/open-telemetry/opentelemetry-specification/pull/4593)
   - [https://github.com/open-telemetry/opentelemetry-specification/pull/4594](https://github.com/open-telemetry/opentelemetry-specification/pull/4594)

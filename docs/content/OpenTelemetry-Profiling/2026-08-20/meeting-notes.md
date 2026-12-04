@@ -1,0 +1,97 @@
+## Meeting Notes
+
+### Attendees
+- Jonathan Halliday (IBM)
+- [Florian Lehner](mailto:florian.lehner@elastic.co) (Elastic)
+- [Nayef Ghattas](mailto:nayef.ghattas@datadoghq.com) (Datadog)
+- [Nicolas Savoire](mailto:nicolas.savoire@datadoghq.com) (Datadog)
+- [Felix Geisendörfer](mailto:felix.geisendorfer@datadoghq.com) (Datadog)
+- [Roger Coll](mailto:roger.coll@elastic.co)(Elastic)
+- Nikola Grcevski (Grafana)
+- [Christos Kalkanis](mailto:christos.kalkanis@elastic.co) (Elastic)
+- [Christian Simon](mailto:christian.simon@grafana.com) (Grafana Labs)
+- [Scott Gerring](mailto:scott@datadoghq.com)(Datadog)
+- [Alexey Alexandrov](mailto:aalexand@google.com) (Google)
+- [Ivo Anjo](mailto:ivo.anjo@datadoghq.com)(Datadog)
+- Frederic Branczyk (Dash0) (joined at :09)
+- [Marc Sanmiquel](mailto:marc.sanmiquel@grafana.com) (Grafana Labs, joined at :12)
+- Cleverchuk (Solarwinds)
+
+### Agenda
+- Review action items:
+  - [Alexey Alexandrov](mailto:aalexand@google.com) Add orphan checks to the conformance checker.
+    - Alexey: Was fixed by Florian a while ago. Same as reference checks. Not sure if anything is left … Florian?
+    - Florian: I think it’s done, but I’ll take another look.
+    - Alexey: For orphan checks we don’t detect indirect orphans. When a sub-tree is orphaned, we only complain about the root entity being an orphan. It’s eventually correct.
+    - Nicolas: The current unmashaler will produce orphans without references. We create orphans in our implementation.
+    - Florian: Are you talking about pdata implementation in the collector. I think there was an issue with it, but it’s fixed now upstream. Solution is to always start from an empty profile and then populate it. I think there is an open PR on the contrib side of the collector to improve this process. But I agree with Alexey that there should be no orphans.
+    - Alexey: Our orphan check should recognize attributes that point into the strings table.
+    - Florian: We don’t have such a check yet. Duplicate check on attributes is also missing.
+    - Alexey: I’ll take an action item to take a look at attributes with string references. Will add a test case if one doesn’t exist.
+    - Alexey: My orphan checker is in [profcheck](https://github.com/open-telemetry/sig-profiling/pull/191/changes) in the profiling-sig repo with a flag that’s off by default.
+    - Nicolas: Will check with Florian to see if the PR he mentioned will fix the orphan issue I had in mind.
+  - [Alexey Alexandrov](mailto:aalexand@google.com) Figure out what to do with this [older Profiles OTEP](https://github.com/open-telemetry/opentelemetry-specification/blob/main/oteps/profiles/0239-profiles-data-model.md). See [this discussion below](#bookmark=id.7iwgixdkue2h).
+    - Depends on [https://github.com/open-telemetry/opentelemetry-specification/pull/4965](https://github.com/open-telemetry/opentelemetry-specification/pull/4965)
+    - This was blocked by christos PRs. When they land, we can update the OTEP and point to these newer docs.
+    - Alexey: Christos’ PR was merged. I’ll take a look now.
+    - Christos: IIRC we shouldn’t delete the old OTEP, but we can add a comment to it.
+    - Christos: I’ll take an action item to update the old OTEP.
+  - [Florian Lehner](mailto:florian.lehner@elastic.co) sig-profiling/profcheck work:
+    - Add duplicate checks to the conformance checker.
+    - [https://github.com/open-telemetry/sig-profiling/pull/191](https://github.com/open-telemetry/sig-profiling/pull/191) duplicate check for functions, lines, locations and links
+    - Florian: This needs review. PTAL! 🚨
+    - Alexey: We also need this for attributes.
+    - Florian: I didn’t do this part yet. Needs a bit more work.
+  - [Nayef Ghattas](mailto:nayef.ghattas@datadoghq.com) Open GH issue on including OTLP version in payloads.2
+    - **Update**: Drafted a document: [Versioning OTLP Profiles](https://docs.google.com/document/d/1ZYf5CvxphaAXHzDxnC5PQr7Petn78-EImxjNiagwzF0/edit?tab=t.0)
+    - Nayef: Felix suggested using a simple integer version, so e.g. version 5 instead of `alpha-5`. Fixes the issue of going from `alpha-5` to `beta-1` without breaking changes.
+    - Felix: We also discussed sending the OTLP proto version numbers instead (easier for producers, but harder for receivers). But we’ll probably stick to the integer numbers (easier for receivers).
+    - Alexey: Will receivers understand the difference between the old alpha (without version numbers) to the signal once stable (won’t have version numbers either).
+    - Nayef: The import path and request path (gRPC endpoint) will change (no more v1development).
+    - Alexey: Makes sense.
+- [Florian] FYI: ProcessContext SDK proposal [https://github.com/open-telemetry/opentelemetry-go/issues/8730](https://github.com/open-telemetry/opentelemetry-go/issues/8730)
+  - Florian: Extra attributes are not covered yet. But it should be easy to add.
+  - Scott: We have a [PR open on otel-rust open](https://github.com/open-telemetry/opentelemetry-rust/pull/3460). I’ll check if our interfaces are similar.
+  - Florian: I have an implementation for it, will talk to the Go SIG people next to get their thoughts.
+  - Frederic: We don’t expect people to use this package directly?
+  - Florian: People can share resource attributes.
+  - Florian: Nothing will be done automatically. But it’s not part of the auto-instrumentation.
+  - Frederic: I’m not worried about auto-instrumentation, but people already explicitly say “I’m this pod”. I forgot the interface. But I’d expect these APIs to automatically publish process context.
+  - Florian: Yeah this will come next.
+  - Felix: I think we should try to keep this package private and only have the SDK internals as a user. Otherwise we could get conflicts with SDKs calling these APIs and the user space app doing it as well.
+  - Scott: IIRC the rust PR does the publishing automatically when the SDK is used.
+  - Consensus: SDKs should publish process context automatically. People shouldn’t have to know this even exists (unless they want to make custom attributes show up for the process).
+- [Scott] Memory profiling [PR 1-of-4](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1744) - i think agreeing on [Christos’ trace hashing](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1760) in the same PR is probably the last thing (??)
+  - Scott: Thanks for the reviews @ Florian and Christos. Should I cherry pick from this other [PR](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/1760) or will you pull?
+  - Scott: I’ll adapt my PR.
+  - Florian: Only remaining concern was around pre- and post-processing of the traces. Do we want to limit it in on the origin id? Limiting the scope now is better, b/c we’re in the hot path of HandleTrace. This is not parallel and uses a lot of locks.
+  - Scott: Agreed. We shouldn’t regress and try to improve later. I made the adjustments for this.
+  - Florian: I’ll look again.
+  - Alexey: The tcmalloc folks are close to me, I could offer having the tcmalloc allocator making changes (I can ask them).
+  - Scott: This could be very helpful in the future!
+  - Frederic: I’ll make sure Tommy reviews this. It will make GPU profiling easier for us. Any updates from the mimalloc people?
+  - Scott: We had some PR open from DD, I’ll check on it.
+  - Frederic: We’ve been trying to reach people and can’t get any connection to these folks at MS.
+  - Scott: We have one person internally who might be able to help.
+  - Felix: Alban (who reported security issues on the ebpf profiler) works at MS.
+  - Frederic: I’ll ping Alban.
+  - Scott: Christoph is looking into getting sampling hooks into the .NET runtime so we can sample allocations with the same pattern.
+- [Frederic]: We got rid of the otel metric-style temporality, but how should a system know whether the profile represents “change observed” eg. cpu-time vs. a snapshot like heap? Duration being > 0, effectively saying “change observed within [ts, ts+duration)”?
+  - Felix: IIRC we discussed using semantic conventions for indicating this kind of stuff.
+  - Frederic: We should document it.
+  - Florian: IIRC we have a comment in the proto. If duration of profile is 0, it’s a snapshot, if not, it’s a change over time. So maybe docs just need tweaking.
+  - Frederic: I’ll take a pass over the comments to improve them.
+- [Frederic] Can there be a sample_type, sample_unit, period_type, period_unit combination that represents multiple kinds of profiling data that should be viewed separately, and if so what should a backend use to distinguish them? Or is the intention that when these match we are semantically looking at the same data?
+  - [Florian]: "same kind" != "same data": a backend could group profiles by type/unit for aggregation or categorization, and distinguish individual profiles by resource + scope + time window + attributes. The spec doesn't say two profiles with the same type/unit must be merged, only that they represent the same measurement concept and can validly be aggregated if the rest of the context is compatible.
+  - [Frederic] Asking for what indicates that two samples *are* safe to merge/display together. In a way I’m asking what combination of fields defines the “profile type”?
+  - Florian: The period needs to be taken into account when merging if sampling rates are different.
+  - Frederic: Felix and I discussed whether we should ever send counts in slack earlier today as well which relates to this.
+  - Alexey: I’ll take an action item to write a small doc about this.
+- [Nayef] Metadata enrichment in the eBPF profiler: [Metadata Enrichment in the OpenTelemetry eBPF Profiler](https://docs.google.com/document/d/17tP_xNjsEWmDcfSCrMWEzsPQbXTpW-iuyIlGo6CVC9g/edit?tab=t.0)
+  - [Florian] Rough idea: [https://gist.github.com/florianl/264da0e345be5e6b8024143eb05ec206](https://gist.github.com/florianl/264da0e345be5e6b8024143eb05ec206)
+    - [Roger] ~~Should we consider moving towards processors instead?~~
+  - Christos: Let’s get Timo pulled in to review the doc. [Roger Coll](mailto:roger.coll@elastic.co) and I will also take a look.
+  - Alexey: Florian mentioned a document?
+  - Nayef: He was referring to SIG meeting notes.
+  - Frederic: There are some prior notes from June 9th.
+  - Christos: The consensus would be that we would formalize this and put it into the spec. I’ll go back and check.

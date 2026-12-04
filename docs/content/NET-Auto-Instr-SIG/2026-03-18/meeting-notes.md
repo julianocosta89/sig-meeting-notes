@@ -4,6 +4,8 @@
 - Alexey Pukhov (Cisco/Splunk/AppD)
 - Yevhenii Solomchenko (Splunk)
 - Piotr Kiełkowicz (Splunk)
+- Chris Ventura (New Relic)
+- Rajkumar Rangaraj (Microsoft)
 
 ### Agenda
 - [Matthew] [App Domain scoped resource attributes](https://github.com/open-telemetry/opentelemetry-dotnet-instrumentation/pull/4904%20)

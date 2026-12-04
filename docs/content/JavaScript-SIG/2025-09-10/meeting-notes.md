@@ -16,9 +16,9 @@
   - [ ] Avg Score of Experience: 4.8/5
   - [ ] Complements on responsiveness and contributing doc
   - [ ] Hard to understand steps for creating and pushing a branch
-        - Not our repo specific, just a general github, I don't think is something we should focus
+    - Not our repo specific, just a general github, I don't think is something we should focus
   - [ ] On CONTRIBUTING.md guide: The script `npm run test` was mentioned but not `npm run test:browser`, it was expected that it would run all tests not just server side.
-        - Need to update contributing guide or update tests if was expected for the browser ones to also be executed
+    - Need to update contributing guide or update tests if was expected for the browser ones to also be executed
 - [marylia] 🥺review please
 - [https://github.com/open-telemetry/opentelemetry-js/pull/5862](https://github.com/open-telemetry/opentelemetry-js/pull/5862)
   - [ ] [https://github.com/open-telemetry/opentelemetry-js/pull/5875](https://github.com/open-telemetry/opentelemetry-js/pull/5875)

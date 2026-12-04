@@ -9,6 +9,7 @@
 - Dotan Horovits (AWS)
 - Anthony Mirabella (AWS)
 - Ayushi Asthana (Google)
+- [Arnav Bansal](mailto:arnavbansal@google.com)(Google)
 
 ### Agenda
 - [Arnav] Deployment.environment:

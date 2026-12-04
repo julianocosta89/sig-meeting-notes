@@ -1,3 +1,3 @@
 SIG: Log SIG
-Meeting Notes: 
+Meeting Notes: https://docs.google.com/document/d/1BKjQWP32FXL9g1cGbyj7DMXV1Uq_RL8_78rWaMBhN0A
 Repository: 

@@ -7,6 +7,7 @@
 - Stanley Liu (Datadog)
 - Dakota Paasman (Bindplane)
 - Andy Keller (Bindplane)
+- Tigran Najaryan (Splunk)
 
 ### Agenda
 - [Tigran] Need reviews/opinions on “Restrict capabilities that may change after the first message”: [https://github.com/open-telemetry/opamp-spec/pull/306](https://github.com/open-telemetry/opamp-spec/pull/306) and [https://github.com/open-telemetry/opamp-go/pull/538](https://github.com/open-telemetry/opamp-go/pull/538)

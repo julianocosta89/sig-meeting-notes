@@ -8,3 +8,48 @@
 - Ernest Owojori – intern!
 - Reese Lee
 - Sophia Solomon
+
+### Agenda
+- [Andrej] LFX Mentorship update
+  - Meet Ernest.
+  - [Project issue](https://github.com/open-telemetry/sig-end-user/issues/143)
+- [Adriana] Austin would like us to run a survey targeting Japan and the Cloud Native/OTel communities there. The ask is to look at adoption rates, what kind of content/events they want, where they get info. This might be a good item for Ernest to run with and possibly collab with someone else.
+  - [Andrej] This sounds great. I will be happy to work on this with Ernest. As far as I remember, we already have some data on this topic in the Contributor Experience Survey, but we will have to revisit that.
+  - [Dan] How do we get visibility of this? Any connection to Cloud Native Japan?
+  - [Reese] We can talk to CNCF ambassadors based in Japan or APJ region.
+  - [Lisa] We can talk to Japanese localisation SIG.
+  - [Victoria] We can schedule post on socials to the time that is friendly for Japanese audience.
+  - [Lisa] We could ask localisation team to translate the survey to Japanese.
+  - [Ernest] We will have to translate responses as well.
+  - [Lisa] Once you have the survey ready, let me know and I can reach out to the localisation team.
+- [Adriana] FYI - we have an upcoming OTel in Practice session with the folks from Bindplane (keeping it vendor neutral) on Sept 24. We have a GH issue for it as well. Reese will create the media assets. Henrik will produce the stream. Looking for help with social promos.
+  - Need to create the event on CNCF community page.
+  - [https://github.com/open-telemetry/sig-end-user/issues/182](https://github.com/open-telemetry/sig-end-user/issues/182)
+  - [Victoria] I can take the social promos.
+- [Andre] End user page on [opentelemetry.io](http://opentelemetry.io)
+  - [PR](https://github.com/open-telemetry/opentelemetry.io/pull/7559)
+  - [Issue](https://github.com/orgs/open-telemetry/projects/90/views/2?pane=issue&itemId=107606590&issue=open-telemetry%7Csig-end-user%7C114)
+  - I have a [proposal](https://github.com/open-telemetry/opentelemetry.io/pull/7559) to update the page. Please take a look.
+      - [Current page](https://opentelemetry.io/community/end-user/)
+      - [Proposal preview](https://deploy-preview-7559--opentelemetry.netlify.app/community/end-user/)
+  - I am aware that I might be trying to take too big of a step at one time. I can break it into smaller changes if this would be too big and controversial.
+  - Looking forward to your review.
+  - [Dan] Try npm run fix all to solve the issue with dependencies.
+- [Dan] CNCF Community Group
+  - [https://github.com/cncf/communitygroups/issues/434](https://github.com/cncf/communitygroups/issues/434)
+  - Now a “virtual” group, but I couldn’t get rid of the pre-workshop survey
+- [Dan] OpenTelemetry Roadmap is live!
+  - [https://github.com/orgs/open-telemetry/projects/158](https://github.com/orgs/open-telemetry/projects/158)
+  - [https://github.com/open-telemetry/community/blob/main/sigs.yml](https://github.com/open-telemetry/community/blob/main/sigs.yml) – roadmap projects are listed there
+- [Dan] Thumbs up on issues are up!
+  - ![][image6]
+  - Example: [https://github.com/open-telemetry/sig-end-user/issues?q=is%3Aissue%20state%3Aopen%20sort%3Areactions-%2B1-desc](https://github.com/open-telemetry/sig-end-user/issues?q=is%3Aissue%20state%3Aopen%20sort%3Areactions-%2B1-desc)
+  - Dan to open issue for the following
+      - [ASSIGNMENT NEEDED] work with Infra SIG to deploy his script to run this and get the numbers ^^
+  - How do we plan to use these stats in the context of the End User SIG?
+      - [https://github.com/search?q=org%3Aopen-telemetry+is%3Aissue+is%3Aclosed+sort%3Areactions-%2B1-desc+closed%3A%3E%3D2025-01-01&type=issues](https://github.com/search?q=org%3Aopen-telemetry+is%3Aissue+is%3Aclosed+sort%3Areactions-%2B1-desc+closed%3A%3E%3D2025-01-01&type=issues)
+        - Link to issues with the most votes
+      - Idea: Find users who upvoted / using it and do a session on it
+      - Idea: [Please share!]
+- LFX Insights [https://insights.linuxfoundation.org/project/opentelemetry/](https://insights.linuxfoundation.org/project/opentelemetry/)
+  - Is this replacing Devstats? Does anyone know.

@@ -10,6 +10,7 @@
 
 ### Agenda
 - [Laurent] on behalf of Albert: Implementation of the direct OTAP encoding for logs
+  - “proto_bytes -> views -> OTAP”. Benchmark results and key learnings. PR: [https://github.com/open-telemetry/otel-arrow/pull/658](https://github.com/open-telemetry/otel-arrow/pull/658)
   - Conclusion: based on the benchmark results, we will only maintain OTAP pipeline engine
 - [Utkarsh] [[otap-dataflow] Add SyslogCEFReceiver by utpilla · Pull Request #655 · open-telemetry/otel-arrow](https://github.com/open-telemetry/otel-arrow/pull/655)
 - [Laurent] on behalf of Joshua: Go Collector ← → Rust dataflow engine interop
