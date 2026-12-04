@@ -1000,7 +1000,9 @@ def test_line_link_deep_link_highlights_and_centers(browser_ctx):
     context, url = browser_ctx
     page = context.new_page()
     page.set_viewport_size({"width": 1280, "height": 800})
-    page.goto(url + "?from=2026-02-01&to=2026-02-28&sig=Long-SIG&date=2026-02-15#transcript-L100-L102")
+    page.goto(
+        url + "?from=2026-02-01&to=2026-02-28&sig=Long-SIG&date=2026-02-15#transcript-L100-L102"
+    )
     page.wait_for_selector(".transcript-line.line-selected")
 
     selected = page.locator(".transcript-line.line-selected")
