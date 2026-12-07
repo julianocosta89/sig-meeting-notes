@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T14:17:11Z",
+  "generated_at": "2026-12-07T18:22:20Z",
   "min_date": "2025-06-16",
-  "max_date": "2026-12-03",
+  "max_date": "2026-12-04",
   "sigs": [
     {
       "slug": "Agent-Management-WG",
@@ -6202,6 +6202,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-04",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-02",
           "duration_minutes": 30,
           "has_summary": true,
@@ -6433,7 +6440,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 33
+      "meeting_count": 34
     },
     {
       "slug": "Go-Auto-Instrumentation-SIG",
@@ -13329,6 +13336,13 @@
       "repository_url": "https://github.com/open-telemetry/prometheus-interoperability-spec",
       "meetings": [
         {
+          "date": "2026-12-04",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-20",
           "duration_minutes": 60,
           "has_summary": true,
@@ -13567,7 +13581,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 34
+      "meeting_count": 35
     },
     {
       "slug": "Python-SIG",
