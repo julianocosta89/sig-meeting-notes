@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T18:23:08Z",
+  "generated_at": "2026-12-08T17:41:54Z",
   "min_date": "2025-06-16",
-  "max_date": "2026-12-04",
+  "max_date": "2026-12-07",
   "sigs": [
     {
       "slug": "Agent-Management-WG",
@@ -6202,6 +6202,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-07",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": false,
+          "trivial": false
+        },
+        {
           "date": "2026-12-04",
           "duration_minutes": 30,
           "has_summary": true,
@@ -6440,7 +6447,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 34
+      "meeting_count": 35
     },
     {
       "slug": "Go-Auto-Instrumentation-SIG",
@@ -9267,6 +9274,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-07",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-30",
           "duration_minutes": 60,
           "has_summary": true,
@@ -9533,7 +9547,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 38
+      "meeting_count": 39
     },
     {
       "slug": "Kubernetes-Operator-SIG",
@@ -11248,6 +11262,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-07",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-30",
           "duration_minutes": 60,
           "has_summary": true,
@@ -11360,7 +11381,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 16
+      "meeting_count": 17
     },
     {
       "slug": "OpAMP",
@@ -12964,6 +12985,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-07",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-23",
           "duration_minutes": 30,
           "has_summary": true,
@@ -12999,7 +13027,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 5
+      "meeting_count": 6
     },
     {
       "slug": "Profiling-WG",
@@ -13278,6 +13306,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-07",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": false,
+          "trivial": false
+        },
+        {
           "date": "2026-11-23",
           "duration_minutes": 60,
           "has_summary": true,
@@ -13327,7 +13362,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 7
+      "meeting_count": 8
     },
     {
       "slug": "Prometheus-WG",
@@ -15445,6 +15480,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-07",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": false,
+          "trivial": false
+        },
+        {
           "date": "2026-11-23",
           "duration_minutes": 60,
           "has_summary": true,
@@ -15501,7 +15543,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 8
+      "meeting_count": 9
     },
     {
       "slug": "Sampling-SIG",
@@ -16715,6 +16757,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-07",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-30",
           "duration_minutes": 60,
           "has_summary": true,
@@ -16834,7 +16883,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 17
+      "meeting_count": 18
     },
     {
       "slug": "Service-and-Deployment-SemConv",
