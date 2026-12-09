@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-08T17:43:03Z",
+  "generated_at": "2026-12-09T20:00:50Z",
   "min_date": "2025-06-16",
-  "max_date": "2026-12-07",
+  "max_date": "2026-12-08",
   "sigs": [
     {
       "slug": "Agent-Management-WG",
@@ -2064,6 +2064,13 @@
       "repository_url": "https://github.com/open-telemetry/semantic-conventions",
       "meetings": [
         {
+          "date": "2026-12-08",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-01",
           "duration_minutes": 60,
           "has_summary": true,
@@ -2449,7 +2456,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 55
+      "meeting_count": 56
     },
     {
       "slug": "Client-Instrumentation-SIG",
@@ -2642,6 +2649,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-08",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-01",
           "duration_minutes": 30,
           "has_summary": true,
@@ -2740,7 +2754,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 14
+      "meeting_count": 15
     },
     {
       "slug": "Collector-SIG",
@@ -3268,6 +3282,13 @@
       "repository_url": "https://github.com/open-telemetry/opentelemetry.io",
       "meetings": [
         {
+          "date": "2026-12-08",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-24",
           "duration_minutes": 60,
           "has_summary": true,
@@ -3492,7 +3513,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 32
+      "meeting_count": 33
     },
     {
       "slug": "Community-Demo-App-SIG",
@@ -5953,6 +5974,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-08",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-01",
           "duration_minutes": 60,
           "has_summary": true,
@@ -6072,7 +6100,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 17
+      "meeting_count": 18
     },
     {
       "slug": "GenAI-SIG-APAC",
@@ -6080,6 +6108,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/1EKIeDgBGXQPGehUigIRLwAUpRGa7-1kXB736EaYuJ2M",
       "repository_url": "",
       "meetings": [
+        {
+          "date": "2026-12-08",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-12-01",
           "duration_minutes": 30,
@@ -6193,7 +6228,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 16
+      "meeting_count": 17
     },
     {
       "slug": "GenAI-Semantic-Conventions-and-Instrumentation-Stability",
@@ -11841,6 +11876,13 @@
       "repository_url": "https://github.com/open-telemetry/opentelemetry-specification",
       "meetings": [
         {
+          "date": "2026-12-08",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-01",
           "duration_minutes": 60,
           "has_summary": true,
@@ -11974,7 +12016,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 19
+      "meeting_count": 20
     },
     {
       "slug": "OpenTelemetry-on-Mainframes-Weekly-Meeting",
@@ -14543,6 +14585,13 @@
       "repository_url": "https://github.com/open-telemetry/opentelemetry-ruby",
       "meetings": [
         {
+          "date": "2026-12-08",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-01",
           "duration_minutes": 60,
           "has_summary": true,
@@ -14998,7 +15047,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 65
+      "meeting_count": 66
     },
     {
       "slug": "Rust-SIG",
