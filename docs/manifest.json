@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-09T20:02:05Z",
+  "generated_at": "2026-12-10T22:02:35Z",
   "min_date": "2025-06-16",
-  "max_date": "2026-12-08",
+  "max_date": "2026-12-09",
   "sigs": [
     {
       "slug": "Agent-Management-WG",
@@ -3231,6 +3231,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-09",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-18",
           "duration_minutes": 60,
           "has_summary": true,
@@ -3273,7 +3280,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 6
+      "meeting_count": 7
     },
     {
       "slug": "Communications-SIG",
@@ -3521,6 +3528,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/16f-JOjKzLgWxULRxY8TmpM_FjlI1sthvKurnqFz9x98",
       "repository_url": "https://github.com/open-telemetry/opentelemetry-demo",
       "meetings": [
+        {
+          "date": "2026-12-09",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-12-02",
           "duration_minutes": 30,
@@ -3879,7 +3893,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 51
+      "meeting_count": 52
     },
     {
       "slug": "Configuration-WG",
@@ -6237,6 +6251,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-09",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-07",
           "duration_minutes": 30,
           "has_summary": true,
@@ -6482,7 +6503,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 35
+      "meeting_count": 36
     },
     {
       "slug": "Go-Auto-Instrumentation-SIG",
@@ -8563,6 +8584,13 @@
       "repository_url": "https://github.com/open-telemetry/opentelemetry-js",
       "meetings": [
         {
+          "date": "2026-12-09",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-02",
           "duration_minutes": 60,
           "has_summary": true,
@@ -9081,7 +9109,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 74
+      "meeting_count": 75
     },
     {
       "slug": "K8s-Semantic-Convention-SIG",
@@ -11576,6 +11604,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-09",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": false,
+          "trivial": false
+        },
+        {
           "date": "2026-12-02",
           "duration_minutes": 60,
           "has_summary": true,
@@ -11695,7 +11730,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 17
+      "meeting_count": 18
     },
     {
       "slug": "OpenTelemetry-PHP-SIG",
@@ -11703,6 +11738,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/1WLDZGLY24rk5fRudjdQAcx_u81ZQWCF3zxiNT-sz7DI",
       "repository_url": "",
       "meetings": [
+        {
+          "date": "2026-12-09",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-12-02",
           "duration_minutes": 60,
@@ -11802,7 +11844,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 14
+      "meeting_count": 15
     },
     {
       "slug": "OpenTelemetry-Profiling",
@@ -16342,6 +16384,13 @@
       "repository_url": "https://github.com/open-telemetry/weaver",
       "meetings": [
         {
+          "date": "2026-12-09",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-18",
           "duration_minutes": 60,
           "has_summary": true,
@@ -16797,7 +16846,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 65
+      "meeting_count": 66
     },
     {
       "slug": "Semantic-Conventions-SIG",
@@ -18768,6 +18817,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-09",
+          "duration_minutes": 45,
+          "has_summary": false,
+          "has_meeting_notes": false,
+          "trivial": false
+        },
+        {
           "date": "2026-12-02",
           "duration_minutes": 45,
           "has_summary": true,
@@ -18915,7 +18971,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 21
+      "meeting_count": 22
     },
     {
       "slug": "eBPF-instrumentation",
@@ -18923,6 +18979,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/1ZkmUT2EHKfgtLqrgx3WI8aBy2QNyZeTwSKXxe3DI6Pw",
       "repository_url": "https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation",
       "meetings": [
+        {
+          "date": "2026-12-09",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-12-02",
           "duration_minutes": 60,
@@ -19442,7 +19505,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 74
+      "meeting_count": 75
     },
     {
       "slug": "es-ES-Localization-SIG-Communications",
