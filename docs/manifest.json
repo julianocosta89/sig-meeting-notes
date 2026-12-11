@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T22:58:02Z",
+  "generated_at": "2026-12-11T22:59:41Z",
   "min_date": "2025-06-16",
   "max_date": "2026-12-10",
   "sigs": [
@@ -112,7 +112,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -632,7 +632,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -1243,7 +1243,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 30,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -6854,7 +6854,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -7845,7 +7845,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 30,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -8101,7 +8101,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": false,
           "trivial": false
         },
@@ -11897,7 +11897,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -12922,7 +12922,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 30,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": false,
           "trivial": false
         },
@@ -13767,7 +13767,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -17649,7 +17649,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
@@ -18148,7 +18148,7 @@
         {
           "date": "2026-12-10",
           "duration_minutes": 30,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
