@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T22:04:08Z",
+  "generated_at": "2026-12-11T22:58:02Z",
   "min_date": "2025-06-16",
-  "max_date": "2026-12-09",
+  "max_date": "2026-12-10",
   "sigs": [
     {
       "slug": "Agent-Management-WG",
@@ -109,6 +109,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/1W72oElAJuYx3efM9wkH5l1iksdfwmTSkVl-H7KHTLnY",
       "repository_url": "https://github.com/open-telemetry/opentelemetry-android",
       "meetings": [
+        {
+          "date": "2026-12-10",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
@@ -614,7 +621,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 72
+      "meeting_count": 73
     },
     {
       "slug": "Arrow-SIG",
@@ -622,6 +629,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/1z8_Ra-ALDaYNa88mMj1gOZtOpLZLRk0-dZEmDjPmcUs",
       "repository_url": "https://github.com/open-telemetry/otel-arrow",
       "meetings": [
+        {
+          "date": "2026-12-10",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-12-02",
           "duration_minutes": 60,
@@ -1218,7 +1232,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 85
+      "meeting_count": 86
     },
     {
       "slug": "Browser-SIG",
@@ -1226,6 +1240,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/1G3yBAV5SzWBO3mmsBUos5bsn4yxsqkS1MLWl1urVojQ",
       "repository_url": "https://github.com/open-telemetry/opentelemetry-browser",
       "meetings": [
+        {
+          "date": "2026-12-10",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-12-03",
           "duration_minutes": 30,
@@ -1717,7 +1738,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 70
+      "meeting_count": 71
     },
     {
       "slug": "CC-SIG",
@@ -6826,10 +6847,17 @@
     },
     {
       "slug": "Go-SIG",
-      "name": "GO SIG",
+      "name": "Go SIG",
       "meeting_notes_url": "https://docs.google.com/document/d/1E5e7Ld0NuU1iVvf-42tOBpu2VBBLYnh73GJuITGJTTU",
       "repository_url": "https://github.com/open-telemetry/opentelemetry-go",
       "meetings": [
+        {
+          "date": "2026-12-10",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
@@ -7328,7 +7356,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 71
+      "meeting_count": 72
     },
     {
       "slug": "Governance-Committee",
@@ -7815,6 +7843,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-10",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-03",
           "duration_minutes": 30,
           "has_summary": true,
@@ -7927,7 +7962,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 16
+      "meeting_count": 17
     },
     {
       "slug": "Java-Declarative-Configuration",
@@ -8063,6 +8098,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/1D7ZD93LxSWexHeztHohRp5yeoTzsi9Dj1HRm7Tad-hM",
       "repository_url": "https://github.com/open-telemetry/opentelemetry-java",
       "meetings": [
+        {
+          "date": "2026-12-10",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": false,
+          "trivial": false
+        },
         {
           "date": "2026-12-03",
           "duration_minutes": 60,
@@ -8575,7 +8617,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 73
+      "meeting_count": 74
     },
     {
       "slug": "JavaScript-SIG",
@@ -11853,6 +11895,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-10",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-11-12",
           "duration_minutes": 60,
           "has_summary": true,
@@ -11909,7 +11958,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 8
+      "meeting_count": 9
     },
     {
       "slug": "OpenTelemetry-Specification-SIG-Maintainers-Sync",
@@ -12871,6 +12920,13 @@
       "repository_url": "",
       "meetings": [
         {
+          "date": "2026-12-10",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": false,
+          "trivial": false
+        },
+        {
           "date": "2026-12-03",
           "duration_minutes": 30,
           "has_summary": true,
@@ -13060,7 +13116,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 27
+      "meeting_count": 28
     },
     {
       "slug": "Policies-SIG",
@@ -13709,6 +13765,13 @@
       "repository_url": "https://github.com/open-telemetry/opentelemetry-python",
       "meetings": [
         {
+          "date": "2026-12-10",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-03",
           "duration_minutes": 60,
           "has_summary": true,
@@ -14220,7 +14283,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 73
+      "meeting_count": 74
     },
     {
       "slug": "RPC-Sem-Conv-Stability-SIG",
@@ -17584,6 +17647,13 @@
       "repository_url": "https://github.com/open-telemetry/opentelemetry-swift",
       "meetings": [
         {
+          "date": "2026-12-10",
+          "duration_minutes": 60,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
+        {
           "date": "2026-12-03",
           "duration_minutes": 60,
           "has_summary": true,
@@ -18067,7 +18137,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 69
+      "meeting_count": 70
     },
     {
       "slug": "System-Sem-Conv-Stability-SIG",
@@ -18075,6 +18145,13 @@
       "meeting_notes_url": "https://docs.google.com/document/d/1p5TH57t43XpxA48onLzX4PIr3g6ydYKCtR_AUlsCnQk",
       "repository_url": "",
       "meetings": [
+        {
+          "date": "2026-12-10",
+          "duration_minutes": 30,
+          "has_summary": false,
+          "has_meeting_notes": true,
+          "trivial": false
+        },
         {
           "date": "2026-11-19",
           "duration_minutes": 30,
@@ -18188,7 +18265,7 @@
           "trivial": false
         }
       ],
-      "meeting_count": 16
+      "meeting_count": 17
     },
     {
       "slug": "System-Sem-Conv-Stability-WG",

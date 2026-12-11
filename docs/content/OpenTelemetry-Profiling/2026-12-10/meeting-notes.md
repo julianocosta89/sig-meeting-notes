@@ -1,0 +1,61 @@
+## Meeting Notes
+
+### Attendees
+- [Felix Geisendörfer](mailto:felix.geisendoerfer@datadoghq.com) (Datadog)
+- [Florian Lehner](mailto:florian.lehner@datadoghq.com) (Datadog)
+- [Frederic Branczyk](mailto:frederic.branczyk@polarsignals.com) (Dash0)
+- Jonathan Halliday (IBM)
+- Roger Coll (Grafana)
+- [Nayef Ghattas](mailto:nayef.ghattas@datadoghq.com) (Datadog)
+- [Ivo Anjo](mailto:ivo.anjo@datadoghq.com) (Datadog)
+
+### Agenda
+- Review Action Items
+  - Felix: Refine the [problem statement](https://docs.google.com/document/d/1joZH-S1-ncTWtEk6CfaKJwFo8hyZtDGQQseRGeCMVqw/edit?tab=t.0) for period type handling into a proposal and action plan. See details [here](#bookmark=id.tm1xr7rjh3m0).
+    - No update, but discussion planned later in the agenda.
+  - Jonathan: [payload change](https://github.com/open-telemetry/opentelemetry-proto/pull/786) (#786) updated - now that we have versioning (#857) the breaking change is ok. Awaiting review. Note we don’t have semconv for original profiling formats, only for frame types. See [issue](https://github.com/open-telemetry/opentelemetry-proto/issues/555). That won’t hold up this change, mostly format is inferred from file name.
+    - Florian: There was a discussion on slack to not merge the PR yet since we haven’t done a PoC for the new profiling signal sub-version mechanism.
+    - The next step is to do this POC (see Nayef’s action item below).
+  - Florian: List well known sample_types: [https://github.com/open-telemetry/opentelemetry-specification/pull/5409](https://github.com/open-telemetry/opentelemetry-specification/pull/5409)
+    - 🚨Needs review.
+    - Frederic: This is deeply tied with the other period and sample type handling discussion.
+  - [Florian Lehner](mailto:florian.lehner@datadoghq.com): Attribute for Profiler name/version
+    - Look into [https://opentelemetry.io/docs/specs/semconv/registry/entities/telemetry/](https://opentelemetry.io/docs/specs/semconv/registry/entities/telemetry/) as an alternative as Resource Attribute
+    - [Reached](https://cloud-native.slack.com/archives/C041APFBYQP/p1795424929292539) out in #otel-semantic-conventions && in the OTel Specification SIG call
+    - [https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/2171](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/2171) (merged)
+    - Florian: This applied the suggestions from the otel spec SIG meeting, we’re compliant now.
+  - [Florian Lehner](mailto:florian.lehner@datadoghq.com)Spec follow up to OriginalPayload changes: [https://github.com/open-telemetry/opentelemetry-specification/pull/5484](https://github.com/open-telemetry/opentelemetry-specification/pull/5484)
+    - Florian: Waiting on Jonathan’s PR to land.
+  - Nayef: Check if we can have a test case in the collector that notices proto upgrades with profiling sub-version bumps. Also check on hacky workarounds.
+    - Nayef is not here yet, but will likely join later - so we’ll come back to this
+    - [Catching OTLP Profiles Development Version Bumps in the Collector](https://docs.google.com/document/d/1pGE4D4b2k-DpjzqYMCa5GHDeR4JuSUoTLPtued-YM30/edit?tab=t.0#heading=h.ujyxsqtsdjbj)
+    - Decision: “// Variant B: append-only values (never mutates an enum number in place)” looks best, let’s do this.
+    - Nayef: I’ll update the spec and send PRs.
+- [Florian Lehner](mailto:florian.lehner@datadoghq.com)Visibility for Profiles SDK: [https://github.com/open-telemetry/opentelemetry-specification/pull/5476](https://github.com/open-telemetry/opentelemetry-specification/pull/5476)
+  - Conclusion: We’ll ask the author to engage in human-to-human communication about what they’re trying to accomplish. The current spec seems to have expanded from a simpler core issue that we may agree with, but that could be solved with much less text.
+  - Felix: I’ll provide feedback.
+- [Roger Coll](mailto:roger.coll@grafana.com) Per-process views stay correct under process filtering; only host-wide views are affected: [https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/2036](https://github.com/open-telemetry/opentelemetry-ebpf-profiler/pull/2036)
+  - Profiles are not grouped per host anymore, pid/[container.id](http://container.id) resource attribute
+  - Profiles don't say what was left out (e.g. whether idle samples were dropped), so interpreters need to know “how” are being collected
+  - Roger: Previous proposals to filter were rejected, but it keeps coming up. Some forks do it (e.g. Grafana). One issue has been OOM kills on big binaries (e.g. ClickHouse), using filtering as a mitigation. We rejected this from a sampling perspective because it makes the host-wide view (CPU Usage) incorrect. I’m wondering if the core entity has shifted from the host to containers or processes (otel resources). Comparing between such entities would still be correct and what would convince me to support filtering.
+  - Florian: I’m concerned about data correctness on the backend. From a maintenance perspective we try to avoid too many dependencies. A small surface helps to reduce attacks. With writing external probes, it’s already possible to filter.
+  - Roger: We could still have a simple pid/container filter interface.
+  - Florian: I’m a bit against it.
+  - Frederic: PID - what namespace? Container - what definition? We’re making long lasting decisions here. We have filtering mechanisms in parca agent (via the reporter interface). That’s how downstream users should do it.
+  - Florian: On the reporter side, you don’t avoid the processing costs that happen before it.
+  - Felix: What’s the downside to probes?
+  - Florian: No downside. One can disable the CPU profiler and just use probes and still produce CPU profiles based on them.
+  - Nayef: I see a generic use case where users are on k8s and want to target specific pods. It would be nice to have this in the otel distribution. But I agree with keeping maintenance prices low. An interface in the collector might be the best.
+  - Florian: I fully agree. But I don’t see a fast way forward on the processors.
+  - Frederic: What are you proposing? One probe per process?
+  - Florian: Whatever you want (what the perf API allows).
+  - Frederic: There were limitations around perf counter multiplexing 6 years ago,
+  - Nayef: No way to do it with processors. But there is the observer pattern that can configure a receiver based on data from the host. Can refresh things as needed and keep interface for eBPF profiler simple.
+  - Frederic: In terms of use cases, there is also on-demand profiling which customers ask about.
+  - Felix: Yeah, the other use case was excluding ClickHouse (or other big binaries) that may overload the profiler from unwinding.
+  - Roger: I’ll take a look at the observer implementation and check into the perf counter limitations and reply to the RFC, then share the findings on the next SIG call.
+- [Frederic Branczyk](mailto:frederic.branczyk@polarsignals.com) Need some kind of call on [https://github.com/open-telemetry/opentelemetry-proto/pull/848](https://github.com/open-telemetry/opentelemetry-proto/pull/848)
+  - We decided this doesn’t need a version bump.
+- Discuss: Refine the [problem statement](https://docs.google.com/document/d/1joZH-S1-ncTWtEk6CfaKJwFo8hyZtDGQQseRGeCMVqw/edit?tab=t.0) for period type handling into a proposal and action plan. See details [here](#bookmark=id.tm1xr7rjh3m0).
+- Should we specify/set a convention for lbr profiling data?
+- No meeting Dec 24th, next is Jan 7th. Merry Christmas.

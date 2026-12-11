@@ -1,0 +1,76 @@
+## Meeting Notes
+
+### Attendees
+- Brian Sapozhnikov (Microsoft)
+- Joshua MacDonald (Microsoft)
+- Pierre Mariani (Microsoft)
+- Bartek Plotka (Google)
+- Matt Wear (Dash0)
+- Niamh Gowran (Microsoft)
+- Nikhil Manchanda (Microsoft)
+- Bhala Ranganathan (Microsoft)
+- Aaron Marten (Microsoft)
+- Jan Korona (Splunk)
+- Henry Stolz (Microsoft)
+
+### Agenda
+- [Triage]
+  - [Issues that need to be discussed](https://github.com/open-telemetry/otel-arrow/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-deswc%20label%3Atriage%3Aneeds-discussion)
+  - [Issues that have just been marked as stale](https://github.com/open-telemetry/otel-arrow/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20label%3Astale%20)
+  - [Issues that need deciding](https://github.com/open-telemetry/otel-arrow/issues?q=is%3Aissue%20state%3Aopen%20sort%3Aupdated-desc%20label%3Atriage%3Adeciding)
+- [Pierre] Discuss ways to streamline contributions and CRs
+  - I see an issue with many large PRs with unique design approaches. It’s challenging to review everything in enough depth to maintain quality bar, and to maintain a mental model of the codebase. Anyone else sees the same issue?
+    - Same issues on Prometheus side
+    - Lots of existing documents, but too much to read, would be easier to see diagrams
+    - We remain in control of the bar and requirement and they need to be clear, up to people to use AI to make it happen. We have agency in defining the standards
+  - If so, one strategy to improve the situation would be to give more guidance early to contributors, so that 1st draft of PR is closer to code we would feel good about merging.
+  - Suggestions / possible solutions:
+    - Document high level architecture simply and expect contributions to follow existing design for most
+    - Require issues to document the components that will be created / updated with high level interface design
+    - Push back on XL PRs
+    - A 1000-line limit! Prometheus having similar problem
+    - [bhala] As [per AI SDLC](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) [The AI-native SDLC playbook | Claude by Anthropic](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) ([plan.md](http://plan.md), [verify.md](http://verify.md) etc.), we could publish the plan documents first for approval: software lifecycle: issue-to-plan-to-PRs
+- [Bartek @bwplotka] With popularity otel-arrow will have (is already having) a massive stream of contributions for feature parity vs opentelemetry-collector-contrib.
+  - Do we plan to end up with similar “challenges” as contrib repo?
+  - Do we have alternative plans e.g. any builder framework to invest in for non core nodes?
+  - What’s core vs non-core?
+  - JM: contrib on fire: Huge amount of advisories, we cannot apply priv forks
+    - Monorepo otel-arrow is also tricky
+    - Formal acceptance
+    - OTAP Peer to OTLP
+    - It’s helpful to have more companies contributing
+    - Phase3 - we have to work with collector (e.g to avoid FluentBit vs Fluentd problem) but we maybe called collector now
+    - OCB is for Go
+    - 1y ago proposal to do the same. OCB can extend to Rust (cargo section)
+      - Side by side vs removal
+      - Maybe not all components should be in Rust?
+      - Config parser/assembler for GO is complex, we don’t need to rewrite
+    - To extend OCB to build Rust
+      - Explore one or another
+        - OTLP 2 process
+        - Webassembly hybrid - there’s no good way without webass.
+          - For some components
+    - Contrib for Rust?
+    - Should all components be moved to Rust?
+- [Bartek @bwplotka] [Soft tenancy and QoS in otel arrow](https://github.com/open-telemetry/otel-arrow/issues/4948)
+  - Can we have a mode of running single process for multiple important streams (e.g. user and system metrics)
+  - JM: This is my priority [RFC 0006: Context propagation and transfer by jmacd · Pull Request #4421 · open-telemetry/otel-arrow](https://github.com/open-telemetry/otel-arrow/pull/4421)
+  - B: What’s the high arch we want to allow? Multiple collectors per signal for multiple users each or a single collector deployment for everything
+  - JM: IT’s more about mem/cpu limit per user
+    - For each piece of data we need to map it per tenant
+    - Once you know context you can join contexts and put memory accounting
+  - B: how to do this? Put and bookkeep memory/CPU limits?
+    - JM: cgroups?
+    - JM: Go doesn’t have this at all.
+  - Bhala: otel-arrow 1 thread per core, how that relates to mem/cpu isolation?
+    - Laurent has ideas (:
+    - Blog?
+    - Otel arrow specific mem allactor
+      - Meeting with author malloc
+  - JM: OTel metrics
+    - Load balance
+    - Partition by metric name
+    - Slicer
+    - [https://www.databricks.com/blog/open-sourcing-dicer-databricks-auto-sharder](https://www.databricks.com/blog/open-sourcing-dicer-databricks-auto-sharder\)
+    - [RFC: Metrics integrator for staged aggregation by jmacd · Pull Request #5087 · open-telemetry/otel-arrow](https://github.com/open-telemetry/otel-arrow/pull/5087)
+    - [RFC: Storage-backed placement for sharded metrics ingestion by jmacd · Pull Request #5088 · open-telemetry/otel-arrow](https://github.com/open-telemetry/otel-arrow/pull/5088)
