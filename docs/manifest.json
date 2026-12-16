@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:43:36Z",
+  "generated_at": "2026-12-16T16:44:17Z",
   "min_date": "2025-06-16",
   "max_date": "2026-12-16",
   "sigs": [
@@ -632,7 +632,7 @@
         {
           "date": "2026-12-16",
           "duration_minutes": 60,
-          "has_summary": false,
+          "has_summary": true,
           "has_meeting_notes": true,
           "trivial": false
         },
